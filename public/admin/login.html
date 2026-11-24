@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Grace Touch Massage</title>
+  
+  <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+</head>
+<body style="background: radial-gradient(circle at 50% 30%, #FFF0F5 0%, #FFFDFE 80%); min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: var(--space-4);">
+
+  <div class="card" style="max-width: 420px; width: 100%; box-shadow: var(--shadow-lg); border-radius: var(--radius-xl); padding: var(--space-8);">
+    <div style="text-align: center; margin-bottom: var(--space-6);">
+      <img src="/assets/images/logo.svg" alt="Grace Touch Logo" width="220" style="margin: 0 auto var(--space-3);">
+      <div style="font-size: var(--text-xs); font-weight: 700; color: var(--pink-700); text-transform: uppercase; letter-spacing: 0.1em;">
+        Staff &amp; Admin Operations Portal
+      </div>
+    </div>
+
+    <div id="login-alert" class="alert alert-error" style="display: none;" role="alert"></div>
+
+    <form id="admin-login-form">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input type="text" id="username" class="form-input" placeholder="admin" required autocomplete="username">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input type="password" id="password" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+        <span class="form-hint">Initial credential default: GraceTouch2026!</span>
+      </div>
+
+      <div style="margin-top: var(--space-6);">
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">
+          Log In to Dashboard &rarr;
+        </button>
+      </div>
+    </form>
+
+    <div style="text-align: center; margin-top: var(--space-6); font-size: var(--text-xs); color: var(--muted);">
+      <a href="/" style="color: var(--muted);">&larr; Return to Grace Touch Massage</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const usernameInput = document.getElementById('username');
+      const passwordInput = document.getElementById('password');
+      const alertBox = document.getElementById('login-alert');
+      const submitBtn = document.getElementById('login-submit-btn');
+
+      alertBox.style.display = 'none';
+      submitBtn.classList.add('btn-loading');
+      submitBtn.disabled = true;
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: usernameInput.value.trim(),
+            password: passwordInput.value
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Login failed. Please check credentials.');
+        }
+
+        // Redirect to Admin Dashboard
+        window.location.href = '/admin';
+      } catch (err) {
+        alertBox.textContent = err.message;
+        alertBox.style.display = 'block';
+      } finally {
+        submitBtn.classList.remove('btn-loading');
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

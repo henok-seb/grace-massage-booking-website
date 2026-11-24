@@ -1,0 +1,89 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "In-Home Experience",
+    "packages": "Packages",
+    "about": "About Owner",
+    "faq": "FAQ",
+    "lookup": "My Booking",
+    "bookNow": "Book Now"
+  },
+  "trust": {
+    "badge": "For women and couples · Certified therapists · Private and safe",
+    "safetyGuarantee": "100% Female Certified Therapists · Uncompromising Hygiene & Discretion",
+    "womenOnlyNotice": "Strictly Women & Couples Only"
+  },
+  "hero": {
+    "title": "Relaxation, Delivered to Your Home",
+    "subtitle": "Indulge in a premium, certified therapeutic massage in the comfort and privacy of your living room in Addis Ababa.",
+    "cta": "Book Your Session",
+    "secondaryCta": "Explore Packages"
+  },
+  "owner": {
+    "title": "Meet Helen Tadesse",
+    "subtitle": "Founder & Lead Certified Therapist",
+    "story": "With over 8 years of dedicated experience in Swedish massage, neuromuscular therapy, and holistic wellness, Helen founded Grace Touch to bring a sanctuary of renewal directly to the homes of women and couples in Addis Ababa. She believes that self-care should be unhurried, private, and deeply restorative.",
+    "whyWomenOnly": "Grace Touch was built from the ground up as a safe, respectful haven. Our exclusive focus on women and couples ensures complete comfort, mutual peace of mind, and the highest standards of professional boundaries for both our clients and therapists.",
+    "credentials": [
+      "Certified Holistic Bodywork Therapist (CIDESCO)",
+      "Advanced Aromatherapy & Deep Tissue Practitioner",
+      "Over 1,200 in-home sessions delivered with 5-star ratings"
+    ]
+  },
+  "experience": {
+    "title": "The In-Home Sanctuary",
+    "subtitle": "We bring everything needed for an exceptional spa journey directly to your door.",
+    "steps": [
+      {
+        "step": "1",
+        "title": "Book Online",
+        "desc": "Select your package, date, and preferred time slot with our seamless 24-hour advance reservation."
+      },
+      {
+        "step": "2",
+        "title": "Confirm with 30% Deposit",
+        "desc": "Secure your slot via Telebirr, CBE, or Bank of Abyssinia. Fast verification within hours."
+      },
+      {
+        "step": "3",
+        "title": "We Arrive at Your Home",
+        "desc": "Your certified therapist arrives with professional table, fresh sanitized linens, and organic oils."
+      },
+      {
+        "step": "4",
+        "title": "Unwind & Relax",
+        "desc": "Sink into deep serenity. Pay the remaining 70% balance easily after your rejuvenating session."
+      }
+    ]
+  },
+  "booking": {
+    "heading": "We would love to spend with you a nice massage experience.",
+    "subheading": "Choose your preferred experience below and reserve your in-home therapist.",
+    "steps": {
+      "package": "Package",
+      "details": "Client Details",
+      "datetime": "Date & Time",
+      "location": "Location",
+      "payment": "Prepayment",
+      "confirm": "Review & Confirm"
+    },
+    "summary": {
+      "title": "Booking Summary",
+      "package": "Selected Package",
+      "duration": "Duration",
+      "dateTime": "Date & Time",
+      "address": "Service Address",
+      "subtotal": "Total Amount",
+      "prepayment": "30% Prepayment Due Now",
+      "balance": "Balance Due After Service",
+      "currency": "ETB"
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved. Grace Touch Massage Ethiopia.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Cancellation Policy",
+    "contact": "Contact Us",
+    "admin": "Therapist & Admin Portal"
+  }
+}

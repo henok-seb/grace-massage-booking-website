@@ -1,0 +1,17 @@
+# Grace Touch Massage - Web Crawler Directives
+User-agent: *
+Allow: /
+Allow: /book
+Allow: /lookup
+Allow: /terms
+Allow: /privacy
+Allow: /assets/
+Allow: /locales/
+
+# Restrict Admin and Internal API routes
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Disallow: /uploads/
+
+Sitemap: https://gracetouchmassage.et/sitemap.xml

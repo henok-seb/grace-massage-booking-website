@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Grace Touch Massage</title>
+  
+  <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body style="background-color: #FBF8FA;">
+
+  <!-- Admin Top Navigation Bar -->
+  <header class="admin-header">
+    <div class="container flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <a href="/admin" class="brand-logo" aria-label="Admin Home">
+          <img src="/assets/images/logo.svg" alt="Grace Touch Logo">
+        </a>
+        <span class="admin-badge">Admin Portal</span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <span id="admin-username-label" style="font-size: var(--text-xs); color: #F8BBD0; font-weight: 600;">admin</span>
+        <a href="/" target="_blank" class="btn btn-sm btn-outline" style="color: var(--white); border-color: rgba(255,255,255,0.3); font-size: 11px;">
+          🌐 View Live Site
+        </a>
+        <button type="button" id="admin-logout-btn" class="btn btn-sm btn-secondary" style="font-size: 11px; padding: 4px 12px;">
+          Log Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section" style="padding-top: var(--space-8);">
+    
+    <!-- KPI Statistics Grid -->
+    <div class="admin-stats-grid">
+      <!-- 1. Today's Bookings -->
+      <div class="stat-kpi-card today">
+        <div class="stat-icon-wrapper">📅</div>
+        <div>
+          <div class="stat-kpi-val" id="kpi-today-val">0</div>
+          <div class="stat-kpi-label">Today's Sessions (EAT)</div>
+        </div>
+      </div>
+
+      <!-- 2. Pending Verification (Clickable Filter) -->
+      <div class="stat-kpi-card pending" id="kpi-pending-card" style="cursor: pointer;" title="Click to view pending verifications">
+        <div class="stat-icon-wrapper">⏳</div>
+        <div>
+          <div class="stat-kpi-val" id="kpi-pending-val">0</div>
+          <div class="stat-kpi-label">Pending Verification</div>
+        </div>
+      </div>
+
+      <!-- 3. Refunds Due (Clickable Filter) -->
+      <div class="stat-kpi-card refund" id="kpi-refund-card" style="cursor: pointer;" title="Click to view refunds due">
+        <div class="stat-icon-wrapper">💸</div>
+        <div>
+          <div class="stat-kpi-val" id="kpi-refund-val">0</div>
+          <div class="stat-kpi-label">Refunds Due</div>
+        </div>
+      </div>
+
+      <!-- 4. Total Confirmed Revenue -->
+      <div class="stat-kpi-card revenue">
+        <div class="stat-icon-wrapper">💳</div>
+        <div>
+          <div class="stat-kpi-val" id="kpi-revenue-val">0 ETB</div>
+          <div class="stat-kpi-label">Confirmed Revenue</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Management Toolbar -->
+    <div class="admin-toolbar">
+      <div class="admin-toolbar-row">
+        <!-- Live Search -->
+        <div style="flex: 1; min-width: 260px;">
+          <input type="text" id="admin-search-input" class="form-input" placeholder="Search by reference, client name, phone, or address..." style="font-size: var(--text-sm);">
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="admin-filters-group">
+          <select id="admin-status-filter" class="form-select" style="font-size: var(--text-xs); min-width: 170px;">
+            <option value="">All Statuses</option>
+            <option value="PENDING_PAYMENT_VERIFICATION">Pending Verification</option>
+            <option value="CONFIRMED">Confirmed</option>
+            <option value="COMPLETED">Completed</option>
+            <option value="PAYMENT_REJECTED">Payment Rejected</option>
+            <option value="CANCELLED_REFUND_DUE">Refund Due</option>
+            <option value="CANCELLED_REFUNDED">Refunded</option>
+            <option value="NO_SHOW">No Show</option>
+          </select>
+
+          <select id="admin-package-filter" class="form-select" style="font-size: var(--text-xs); min-width: 140px;">
+            <option value="">All Packages</option>
+            <option value="single">Single Harmony</option>
+            <option value="couple">Couple Bliss</option>
+          </select>
+
+          <button type="button" id="admin-refresh-btn" class="btn btn-sm btn-outline" title="Refresh Bookings">
+            🔄 Refresh
+          </button>
+
+          <button type="button" id="admin-dispatch-btn" class="btn btn-sm btn-primary" title="View Today's Mobile Therapist Route">
+            🚗 Route Sheet
+          </button>
+
+          <button type="button" id="admin-analytics-btn" class="btn btn-sm btn-outline" title="View Revenue & Package Analytics">
+            📊 Analytics
+          </button>
+
+          <button type="button" id="admin-export-csv-btn" class="btn btn-sm btn-secondary">
+            📥 Export CSV
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bookings Data Table -->
+    <div class="table-responsive">
+      <table class="admin-table" aria-label="Bookings operations table">
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Status</th>
+            <th>Package</th>
+            <th>Client &amp; Phone</th>
+            <th>Schedule &amp; Location</th>
+            <th>Price &amp; Deposit</th>
+            <th style="text-align: right;">Action</th>
+          </tr>
+        </thead>
+        <tbody id="bookings-table-body">
+          <!-- Populated by admin.js -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table Pagination Controls -->
+    <div class="admin-pagination" id="table-pagination">
+      <!-- Populated by admin.js -->
+    </div>
+  </main>
+
+  <!-- Booking Profile & Audit Trail Detail Modal -->
+  <div class="modal-backdrop" id="booking-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-detail-heading">
+    <div class="modal-container modal-detail-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-detail-heading">Booking Profile &amp; Audit Trail</h3>
+        <button type="button" class="modal-close" onclick="document.getElementById('booking-detail-modal').classList.remove('open')">&times;</button>
+      </div>
+
+      <div class="modal-detail-body" id="booking-detail-content">
+        <!-- Injected dynamically by admin.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Therapist Dispatch Route Sheet Modal -->
+  <div class="modal-backdrop" id="dispatch-modal" role="dialog" aria-modal="true" aria-labelledby="modal-dispatch-heading">
+    <div class="modal-container modal-detail-card" style="max-width: 780px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="modal-dispatch-heading">🚗 Daily Therapist Dispatch &amp; Route Sheet</h3>
+          <p style="font-size: var(--text-xs); color: var(--muted); margin: 4px 0 0 0;">Mobile in-home itinerary with one-click navigation &amp; client calling</p>
+        </div>
+        <button type="button" class="modal-close" onclick="document.getElementById('dispatch-modal').classList.remove('open')">&times;</button>
+      </div>
+
+      <div style="padding: var(--space-4); background: var(--pink-50); border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: var(--space-3);">
+          <label for="dispatch-date-picker" style="font-size: var(--text-xs); font-weight: 600; color: var(--text);">Date:</label>
+          <input type="date" id="dispatch-date-picker" class="form-input" style="padding: 4px 10px; font-size: var(--text-xs); width: auto;">
+          <button type="button" id="dispatch-load-btn" class="btn btn-sm btn-outline" style="font-size: 11px;">Load</button>
+        </div>
+        <button type="button" onclick="window.print()" class="btn btn-sm btn-secondary" style="font-size: 11px;">
+          🖨️ Print Sheet
+        </button>
+      </div>
+
+      <div class="modal-detail-body" id="dispatch-content" style="max-height: 65vh; overflow-y: auto; padding: var(--space-6);">
+        <!-- Injected dynamically by admin.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Business Analytics & Performance Modal -->
+  <div class="modal-backdrop" id="analytics-modal" role="dialog" aria-modal="true" aria-labelledby="modal-analytics-heading">
+    <div class="modal-container modal-detail-card" style="max-width: 760px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-analytics-heading">📊 Business Performance &amp; Revenue Analytics</h3>
+        <button type="button" class="modal-close" onclick="document.getElementById('analytics-modal').classList.remove('open')">&times;</button>
+      </div>
+
+      <div class="modal-detail-body" id="analytics-content" style="max-height: 70vh; overflow-y: auto; padding: var(--space-6);">
+        <!-- Injected dynamically by admin.js -->
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

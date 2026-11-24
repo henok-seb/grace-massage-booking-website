@@ -1,0 +1,38 @@
+{
+  "name": "grace-touch-massage",
+  "version": "1.0.0",
+  "description": "Premium In-Home Mobile Massage Booking Platform for Women & Couples in Ethiopia",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/unit/ tests/integration/",
+    "simulate": "node scripts/simulate-full-flow.js"
+  },
+  "keywords": [
+    "massage",
+    "booking",
+    "ethiopia",
+    "addis-ababa",
+    "telebirr",
+    "express"
+  ],
+  "author": "Grace Touch Massage",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^11.8.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "ics": "^3.8.1",
+    "luxon": "^3.5.0",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.10.0",
+    "zod": "^3.24.2"
+  }
+}

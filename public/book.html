@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your In-Home Massage | Grace Touch Massage Addis Ababa</title>
+  <meta name="description" content="Reserve your certified in-home therapeutic massage with Grace Touch Massage. Exclusively for women and couples in Addis Ababa, Ethiopia.">
+  
+  <!-- Favicon & PWA Manifest -->
+  <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#E75480">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+  <!-- Design System & Stylesheets -->
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/booking.css">
+</head>
+<body>
+  <!-- Global Shared Header -->
+  <div id="site-header"></div>
+
+  <!-- Booking Page Header Banner -->
+  <header class="booking-page-header">
+    <div class="container">
+      <span class="section-tagline" data-i18n="trust.womenOnlyNotice">Exclusively for Women &amp; Couples</span>
+      <h1 class="booking-page-title" data-i18n="booking.heading">
+        We would love to spend with you a nice massage experience.
+      </h1>
+      <p class="booking-page-subtitle" data-i18n="booking.subheading">
+        Select your therapeutic package and book a certified therapist to your residence in Addis Ababa.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="booking-layout">
+      <!-- Left Column: Multi-Step Interactive Form -->
+      <section class="booking-form-card" aria-label="Booking steps form">
+        
+        <!-- Progress Stepper -->
+        <div class="stepper-container" aria-label="Booking Progress">
+          <div class="stepper">
+            <div class="step-item active" data-step-indicator="1">
+              <div class="step-bubble">1</div>
+              <div class="step-label" data-i18n="booking.steps.package">Package</div>
+            </div>
+            <div class="step-item pending" data-step-indicator="2">
+              <div class="step-bubble">2</div>
+              <div class="step-label" data-i18n="booking.steps.details">Details</div>
+            </div>
+            <div class="step-item pending" data-step-indicator="3">
+              <div class="step-bubble">3</div>
+              <div class="step-label" data-i18n="booking.steps.datetime">Date &amp; Time</div>
+            </div>
+            <div class="step-item pending" data-step-indicator="4">
+              <div class="step-bubble">4</div>
+              <div class="step-label" data-i18n="booking.steps.location">Location</div>
+            </div>
+            <div class="step-item pending" data-step-indicator="5">
+              <div class="step-bubble">5</div>
+              <div class="step-label" data-i18n="booking.steps.payment">Prepayment</div>
+            </div>
+            <div class="step-item pending" data-step-indicator="6">
+              <div class="step-bubble">6</div>
+              <div class="step-label" data-i18n="booking.steps.confirm">Review</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Global Error Notification Box -->
+        <div id="step-error-box" class="alert alert-error" style="display: none;" role="alert"></div>
+
+        <!-- ===================================================================
+             STEP 1: PACKAGE SELECTION
+             =================================================================== -->
+        <div class="form-step-panel active" data-step="1">
+          <div class="step-panel-header">
+            <h2 class="step-panel-title">Step 1: Choose Your Experience</h2>
+            <p class="step-panel-desc">Select between our signature single relaxation or couple tandem session.</p>
+          </div>
+
+          <div class="package-selection-grid">
+            <!-- Single Package Card -->
+            <div class="package-select-card selected" data-package-id="single">
+              <div class="check-circle">✓</div>
+              <div>
+                <span class="badge badge-confirmed" style="margin-bottom: var(--space-2);">For Women Only</span>
+                <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-1); color: var(--pink-700);">Single Harmony</h3>
+                <div style="font-size: var(--text-sm); color: var(--muted); margin-bottom: var(--space-4);">
+                  Tailored in-home relaxation
+                </div>
+                <div style="font-size: 1.75rem; font-weight: 700; color: var(--text-dark); margin-bottom: var(--space-3);">
+                  1,500 <span style="font-size: var(--text-sm); font-weight: 500;">ETB</span>
+                  <span style="font-size: var(--text-xs); color: var(--muted);">/ 60 mins</span>
+                </div>
+                <ul style="font-size: var(--text-xs); color: var(--muted); line-height: 1.6; margin-bottom: var(--space-4);">
+                  <li>✓ 60-minute full body therapeutic care</li>
+                  <li>✓ Organic essential oils &amp; aromatherapy</li>
+                  <li>✓ Mobile table &amp; sanitized linens provided</li>
+                  <li>✓ 30% prepayment deposit: 450 ETB</li>
+                </ul>
+              </div>
+              <span class="btn btn-sm btn-outline btn-block">Selected</span>
+            </div>
+
+            <!-- Couple Package Card -->
+            <div class="package-select-card" data-package-id="couple">
+              <div class="check-circle">✓</div>
+              <div>
+                <span class="badge badge-pending" style="margin-bottom: var(--space-2);">For Couples</span>
+                <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-1); color: var(--pink-700);">Couple Bliss</h3>
+                <div style="font-size: var(--text-sm); color: var(--muted); margin-bottom: var(--space-4);">
+                  Shared rejuvenation for two
+                </div>
+                <div style="font-size: 1.75rem; font-weight: 700; color: var(--text-dark); margin-bottom: var(--space-3);">
+                  2,800 <span style="font-size: var(--text-sm); font-weight: 500;">ETB</span>
+                  <span style="font-size: var(--text-xs); color: var(--muted);">/ 60 mins each</span>
+                </div>
+                <ul style="font-size: var(--text-xs); color: var(--muted); line-height: 1.6; margin-bottom: var(--space-4);">
+                  <li>✓ Two 60-minute relaxing body sessions</li>
+                  <li>✓ Calming botanical aromatherapy blend</li>
+                  <li>✓ Serene spa music equipment &amp; towels</li>
+                  <li>✓ 30% prepayment deposit: 840 ETB</li>
+                </ul>
+              </div>
+              <span class="btn btn-sm btn-outline btn-block">Select Couple Bliss</span>
+            </div>
+          </div>
+
+          <div class="step-nav-actions" style="justify-content: flex-end;">
+            <button type="button" class="btn btn-primary btn-next-step">
+              Continue to Client Details &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             STEP 2: CLIENT DETAILS
+             =================================================================== -->
+        <div class="form-step-panel" data-step="2">
+          <div class="step-panel-header">
+            <h2 class="step-panel-title">Step 2: Client Information</h2>
+            <p class="step-panel-desc">All persons receiving massage treatments must be 18 years of age or older.</p>
+          </div>
+
+          <!-- Dynamic Person 1 / Person 2 Container -->
+          <div id="clients-dynamic-container"></div>
+
+          <!-- Contact Information -->
+          <div class="grid grid-2" style="margin-top: var(--space-4);">
+            <div class="form-group">
+              <label class="form-label" for="phone-input">
+                Ethiopian Phone Number <span class="required">*</span>
+              </label>
+              <input type="tel" id="phone-input" class="form-input" placeholder="e.g. 0911234567 or +251911234567" required>
+              <span class="form-hint">Accepted formats: 09..., 07..., +2519..., +2517...</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email-input">
+                Email Address <span style="font-size: var(--text-xs); color: var(--muted);">(Optional for confirmation receipt)</span>
+              </label>
+              <input type="email" id="email-input" class="form-input" placeholder="e.g. client@example.com">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="notes-input">
+              Special Preferences &amp; Sensitivities <span style="font-size: var(--text-xs); color: var(--muted);">(Optional)</span>
+            </label>
+            <textarea id="notes-input" class="form-textarea" rows="2" placeholder="e.g. Preferred pressure (light, medium, firm), lower back focus, fragrance sensitivity..."></textarea>
+          </div>
+
+          <div class="step-nav-actions">
+            <button type="button" class="btn btn-outline btn-prev-step">&larr; Back</button>
+            <button type="button" class="btn btn-primary btn-next-step">
+              Continue to Schedule &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             STEP 3: DATE & TIME (24-Hour Advance Lead Time in EAT)
+             =================================================================== -->
+        <div class="form-step-panel" data-step="3">
+          <div class="step-panel-header">
+            <h2 class="step-panel-title">Step 3: Appointment Date &amp; Time</h2>
+            <p class="step-panel-desc">
+              All bookings require at least 24 hours advance notice to schedule traveling therapists in Addis Ababa (EAT, UTC+3).
+            </p>
+          </div>
+
+          <div class="alert alert-info">
+            <span style="font-size: 1.1rem;">🕒</span>
+            <span>Operating Hours: Monday – Saturday, 08:00 AM – 06:00 PM EAT. Earliest bookable time is strictly 24 hours from right now.</span>
+          </div>
+
+          <div class="date-time-grid">
+            <div class="form-group">
+              <label class="form-label" for="date-picker-input">Select Date <span class="required">*</span></label>
+              <input type="date" id="date-picker-input" class="form-input" required>
+              <span class="form-hint">Dates earlier than 24 hours are disabled.</span>
+            </div>
+
+            <div>
+              <label class="form-label">Available Time Slots (EAT) <span class="required">*</span></label>
+              <div class="slots-grid" id="time-slots-container">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+
+          <div class="step-nav-actions">
+            <button type="button" class="btn btn-outline btn-prev-step">&larr; Back</button>
+            <button type="button" class="btn btn-primary btn-next-step">
+              Continue to Location &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             STEP 4: LOCATION & SERVICE AREA (Google Maps + 15km Radius)
+             =================================================================== -->
+        <div class="form-step-panel" data-step="4">
+          <div class="step-panel-header">
+            <h2 class="step-panel-title">Step 4: Your Home Location</h2>
+            <p class="step-panel-desc">
+              We provide mobile in-home service across Addis Ababa within our 15 km coverage radius.
+            </p>
+          </div>
+
+          <!-- Live Geofence Status Badge -->
+          <div id="service-area-badge" class="service-area-badge valid">
+            <span class="icon">✓</span>
+            <span>Location verification initialized. Centered in Addis Ababa.</span>
+          </div>
+
+          <!-- Search & Geolocation Controls -->
+          <div class="map-controls-bar">
+            <div style="flex: 1;">
+              <input type="text" id="address-search-input" class="form-input" placeholder="Search street, compound, or neighborhood in Addis Ababa...">
+            </div>
+            <button type="button" id="use-current-location-btn" class="btn btn-secondary btn-sm" style="white-space: nowrap;">
+              📍 Use My Location
+            </button>
+          </div>
+
+          <!-- Google Maps Container -->
+          <div class="map-container-wrap">
+            <div id="booking-map"></div>
+          </div>
+
+          <!-- Manual Location Details -->
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label" for="subcity-select">Sub-City <span class="required">*</span></label>
+              <select id="subcity-select" class="form-select" required>
+                <option value="Bole" selected>Bole (ቦሌ)</option>
+                <option value="Kirkos">Kirkos (ቂርቆስ)</option>
+                <option value="Yeka">Yeka (የካ)</option>
+                <option value="Arada">Arada (አራዳ)</option>
+                <option value="Lideta">Lideta (ልደታ)</option>
+                <option value="Nifas Silk-Lafto">Nifas Silk-Lafto (ንፋስ ስልክ ላፍቶ)</option>
+                <option value="Kolfe Keranio">Kolfe Keranio (ኮልፌ ቀራኒዮ)</option>
+                <option value="Gullele">Gullele (ጉለሌ)</option>
+                <option value="Addis Ketema">Addis Ketema (አዲስ ከተማ)</option>
+                <option value="Akaki Kality">Akaki Kality (አቃቂ ቃሊቲ)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="landmark-input">Nearest Landmark <span class="required">*</span></label>
+              <input type="text" id="landmark-input" class="form-input" placeholder="e.g. Near Edna Mall, Behind Medhanialem Church" required>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label" for="building-input">Building / House Description</label>
+              <input type="text" id="building-input" class="form-input" placeholder="e.g. White residential compound, Gate #4">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="floor-input">Floor / Apartment #</label>
+              <input type="text" id="floor-input" class="form-input" placeholder="e.g. 3rd Floor, Apt 302 / Ground floor">
+            </div>
+          </div>
+
+          <div class="step-nav-actions">
+            <button type="button" class="btn btn-outline btn-prev-step">&larr; Back</button>
+            <button type="button" class="btn btn-primary btn-next-step">
+              Continue to Prepayment &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             STEP 5: PREPAYMENT (Telebirr, CBE, Bank of Abyssinia)
+             =================================================================== -->
+        <div class="form-step-panel" data-step="5">
+          <div class="step-panel-header">
+            <h2 class="step-panel-title">Step 5: Prepayment Deposit (30%)</h2>
+            <p class="step-panel-desc">
+              To secure your therapist and reserve travel, a 30% prepayment deposit is required. The 70% balance is paid after your service.
+            </p>
+          </div>
+
+          <!-- Payment Method Choice -->
+          <label class="form-label">Select Payment Provider <span class="required">*</span></label>
+          <div class="payment-methods-grid">
+            <div class="payment-method-card selected" data-method="telebirr">
+              <img src="/assets/images/icons/telebirr.svg" alt="Telebirr" class="payment-logo">
+              <strong style="font-size: var(--text-sm);">Telebirr</strong>
+            </div>
+
+            <div class="payment-method-card" data-method="cbe">
+              <img src="/assets/images/icons/cbe.svg" alt="CBE Mobile Banking" class="payment-logo">
+              <strong style="font-size: var(--text-sm);">CBE Mobile</strong>
+            </div>
+
+            <div class="payment-method-card" data-method="boa">
+              <img src="/assets/images/icons/boa.svg" alt="Bank of Abyssinia" class="payment-logo">
+              <strong style="font-size: var(--text-sm);">Bank of Abyssinia</strong>
+            </div>
+          </div>
+
+          <!-- Dynamic Account & Instructions Box -->
+          <div id="payment-account-display" class="payment-instructions-box">
+            <!-- Injected by steps.js -->
+          </div>
+
+          <!-- Transaction Reference -->
+          <div class="form-group">
+            <label class="form-label" for="payment-ref-input">
+              Transaction Reference / Slip Number <span class="required">*</span>
+            </label>
+            <input type="text" id="payment-ref-input" class="form-input" placeholder="e.g. TB123456789" required>
+            <span class="form-hint">Enter the unique confirmation code received on your SMS or mobile banking slip.</span>
+          </div>
+
+          <!-- Optional Receipt Upload Dropzone -->
+          <div class="form-group">
+            <label class="form-label">Upload Transfer Receipt Screenshot <span style="font-size: var(--text-xs); color: var(--muted);">(Optional, helps faster verification)</span></label>
+            <div class="file-dropzone" id="receipt-dropzone">
+              <span style="font-size: 2rem;">📤</span>
+              <p style="font-size: var(--text-sm); font-weight: 600; margin: 4px 0 2px;">
+                Drag &amp; drop receipt screenshot here, or click to browse
+              </p>
+              <p style="font-size: var(--text-xs); color: var(--muted); margin: 0;">
+                Supports JPG, PNG, PDF up to 5 MB
+              </p>
+              <input type="file" id="receipt-file-input" accept="image/jpeg,image/png,application/pdf" style="display: none;">
+            </div>
+            <div id="receipt-file-preview"></div>
+          </div>
+
+          <div class="step-nav-actions">
+            <button type="button" class="btn btn-outline btn-prev-step">&larr; Back</button>
+            <button type="button" class="btn btn-primary btn-next-step">
+              Review Booking Summary &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             STEP 6: REVIEW AND CONFIRM
+             =================================================================== -->
+        <div class="form-step-panel" data-step="6">
+          <div class="step-panel-header">
+            <h2 class="step-panel-title">Step 6: Review &amp; Confirm</h2>
+            <p class="step-panel-desc">Verify your booking details and accept the terms to submit your appointment.</p>
+          </div>
+
+          <!-- Summary Breakdown Box 1: Package -->
+          <div class="review-section-box">
+            <div class="review-section-header">
+              <span class="review-section-title">Selected Experience</span>
+              <button type="button" class="btn btn-sm btn-outline" data-goto-step="1">Edit</button>
+            </div>
+            <div class="review-val" id="review-package-val">Single Harmony (60 mins)</div>
+          </div>
+
+          <!-- Summary Breakdown Box 2: Clients -->
+          <div class="review-section-box">
+            <div class="review-section-header">
+              <span class="review-section-title">Client Details &amp; Contact</span>
+              <button type="button" class="btn btn-sm btn-outline" data-goto-step="2">Edit</button>
+            </div>
+            <div class="review-val" id="review-clients-val" style="margin-bottom: 4px;"></div>
+            <div style="font-size: var(--text-sm); color: var(--muted);" id="review-contact-val"></div>
+          </div>
+
+          <!-- Summary Breakdown Box 3: Schedule -->
+          <div class="review-section-box">
+            <div class="review-section-header">
+              <span class="review-section-title">Appointment Schedule</span>
+              <button type="button" class="btn btn-sm btn-outline" data-goto-step="3">Edit</button>
+            </div>
+            <div class="review-val" id="review-schedule-val"></div>
+          </div>
+
+          <!-- Summary Breakdown Box 4: Location -->
+          <div class="review-section-box">
+            <div class="review-section-header">
+              <span class="review-section-title">Service Address</span>
+              <button type="button" class="btn btn-sm btn-outline" data-goto-step="4">Edit</button>
+            </div>
+            <div class="review-val" id="review-location-val"></div>
+          </div>
+
+          <!-- Summary Breakdown Box 5: Payment -->
+          <div class="review-section-box">
+            <div class="review-section-header">
+              <span class="review-section-title">Prepayment Information</span>
+              <button type="button" class="btn btn-sm btn-outline" data-goto-step="5">Edit</button>
+            </div>
+            <div class="review-val" id="review-payment-val"></div>
+          </div>
+
+          <!-- Mandatory Consents -->
+          <div style="background-color: var(--pink-50); border: 1px solid var(--pink-200); border-radius: var(--radius-md); padding: var(--space-5); margin-bottom: var(--space-6);">
+            <div class="form-group" style="margin-bottom: var(--space-3); flex-direction: row; gap: var(--space-3); align-items: flex-start;">
+              <input type="checkbox" id="agree-terms-cb" style="margin-top: 3px;" required>
+              <label for="agree-terms-cb" style="font-size: var(--text-sm); line-height: 1.5; cursor: pointer;">
+                I agree to the <a href="/terms" target="_blank">Terms of Service</a> and the <a href="/terms#cancellation" target="_blank">Cancellation Policy</a> (Prepayment deposit is fully refunded if cancelled within 8 working business hours). <span class="required">*</span>
+              </label>
+            </div>
+
+            <div class="form-group" style="margin-bottom: var(--space-3); flex-direction: row; gap: var(--space-3); align-items: flex-start;">
+              <input type="checkbox" id="agree-data-cb" style="margin-top: 3px;" required>
+              <label for="agree-data-cb" style="font-size: var(--text-sm); line-height: 1.5; cursor: pointer;">
+                I consent to the secure handling of my address and contact details for in-home service delivery in accordance with the <a href="/privacy" target="_blank">Privacy Policy</a>. <span class="required">*</span>
+              </label>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0; flex-direction: row; gap: var(--space-3); align-items: flex-start;">
+              <input type="checkbox" id="agree-policy-cb" style="margin-top: 3px;" required>
+              <label for="agree-policy-cb" style="font-size: var(--text-sm); line-height: 1.5; cursor: pointer;">
+                I confirm that all persons receiving massage therapy are 18 years of age or older, and acknowledge that services are strictly for women and couples. <span class="required">*</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Bot Honeypot Field (Hidden from humans, detected if filled by bots) -->
+          <div style="display: none !important; opacity: 0; position: absolute; left: -9999px;" aria-hidden="true">
+            <label for="website_url">Leave this field blank</label>
+            <input type="text" id="website_url" name="honeypot" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="step-nav-actions">
+            <button type="button" class="btn btn-outline btn-prev-step">&larr; Back</button>
+            <button type="button" id="confirm-booking-btn" class="btn btn-primary btn-lg" style="font-size: var(--text-base); padding: 0.85rem 2rem;">
+              Confirm &amp; Submit Booking &rarr;
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Right Column: Persistent Sticky Price Summary (Desktop) -->
+      <aside class="desktop-summary-sidebar" aria-label="Persistent Price Summary">
+        <div class="summary-card">
+          <h3 class="summary-title" data-i18n="booking.summary.title">Booking Summary</h3>
+
+          <div class="summary-row">
+            <span data-i18n="booking.summary.package">Package:</span>
+            <strong class="summary-package-name" style="color: var(--text-dark);">Single Harmony</strong>
+          </div>
+
+          <div class="summary-row">
+            <span data-i18n="booking.summary.duration">Duration:</span>
+            <span class="summary-package-duration">60 Minutes</span>
+          </div>
+
+          <div class="summary-row">
+            <span data-i18n="booking.summary.dateTime">Date &amp; Time:</span>
+            <span class="summary-datetime" style="font-size: 13px; text-align: right; max-width: 180px;">Not selected</span>
+          </div>
+
+          <div class="summary-row">
+            <span data-i18n="booking.summary.address">Location:</span>
+            <span class="summary-address" style="font-size: 13px; text-align: right; max-width: 180px;">Bole, Addis Ababa</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Clients:</span>
+            <span class="summary-clients" style="font-size: 13px; text-align: right; max-width: 180px;">Pending</span>
+          </div>
+
+          <div class="summary-row total">
+            <span data-i18n="booking.summary.subtotal">Total Amount:</span>
+            <span class="summary-subtotal">1,500 ETB</span>
+          </div>
+
+          <div class="deposit-notice">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: 700; color: var(--pink-700);">
+              <span data-i18n="booking.summary.prepayment">30% Deposit Due Now:</span>
+              <span class="summary-prepayment">450 ETB</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; color: var(--muted); font-size: 11px;">
+              <span data-i18n="booking.summary.balance">Balance Due After Service:</span>
+              <span class="summary-balance">1,050 ETB</span>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-4); font-size: 11px; color: var(--muted); text-align: center;">
+            🛡️ 100% Refundable if cancelled within 8 working business hours.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Mobile Collapsible Bottom Summary Bar -->
+  <aside class="mobile-summary-bar" aria-label="Mobile Price Summary">
+    <button type="button" class="mobile-summary-trigger" id="mobile-summary-trigger" aria-expanded="false">
+      <div>
+        <div style="font-size: 11px; color: var(--muted); text-transform: uppercase;">
+          <span class="mobile-summary-bar-pkg">Single Harmony</span> &bull; 30% Deposit
+        </div>
+        <div style="font-size: 1.25rem; font-weight: 700; color: var(--pink-700);">
+          <span class="mobile-summary-bar-price">450 ETB</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: var(--text-xs); color: var(--pink-600); font-weight: 600;">
+        <span>View Details</span>
+        <span class="summary-arrow">▲</span>
+      </div>
+    </button>
+
+    <div class="mobile-summary-drawer" id="mobile-summary-drawer">
+      <div class="summary-row">
+        <span>Package:</span>
+        <strong class="summary-package-name">Single Harmony</strong>
+      </div>
+      <div class="summary-row">
+        <span>Date &amp; Time:</span>
+        <span class="summary-datetime">Not selected</span>
+      </div>
+      <div class="summary-row">
+        <span>Total Price:</span>
+        <span class="summary-subtotal">1,500 ETB</span>
+      </div>
+      <div class="summary-row">
+        <span>30% Deposit Due Now:</span>
+        <strong class="summary-prepayment" style="color: var(--pink-700);">450 ETB</strong>
+      </div>
+      <div class="summary-row">
+        <span>Remaining After Service:</span>
+        <span class="summary-balance">1,050 ETB</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Global Shared Footer -->
+  <div id="site-footer"></div>
+
+  <!-- JavaScript Modules -->
+  <script type="module" src="/assets/js/shared.js"></script>
+  <script type="module" src="/assets/js/booking/steps.js"></script>
+</body>
+</html>

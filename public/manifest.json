@@ -1,0 +1,18 @@
+{
+  "name": "Grace Touch Massage - In-Home Wellness",
+  "short_name": "Grace Touch",
+  "description": "Premium In-Home Mobile Massage Service Exclusively for Women & Couples in Addis Ababa, Ethiopia",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF5F8",
+  "theme_color": "#E75480",
+  "icons": [
+    {
+      "src": "/assets/images/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

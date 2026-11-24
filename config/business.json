@@ -1,0 +1,179 @@
+{
+  "business": {
+    "name": "Grace Touch Massage",
+    "tagline": "Relaxation, Delivered to Your Home",
+    "description": "Premium in-home mobile massage service exclusively for women and couples in Addis Ababa, Ethiopia.",
+    "phone": "+251911234567",
+    "displayPhone": "0911 23 45 67",
+    "email": "contact@gracetouchmassage.et",
+    "address": "Bole Sub-City, Addis Ababa, Ethiopia",
+    "currency": "ETB",
+    "currencySymbol": "ETB",
+    "timezone": "Africa/Addis_Ababa",
+    "social": {
+      "telegram": "https://t.me/gracetouchmassage",
+      "instagram": "https://instagram.com/gracetouchmassage",
+      "facebook": "https://facebook.com/gracetouchmassage"
+    }
+  },
+  "policy": {
+    "targetAudience": "Women and couples ONLY",
+    "audienceNotice": "For the safety, comfort, and professional focus of our therapists, Grace Touch Massage exclusively accepts appointments for women and couples. We appreciate your understanding and respect for our company policy.",
+    "minimumAge": 18,
+    "leadTimeHours": 24,
+    "cancellationWorkingHours": 8,
+    "prepaymentPercentage": 0.30,
+    "workingHours": {
+      "monday": { "open": "08:00", "close": "18:00", "active": true },
+      "tuesday": { "open": "08:00", "close": "18:00", "active": true },
+      "wednesday": { "open": "08:00", "close": "18:00", "active": true },
+      "thursday": { "open": "08:00", "close": "18:00", "active": true },
+      "friday": { "open": "08:00", "close": "18:00", "active": true },
+      "saturday": { "open": "08:00", "close": "18:00", "active": true },
+      "sunday": { "open": "00:00", "close": "00:00", "active": false }
+    },
+    "therapistCapacity": 2,
+    "cancellationPolicySummary": "Cancellations made within 8 working business hours (Monday–Saturday 08:00–18:00 EAT) of booking creation are eligible for a full refund of the 30% prepayment deposit. Cancellations after this window are non-refundable."
+  },
+  "serviceArea": {
+    "center": {
+      "lat": 9.0108,
+      "lng": 38.7613,
+      "name": "Meskel Square, Addis Ababa"
+    },
+    "radiusKm": 15,
+    "allowedSubcities": [
+      "Bole",
+      "Kirkos",
+      "Yeka",
+      "Arada",
+      "Lideta",
+      "Nifas Silk-Lafto",
+      "Kolfe Keranio",
+      "Gullele",
+      "Addis Ketema",
+      "Akaki Kality"
+    ]
+  },
+  "packages": [
+    {
+      "id": "single",
+      "title": "Single Harmony",
+      "tagline": "Tailored Full Body In-Home Relaxation",
+      "target": "For Women Only",
+      "durationMinutes": 60,
+      "price": 1500,
+      "description": "An indulgent 60-minute therapeutic session tailored to relieve stress, tension, and fatigue in the privacy of your own sanctuary. Includes aromatherapy and Swedish relaxation techniques.",
+      "features": [
+        "60 minutes full body treatment",
+        "Therapeutic organic essential oils",
+        "Customized pressure (light to deep tissue)",
+        "Mobile massage table and clean linens provided",
+        "Certified female therapist"
+      ],
+      "popular": false
+    },
+    {
+      "id": "couple",
+      "title": "Couple Bliss",
+      "tagline": "Shared Rejuvenation for Two",
+      "target": "For Couples",
+      "durationMinutes": 60,
+      "price": 2800,
+      "description": "A restorative tandem relaxation experience for couples. Two synchronized or sequential 60-minute massage sessions designed to harmonize and rejuvenate mind and body together at home.",
+      "features": [
+        "Two 60-minute treatments",
+        "Aromatherapy blend of choice",
+        "Relaxing music ambiance equipment",
+        "Premium organic massage oils & fresh linens",
+        "Professional certified therapists"
+      ],
+      "popular": true
+    }
+  ],
+  "paymentMethods": {
+    "telebirr": {
+      "id": "telebirr",
+      "name": "Telebirr",
+      "accountHolder": "Grace Touch Massage (Helen Tadesse)",
+      "accountNumber": "0911234567",
+      "instructions": "1. Open your Telebirr app or dial *127#\n2. Select 'Send Money' / 'Pay with Telebirr'\n3. Enter mobile number: 0911 23 45 67\n4. Enter the 30% deposit amount\n5. Complete payment and copy the Transaction Reference Number into the form below.",
+      "referenceRegex": "^[A-Za-z0-9]{8,16}$",
+      "referencePlaceholder": "e.g. TB123456789"
+    },
+    "cbe": {
+      "id": "cbe",
+      "name": "Commercial Bank of Ethiopia (CBE)",
+      "accountHolder": "Grace Touch Massage / Helen Tadesse",
+      "accountNumber": "1000456789123",
+      "instructions": "1. Open CBE Birr / Commercial Bank of Ethiopia Mobile Banking app\n2. Transfer the 30% prepayment amount to Account Number: 1000456789123 (Helen Tadesse)\n3. Enter 'Grace Touch Booking' in the reason\n4. Copy the Transaction Ref/Slip number and enter it below.",
+      "referenceRegex": "^[A-Za-z0-9]{10,20}$",
+      "referencePlaceholder": "e.g. FT261234ABCD"
+    },
+    "boa": {
+      "id": "boa",
+      "name": "Bank of Abyssinia (BOA)",
+      "accountHolder": "Grace Touch Massage",
+      "accountNumber": "8765432101",
+      "instructions": "1. Open BOA Mobile App or transfer via internet banking\n2. Transfer the 30% deposit to Account Number: 8765432101\n3. Retain your digital transaction receipt or reference number\n4. Enter the reference number below.",
+      "referenceRegex": "^[A-Za-z0-9]{8,18}$",
+      "referencePlaceholder": "e.g. BOA98765432"
+    }
+  },
+  "faq": [
+    {
+      "question": "Why is Grace Touch Massage exclusively for women and couples?",
+      "answer": "Our highest priority is ensuring the comfort, safety, and mutual peace of mind of both our clients and our traveling female therapists. To uphold an environment of uncompromising respect and professional boundaries, we strictly serve women and verified couples."
+    },
+    {
+      "question": "What do I need to prepare in my home before the therapist arrives?",
+      "answer": "Very little! Our therapist arrives with a portable professional massage table, fresh sanitized luxury linens, organic oils, and soothing ambient music. You only need a quiet, comfortable space with enough room for the table (roughly 2m x 2.5m) and a pleasant room temperature."
+    },
+    {
+      "question": "How does the 30% prepayment deposit work?",
+      "answer": "To protect scheduling and cover travel preparation, we require a 30% prepayment at the time of booking via Telebirr, CBE, or Bank of Abyssinia. The remaining 70% balance is paid directly to the therapist after your session via mobile transfer or cash."
+    },
+    {
+      "question": "Can I cancel or reschedule my appointment?",
+      "answer": "Yes. Cancellations made within 8 working business hours (Monday–Saturday 08:00–18:00 EAT) of booking are eligible for a full prepayment refund. You can manage or cancel your booking using your Booking Reference and phone number on our website."
+    },
+    {
+      "question": "Which areas in Addis Ababa do you service?",
+      "answer": "We currently serve clients across all major sub-cities within Addis Ababa within a 15 km radius of the city center, including Bole, Kirkos, Yeka, Arada, Lideta, Nifas Silk-Lafto, and surrounding residential areas."
+    },
+    {
+      "question": "How far in advance must I make a booking?",
+      "answer": "We require a minimum of 24 hours advance notice for all in-home appointments to ensure adequate travel planning and therapist assignment."
+    },
+    {
+      "question": "Are your therapists certified and background-checked?",
+      "answer": "Absolutely. Every therapist on our team holds recognized qualifications in therapeutic bodywork, undergoes rigorous background checks, and strictly adheres to clinical hygiene and professional ethics standards."
+    }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Selamawit G.",
+      "location": "Bole Atlas, Addis Ababa",
+      "rating": 5,
+      "text": "Having a certified therapist come directly to my home after a hectic work week in Addis was the best self-care decision I made. Polite, respectful, and incredibly skilled.",
+      "package": "Single Harmony"
+    },
+    {
+      "id": 2,
+      "name": "Marta & Dawit",
+      "location": "Old Airport, Addis Ababa",
+      "rating": 5,
+      "text": "The Couple Bliss session exceeded all our expectations. Everything was brought right to our living room: the table, fresh warm towels, and soothing oils. An oasis of calm at home.",
+      "package": "Couple Bliss"
+    },
+    {
+      "id": 3,
+      "name": "Bethlehem T.",
+      "location": "CMC, Addis Ababa",
+      "rating": 5,
+      "text": "I really appreciate the women-only policy. It gave me total peace of mind. The therapist was punctual, professional, and took care of all my lower back tension.",
+      "package": "Single Harmony"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64" fill="none">
+  <!-- Lotus & Hands Wellness Icon -->
+  <g transform="translate(4, 8)">
+    <!-- Outer Glow / Halo -->
+    <circle cx="24" cy="24" r="23" fill="#FFF5F8" stroke="#FCE4EC" stroke-width="1.5"/>
+    
+    <!-- Central Lotus Petals (Warm Pink Gradient) -->
+    <path d="M24 10 C21 16 20 22 24 30 C28 22 27 16 24 10 Z" fill="#E75480" />
+    <path d="M24 30 C18 26 14 20 16 15 C18 19 21 24 24 30 Z" fill="#F06292" opacity="0.9" />
+    <path d="M24 30 C30 26 34 20 32 15 C30 19 27 24 24 30 Z" fill="#F06292" opacity="0.9" />
+    
+    <!-- Soft Supporting Hands Curve -->
+    <path d="M12 28 C15 36 21 38 24 38 C27 38 33 36 36 28 C34 32 29 35 24 35 C19 35 14 32 12 28 Z" fill="#B83A63" />
+    
+    <!-- Delicate Sparkle / Pearl -->
+    <circle cx="24" cy="9" r="1.75" fill="#E75480" />
+  </g>
+
+  <!-- Typography -->
+  <text x="62" y="32" font-family="'Playfair Display', Georgia, serif" font-size="22" font-weight="700" fill="#2D2D2D" letter-spacing="0.5">
+    Grace <tspan fill="#E75480">Touch</tspan>
+  </text>
+  <text x="63" y="47" font-family="'Poppins', sans-serif" font-size="9.5" font-weight="500" fill="#6B6B6B" letter-spacing="2.2">
+    MOBILE MASSAGE &bull; IN-HOME
+  </text>
+</svg>

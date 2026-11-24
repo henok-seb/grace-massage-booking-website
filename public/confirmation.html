@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmation | Grace Touch Massage</title>
+  <meta name="description" content="View your in-home massage appointment status and details with Grace Touch Massage Addis Ababa.">
+  
+  <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#E75480">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/booking.css">
+</head>
+<body>
+  <!-- Global Shared Header -->
+  <div id="site-header"></div>
+
+  <main class="container section">
+    <div id="confirmation-content">
+      <div style="text-align: center; padding: 60px 0;">
+        <div class="btn-loading" style="display: inline-block; width: 40px; height: 40px; margin-bottom: 16px;"></div>
+        <p style="color: var(--muted);">Retrieving booking reservation details...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Cancellation Modal Dialog -->
+  <div class="modal-backdrop" id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="cancel-modal-title">Cancel In-Home Appointment</h3>
+        <button type="button" class="modal-close" onclick="document.getElementById('cancel-modal').classList.remove('open')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: var(--text-sm); line-height: 1.6; color: var(--text);">
+          You are within the <strong>8 working business hours</strong> grace period.
+        </p>
+        <div class="alert alert-success" style="font-size: var(--text-xs);">
+          <span>✓</span>
+          <span>Your 30% prepayment deposit will be processed for refund by our administration team.</span>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="cancel-reason-input">Reason for cancellation (Optional)</label>
+          <textarea id="cancel-reason-input" class="form-textarea" rows="2" placeholder="e.g. Schedule conflict, traveling out of town..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('cancel-modal').classList.remove('open')">Keep Appointment</button>
+        <button type="button" class="btn btn-primary btn-sm" id="confirm-cancel-action-btn" style="background-color: var(--pink-700);">Confirm Cancellation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Shared Footer -->
+  <div id="site-footer"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="/assets/js/shared.js"></script>
+  <script type="module" src="/assets/js/confirmation.js"></script>
+</body>
+</html>

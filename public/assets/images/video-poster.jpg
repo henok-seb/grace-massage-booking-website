@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="vbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D1B26" />
+      <stop offset="50%" stop-color="#4A1E35" />
+      <stop offset="100%" stop-color="#241A20" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#vbg)" />
+  <circle cx="640" cy="360" r="280" fill="#E75480" opacity="0.08" />
+  <circle cx="640" cy="360" r="180" fill="#E75480" opacity="0.12" />
+  <circle cx="640" cy="360" r="55" fill="#E75480" />
+  <polygon points="630,335 665,360 630,385" fill="#FFFFFF" />
+  <text x="640" y="465" font-family="'Playfair Display', Georgia, serif" font-size="32" font-weight="bold" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">
+    The In-Home Massage Experience
+  </text>
+  <text x="640" y="505" font-family="'Poppins', sans-serif" font-size="18" fill="#F8BBD0" text-anchor="middle">
+    Watch how we transform your home into a tranquil wellness sanctuary
+  </text>
+</svg>

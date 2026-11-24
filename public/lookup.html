@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage My Booking | Grace Touch Massage Addis Ababa</title>
+  <meta name="description" content="Look up your in-home massage appointment status, download calendar invite, or request cancellation with Grace Touch Massage.">
+  
+  <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#E75480">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/booking.css">
+</head>
+<body>
+  <!-- Global Shared Header -->
+  <div id="site-header"></div>
+
+  <main class="container section" style="padding-top: var(--space-12);">
+    <div style="max-width: 680px; margin: 0 auto;">
+      <!-- Title -->
+      <div class="section-header" style="margin-bottom: var(--space-8);">
+        <span class="section-tagline">Client Self-Service</span>
+        <h1 class="section-title">Find Your Appointment</h1>
+        <p class="section-subtitle">
+          Enter your Booking Reference and the phone number used during reservation to view your status, payment verification, or manage your schedule.
+        </p>
+      </div>
+
+      <!-- Alert Box -->
+      <div id="lookup-alert-box" class="alert alert-error" style="display: none;" role="alert"></div>
+
+      <!-- Search Card Form -->
+      <div class="card" style="margin-bottom: var(--space-8); box-shadow: var(--shadow-sm);">
+        <form id="lookup-form">
+          <div class="grid grid-2">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="lookup-ref-input">Booking Reference <span class="required">*</span></label>
+              <input type="text" id="lookup-ref-input" class="form-input" placeholder="e.g. GT-2026-00001" style="text-transform: uppercase;" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="lookup-phone-input">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="lookup-phone-input" class="form-input" placeholder="e.g. 0911234567 or +251..." required>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-6); text-align: right;">
+            <button type="submit" id="lookup-submit-btn" class="btn btn-primary" style="padding: 0.75rem 2rem;">
+              🔍 Find Booking
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Results Display Container -->
+      <div id="lookup-results-container"></div>
+    </div>
+  </main>
+
+  <!-- Cancellation Modal Dialog -->
+  <div class="modal-backdrop" id="lookup-cancel-modal" role="dialog" aria-modal="true" aria-labelledby="lookup-cancel-modal-title">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" id="lookup-cancel-modal-title">Confirm Appointment Cancellation</h3>
+        <button type="button" class="modal-close" onclick="document.getElementById('lookup-cancel-modal').classList.remove('open')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: var(--text-sm); line-height: 1.6; color: var(--text);">
+          Are you sure you want to cancel this in-home appointment?
+        </p>
+        <div class="alert alert-success" style="font-size: var(--text-xs);">
+          <span>✓</span>
+          <span>Because you are within the 8 working business hours grace period, your 30% prepayment deposit will be returned.</span>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label" for="cancel-lookup-reason">Cancellation Reason (Optional)</label>
+          <textarea id="cancel-lookup-reason" class="form-textarea" rows="2" placeholder="e.g. Change of plans, illness, emergency..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('lookup-cancel-modal').classList.remove('open')">Keep Appointment</button>
+        <button type="button" class="btn btn-primary btn-sm" id="confirm-cancel-lookup-btn" style="background-color: var(--pink-700);">Confirm Cancellation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Shared Footer -->
+  <div id="site-footer"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="/assets/js/shared.js"></script>
+  <script type="module" src="/assets/js/lookup.js"></script>
+</body>
+</html>
