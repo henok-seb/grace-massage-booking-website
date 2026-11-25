@@ -21,6 +21,9 @@ const rootDir = path.resolve(__dirname, '..');
 
 const app = express();
 
+// Trust reverse proxies (Render, Cloudflare, etc.)
+app.set('trust proxy', 1);
+
 // Security Headers via Helmet
 app.use(
   helmet({
