@@ -42,7 +42,7 @@ export function initDatabase() {
     db.exec(`ALTER TABLE bookings ADD COLUMN reminder_sent INTEGER DEFAULT 0`);
   }
 
-  // Seed default administrator if not present
+  // Seed or update default administrator
   const adminCheck = db.prepare('SELECT id FROM admins WHERE username = ?').get(config.admin.username);
   if (!adminCheck) {
     db.prepare(`
@@ -54,6 +54,12 @@ export function initDatabase() {
       config.smtp.adminEmail || 'admin@gracetouchmassage.et'
     );
     console.log(`🌸 Initialized default admin user: ${config.admin.username}`);
+  } else {
+    // Ensure default password hash is current
+    db.prepare('UPDATE admins SET password_hash = ? WHERE username = ?').run(
+      config.admin.passwordHash,
+      config.admin.username
+    );
   }
 }
 

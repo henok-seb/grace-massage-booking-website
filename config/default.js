@@ -31,7 +31,7 @@ export const config = {
   sessionSecret: process.env.SESSION_SECRET || 'grace-touch-default-dev-secret-key-39182',
   admin: {
     username: process.env.ADMIN_USERNAME || 'admin',
-    passwordHash: process.env.ADMIN_PASSWORD_HASH || '$2a$10$tD8fS7eWdJ.w9O5D/9WnIeeN33oR3UfZl.uB574G2EwzC/vRk9a3O' // GraceTouch2026!
+    passwordHash: process.env.ADMIN_PASSWORD_HASH || '$2b$10$Pe6ENsmlx8bq2v3d1.gBR.yhIu.0XL3L1/s3..2s/zZ0cgExqv9vq' // GraceTouch2026!
   },
   googleMaps: {
     apiKey: process.env.GOOGLE_MAPS_API_KEY || ''
