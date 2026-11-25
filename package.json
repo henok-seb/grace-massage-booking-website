@@ -20,6 +20,9 @@
   ],
   "author": "Grace Touch Massage",
   "license": "ISC",
+  "engines": {
+    "node": "20.x"
+  },
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "better-sqlite3": "^11.8.1",

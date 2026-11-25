@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/locales/(.*)",
+      "destination": "/locales/$1"
+    },
+    {
+      "source": "/admin",
+      "destination": "/public/admin/index.html"
+    },
+    {
+      "source": "/admin/login",
+      "destination": "/public/admin/login.html"
+    },
+    {
+      "source": "/book",
+      "destination": "/public/book.html"
+    },
+    {
+      "source": "/confirmation",
+      "destination": "/public/confirmation.html"
+    },
+    {
+      "source": "/lookup",
+      "destination": "/public/lookup.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/public/terms.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/public/privacy.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/public/$1"
+    }
+  ]
+}

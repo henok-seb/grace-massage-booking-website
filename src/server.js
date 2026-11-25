@@ -165,9 +165,9 @@ app.use((err, req, res, next) => {
   }
 });
 
-// Start Server (Skip automatic listen in test runner)
+// Start Server (Skip automatic listen in test runner or serverless environments like Vercel)
 const isTestEnv = process.env.NODE_ENV === 'test' || process.argv[1]?.includes('test') || process.execArgv.some(a => a.includes('test'));
-if (!isTestEnv) {
+if (!isTestEnv && !process.env.VERCEL) {
   app.listen(config.port, () => {
     console.log(`🌸 Grace Touch Massage server running on http://localhost:${config.port}`);
     console.log(`📍 Timezone: ${config.business.timezone} | Environment: ${config.env}`);

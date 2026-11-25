@@ -37,10 +37,14 @@ export const config = {
     apiKey: process.env.GOOGLE_MAPS_API_KEY || ''
   },
   db: {
-    path: path.resolve(rootDir, process.env.DATABASE_PATH || 'data/database.sqlite')
+    path: process.env.VERCEL
+      ? '/tmp/database.sqlite'
+      : path.resolve(rootDir, process.env.DATABASE_PATH || 'data/database.sqlite')
   },
   upload: {
-    dir: path.resolve(rootDir, process.env.UPLOAD_DIR || 'uploads'),
+    dir: process.env.VERCEL
+      ? '/tmp/uploads'
+      : path.resolve(rootDir, process.env.UPLOAD_DIR || 'uploads'),
     maxSizeMb: parseInt(process.env.MAX_FILE_SIZE_MB || '5', 10)
   },
   smtp: {
