@@ -5,6 +5,7 @@
   "main": "src/server.js",
   "type": "module",
   "scripts": {
+    "build": "npm rebuild better-sqlite3",
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "node --test tests/unit/ tests/integration/",
