@@ -51,6 +51,18 @@ async function executeLookup(reference, phone) {
     submitBtn.disabled = true;
   }
 
+  if (resultsContainer) {
+    resultsContainer.style.display = 'block';
+    resultsContainer.innerHTML = `
+      <div class="card" style="box-shadow: var(--shadow-sm); padding: var(--space-6);">
+        <div class="skeleton skeleton-text heading" style="width: 45%; margin-bottom: var(--space-4);"></div>
+        <div class="skeleton skeleton-text" style="width: 70%; margin-bottom: var(--space-3);"></div>
+        <div class="skeleton skeleton-text" style="width: 55%; margin-bottom: var(--space-6);"></div>
+        <div class="skeleton skeleton-card" style="height: 120px;"></div>
+      </div>
+    `;
+  }
+
   try {
     const res = await fetch('/api/bookings/lookup', {
       method: 'POST',

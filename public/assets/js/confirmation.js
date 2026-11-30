@@ -74,7 +74,12 @@ function renderConfirmationDetails(b) {
     <div class="confirmation-card card" style="max-width: 820px; margin: 0 auto var(--space-12);">
       <!-- Top Celebration Banner -->
       <div style="text-align: center; padding-bottom: var(--space-6); border-bottom: 1px solid var(--border-light); margin-bottom: var(--space-6);">
-        <span style="font-size: 3.5rem;">🌸</span>
+        <div class="success-checkmark-wrapper" aria-hidden="true">
+          <svg class="checkmark-svg" viewBox="0 0 52 52">
+            <circle class="checkmark-circle" cx="26" cy="26" r="24" fill="none"/>
+            <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+          </svg>
+        </div>
         <h2 style="font-size: var(--text-3xl); color: var(--text-dark); margin-bottom: var(--space-2);">
           Thank You for Reserving with Grace Touch!
         </h2>

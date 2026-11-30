@@ -308,7 +308,9 @@ async function loadSlotsForDate(dateStr) {
   const slotsContainer = document.getElementById('time-slots-container');
   if (!slotsContainer) return;
 
-  slotsContainer.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: var(--text-sm);">Loading available appointments in EAT...</div>`;
+  slotsContainer.innerHTML = Array.from({ length: 7 }).map(() => `
+    <div class="skeleton skeleton-btn" style="height: 52px; border-radius: var(--radius-md);"></div>
+  `).join('');
 
   const defaultSlots = [
     '08:30', '10:00', '11:30', '13:00', '14:30', '16:00', '17:00'

@@ -79,7 +79,11 @@
          1. HERO SECTION
          ======================================================================= -->
     <section class="hero-section" id="hero" aria-labelledby="hero-heading">
-      <div class="container">
+      <!-- Ambient Decorative Floating Orbs (Phase 2 Premium Visuals) -->
+      <div class="hero-ambient-shape hero-shape-1" aria-hidden="true"></div>
+      <div class="hero-ambient-shape hero-shape-2" aria-hidden="true"></div>
+
+      <div class="container" style="position: relative; z-index: 1;">
         <div class="hero-grid">
           <div class="hero-content">
             <div class="hero-pill">
@@ -151,7 +155,7 @@
          ======================================================================= -->
     <section class="section about-section" id="about" aria-labelledby="about-heading">
       <div class="container">
-        <div class="about-grid">
+        <div class="about-grid reveal-on-scroll">
           <div class="about-photo-wrap">
             <div class="about-photo-card">
               <img src="/assets/images/owner.jpg" alt="Helen Tadesse, Founder of Grace Touch Massage" width="500" height="580" loading="lazy">
@@ -229,7 +233,7 @@
         </div>
 
         <!-- 4-Step How It Works -->
-        <div class="how-it-works-grid">
+        <div class="how-it-works-grid reveal-stagger">
           <div class="step-card">
             <div class="step-number-badge">1</div>
             <h4>Book Online</h4>
@@ -270,7 +274,7 @@
           </p>
         </div>
 
-        <div class="packages-grid">
+        <div class="packages-grid reveal-stagger">
           <!-- Package 1: Single Harmony -->
           <div class="package-card" data-package-id="single">
             <div>
@@ -376,22 +380,22 @@
          ======================================================================= -->
     <section class="section section-alt" id="reviews" aria-labelledby="reviews-heading">
       <div class="container">
-        <!-- Trust Metrics Banner -->
-        <div class="stats-banner">
+        <!-- Trust Metrics Banner with Animated Counters (Phase 2) -->
+        <div class="stats-banner reveal-on-scroll">
           <div class="stat-item">
-            <div class="stat-num">1,200+</div>
+            <div class="stat-num" data-counter="1200" data-suffix="+">1,200+</div>
             <div class="stat-desc">In-Home Sessions</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num">4.9 / 5</div>
+            <div class="stat-num" data-counter="4.9" data-decimals="1" data-suffix=" / 5">4.9 / 5</div>
             <div class="stat-desc">Client Satisfaction</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num">100%</div>
+            <div class="stat-num" data-counter="100" data-suffix="%">100%</div>
             <div class="stat-desc">Female Certified Staff</div>
           </div>
           <div class="stat-item">
-            <div class="stat-num">10</div>
+            <div class="stat-num" data-counter="10" data-suffix="">10</div>
             <div class="stat-desc">Addis Sub-Cities Served</div>
           </div>
         </div>
@@ -493,7 +497,7 @@
           <p class="section-subtitle">Everything you need to know about our in-home mobile massage service.</p>
         </div>
 
-        <div class="faq-container">
+        <div class="faq-container reveal-on-scroll">
           <!-- FAQ 1 -->
           <div class="faq-item">
             <button class="faq-question-btn" aria-expanded="false" aria-controls="faq-ans-1">

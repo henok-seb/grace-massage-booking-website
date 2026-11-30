@@ -200,3 +200,24 @@ ul, ol {
     padding-right: max(var(--space-4), var(--sar, env(safe-area-inset-right, 0px)));
   }
 }
+
+/* ============================================================
+   VIEW TRANSITIONS API ENHANCEMENT
+   ============================================================ */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+  animation-timing-function: var(--ease-out-smooth, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

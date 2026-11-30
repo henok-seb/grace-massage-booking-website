@@ -22,9 +22,18 @@
 
   <main class="container section">
     <div id="confirmation-content">
-      <div style="text-align: center; padding: 60px 0;">
-        <div class="btn-loading" style="display: inline-block; width: 40px; height: 40px; margin-bottom: 16px;"></div>
-        <p style="color: var(--muted);">Retrieving booking reservation details...</p>
+      <div class="card" style="max-width: 820px; margin: 0 auto var(--space-12); padding: var(--space-8);">
+        <div style="text-align: center; margin-bottom: var(--space-6);">
+          <div class="skeleton" style="width: 64px; height: 64px; border-radius: 50%; margin: 0 auto var(--space-4);"></div>
+          <div class="skeleton skeleton-text heading" style="width: 60%; margin: 0 auto var(--space-3);"></div>
+          <div class="skeleton skeleton-text" style="width: 40%; margin: 0 auto var(--space-4);"></div>
+          <div style="display: flex; justify-content: center; gap: var(--space-3);">
+            <div class="skeleton" style="width: 140px; height: 36px; border-radius: var(--radius-full);"></div>
+            <div class="skeleton" style="width: 180px; height: 36px; border-radius: var(--radius-full);"></div>
+          </div>
+        </div>
+        <div class="skeleton skeleton-card" style="height: 120px; margin-bottom: var(--space-6);"></div>
+        <div class="skeleton skeleton-card" style="height: 200px;"></div>
       </div>
     </div>
   </main>

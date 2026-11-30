@@ -73,6 +73,75 @@
   }
 }
 
+/* --------------------------------------------------------------------------
+   Animated Success Checkmark (Phase 2 Motion)
+   -------------------------------------------------------------------------- */
+.success-checkmark-wrapper {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkmark-svg {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: block;
+  stroke-width: 3.5;
+  stroke: var(--pink-500);
+  stroke-miterlimit: 10;
+  box-shadow: inset 0 0 0 var(--pink-500);
+  animation: fillCheckmark 0.4s ease-in-out 0.4s forwards, scaleCheckmark 0.3s var(--ease-spring) 0.8s both;
+}
+
+.checkmark-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 3.5;
+  stroke-miterlimit: 10;
+  stroke: var(--pink-500);
+  fill: none;
+  animation: strokeCircle 0.6s var(--ease-out-smooth) forwards;
+}
+
+.checkmark-check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  stroke: var(--white);
+  animation: strokeCheck 0.35s var(--ease-out-smooth) 0.5s forwards;
+}
+
+@keyframes strokeCircle {
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes strokeCheck {
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes fillCheckmark {
+  100% { box-shadow: inset 0 0 0 36px var(--pink-500); }
+}
+
+@keyframes scaleCheckmark {
+  0%, 100% { transform: none; }
+  50% { transform: scale3d(1.12, 1.12, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkmark-svg,
+  .checkmark-circle,
+  .checkmark-check {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    box-shadow: inset 0 0 0 36px var(--pink-500) !important;
+  }
+}
+
 .step-panel-header {
   margin-bottom: var(--space-6);
   padding-bottom: var(--space-4);

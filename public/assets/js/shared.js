@@ -10,6 +10,7 @@ export function initSharedUI() {
   renderFooter();
   initMobileMenu();
   initStickyHeader();
+  initViewTransitions();
   i18n.init();
   registerServiceWorker();
 }
@@ -291,6 +292,39 @@ export function closeModal(modalId) {
     modal.classList.remove('open');
     document.body.style.overflow = '';
   }
+}
+
+// View Transitions API helper for smooth page navigation with graceful fallback
+export function initViewTransitions() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+  if (!document.startViewTransition) return;
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (!link) return;
+
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith('javascript:')) {
+      return;
+    }
+    if (link.target === '_blank' || link.hasAttribute('download')) {
+      return;
+    }
+
+    try {
+      const url = new URL(href, window.location.origin);
+      if (url.origin === window.location.origin && url.pathname !== window.location.pathname) {
+        e.preventDefault();
+        document.startViewTransition(() => {
+          window.location.href = href;
+        });
+      }
+    } catch {
+      // Fall back to standard browser navigation
+    }
+  });
 }
 
 // CSRF Token Helper
