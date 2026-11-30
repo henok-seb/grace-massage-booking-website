@@ -12,6 +12,7 @@
     "create-admin": "node scripts/create-admin.js",
     "check-i18n": "node scripts/check-i18n.js",
     "test": "node scripts/run-tests.js",
+    "test:e2e": "node scripts/run-e2e.js",
     "simulate": "node scripts/simulate-full-flow.js"
   },
   "keywords": [
@@ -41,5 +42,8 @@
     "multer": "^1.4.5-lts.1",
     "nodemailer": "^6.10.0",
     "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
   }
 }

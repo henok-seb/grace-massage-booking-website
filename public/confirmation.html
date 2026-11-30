@@ -43,7 +43,7 @@
     <div class="modal-container">
       <div class="modal-header">
         <h3 class="modal-title" id="cancel-modal-title" data-i18n="cancellationModal.title">Cancel In-Home Appointment</h3>
-        <button type="button" class="modal-close" onclick="document.getElementById('cancel-modal').classList.remove('open')">&times;</button>
+        <button type="button" class="modal-close" id="cancel-modal-close-x">&times;</button>
       </div>
       <div class="modal-body">
         <p style="font-size: var(--text-sm); line-height: 1.6; color: var(--text);" data-i18n="cancellationModal.withinGracePeriod">
@@ -58,7 +58,7 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('cancel-modal').classList.remove('open')" data-i18n="cancellationModal.keepBtn">Keep Appointment</button>
+        <button type="button" class="btn btn-outline btn-sm" id="cancel-modal-keep-btn" data-i18n="cancellationModal.keepBtn">Keep Appointment</button>
         <button type="button" class="btn btn-primary btn-sm" id="confirm-cancel-action-btn" style="background-color: var(--pink-700);" data-i18n="cancellationModal.confirmCancelBtn">Confirm Cancellation</button>
       </div>
     </div>

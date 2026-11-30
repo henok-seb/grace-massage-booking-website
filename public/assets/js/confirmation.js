@@ -128,7 +128,7 @@ function renderConfirmationDetails(b) {
         <!-- Reference & Status Badges -->
         <div style="display: flex; align-items: center; justify-content: center; gap: var(--space-3); flex-wrap: wrap;">
           <div style="background: var(--pink-50); border: 1px dashed var(--pink-300); padding: 8px 18px; border-radius: var(--radius-full); font-weight: 700; font-family: monospace; font-size: var(--text-lg); color: var(--pink-800);">
-            ${i18n.t('confirmation.refLabel')}: ${b.reference}
+            ${i18n.t('confirmation.refLabel')}: <span class="confirmation-ref">${b.reference}</span>
           </div>
           <span class="badge ${statusClass}" style="font-size: var(--text-sm); padding: 8px 16px;">
             ● ${statusLabel}
@@ -245,6 +245,14 @@ function renderConfirmationDetails(b) {
   const confirmCancelBtn = document.getElementById('confirm-cancel-action-btn');
   const cancelModal = document.getElementById('cancel-modal');
   const cancelReasonInput = document.getElementById('cancel-reason-input');
+
+  const closeCancelModal = () => {
+    if (cancelModal) cancelModal.classList.remove('open');
+  };
+  const closeX = document.getElementById('cancel-modal-close-x');
+  const keepBtn = document.getElementById('cancel-modal-keep-btn');
+  if (closeX) closeX.addEventListener('click', closeCancelModal);
+  if (keepBtn) keepBtn.addEventListener('click', closeCancelModal);
 
   if (cancelBtn) {
     cancelBtn.addEventListener('click', () => {

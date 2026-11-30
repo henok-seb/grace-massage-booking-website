@@ -228,6 +228,14 @@ function setupCancelModalActions() {
   const confirmBtn = document.getElementById('confirm-cancel-lookup-btn');
   const reasonInput = document.getElementById('cancel-lookup-reason');
 
+  const closeLookupModal = () => {
+    if (modal) modal.classList.remove('open');
+  };
+  const closeX = document.getElementById('lookup-modal-close-x');
+  const keepBtn = document.getElementById('lookup-modal-keep-btn');
+  if (closeX) closeX.addEventListener('click', closeLookupModal);
+  if (keepBtn) keepBtn.addEventListener('click', closeLookupModal);
+
   if (confirmBtn) {
     confirmBtn.addEventListener('click', async () => {
       if (!currentLoadedBooking) return;
@@ -265,22 +273,6 @@ function setupCancelModalActions() {
       }
     });
   }
-}
-
-function showLookupAlert(msg, type = 'error') {
-  const box = document.getElementById('lookup-alert-box');
-  if (box) {
-    box.className = `alert alert-${type}`;
-    box.textContent = msg;
-    box.style.display = 'block';
-  } else {
-    alert(msg);
-  }
-}
-
-function hideLookupAlert() {
-  const box = document.getElementById('lookup-alert-box');
-  if (box) box.style.display = 'none';
 }
 
 function showLookupAlert(msg, type = 'error') {

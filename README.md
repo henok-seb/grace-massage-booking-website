@@ -368,17 +368,30 @@ Or trigger programmatically via `notificationService.send24HourReminders()`.
 
 ---
 
-## 11. Running the Automated Test Suite & i18n Quality Checks
+## 11. Running the Automated Test Suite & Quality Verification
 
-Grace Touch Massage includes 55 automated unit and integration tests using Node.js's built-in test runner, plus dedicated i18n parity tooling:
+Grace Touch Massage includes 55 automated unit/integration tests, full Playwright end-to-end mobile flow testing, full-lifecycle simulation, and dedicated i18n parity validation:
 
 ```bash
-# Run all automated unit and integration tests:
+# 1. Run all 55 automated unit and integration tests (Node 20+ TAP test runner):
 npm test
 
-# Run i18n parity and translation integrity verification:
+# 2. Run i18n parity check (verifies 267 translation keys with 100% parity and 0 empty strings):
 npm run check-i18n
+
+# 3. Run Playwright E2E and multi-viewport responsive tests (320px, 360px, 390px, 430px, 768px, 1024px, 1440px):
+npm run test:e2e
+
+# 4. Run end-to-end customer + admin + cancellation lifecycle simulator:
+npm run simulate
 ```
+
+All Playwright visual screenshots are saved to `reports/screenshots/`:
+- `mobile-landing-en.png` / `mobile-landing-am.png` (360px mobile view)
+- `desktop-landing-en.png` / `desktop-landing-am.png` (1280px desktop view)
+- `mobile-booking-step1.png` / `mobile-booking-step3.png` (mobile booking flow)
+- `mobile-confirmation.png` (booking confirmation with reference and status badge)
+- `mobile-lookup-result.png` (self-service booking lookup)
 
 ---
 
@@ -450,7 +463,37 @@ server {
 }
 ```
 
-### 3. Database Backup
+### 3. Deploying on Render (Cloud PaaS)
+
+To deploy Grace Touch Massage seamlessly on Render:
+
+1. **Repository Configuration**:
+   The repository includes `.node-version` (`20.18.0`), `.nvmrc` (`20.18.0`), and `"engines": { "node": "20.x" }` in `package.json`, along with `"postinstall": "npm rebuild better-sqlite3"` and `"build": "npm rebuild better-sqlite3"`.
+
+2. **Render Service Settings**:
+   - **Runtime**: `Node`
+   - **Build Command**: `npm install`
+   - **Start Command**: `npm start`
+   - **Environment Variables**:
+     - `NODE_VERSION`: `20.18.0`
+     - `SESSION_SECRET`: `<generate-a-strong-random-64-char-string>`
+     - `ADMIN_PASSWORD_HASH`: `<generate-with-npm-run-create-admin>`
+     - `NODE_ENV`: `production`
+
+3. **Resolving `NODE_MODULE_VERSION` Mismatches**:
+   If Render displays the following error during deployment:
+   ```
+   Error: The module '/opt/render/project/src/node_modules/better-sqlite3/build/Release/better_sqlite3.node'
+   was compiled against a different Node.js version using NODE_MODULE_VERSION 137.
+   This version of Node.js requires NODE_MODULE_VERSION 115.
+   ```
+   - **Root Cause**: Render compiled `better-sqlite3` during the build step using Node 23 (`MODULE_VERSION 137`) or retained cached build artifacts from Node 23, while the runtime executed under Node 20 (`MODULE_VERSION 115`).
+   - **Fix**:
+     1. Verify `NODE_VERSION=20.18.0` is present in the Render **Environment** tab.
+     2. In the Render Dashboard, click **Manual Deploy** ➔ select **"Clear build cache & deploy"**.
+     3. Render will compile native modules cleanly with Node 20.18.0 and launch the server without issues.
+
+### 4. Database Backup
 Because `better-sqlite3` runs in WAL mode (`Write-Ahead Logging`), creating a live hot backup is simple and risk-free:
 ```bash
 sqlite3 data/database.sqlite ".backup 'backups/backup_$(date +%Y%m%d_%H%M%S).sqlite'"
