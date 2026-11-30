@@ -135,7 +135,9 @@ async function runEndToEndSimulation() {
       body: JSON.stringify({ username: 'admin', password: 'GraceTouch2026!' })
     });
     if (loginRes.status !== 200) throw new Error(`Admin login failed: ${loginRes.status}`);
-    const adminCookie = loginRes.headers.get('set-cookie')?.split(';')[0];
+    const setCookie = loginRes.headers.get('set-cookie') || '';
+    const match = setCookie.match(/gt_admin_session=[^;]+/);
+    const adminCookie = match ? match[0] : setCookie.split(';')[0];
     console.log(`  ✓ Authenticated as Administrator! Session established.`);
 
     // 5a. Check KPIs

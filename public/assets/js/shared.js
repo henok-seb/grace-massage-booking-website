@@ -242,6 +242,15 @@ export function closeModal(modalId) {
   }
 }
 
+// CSRF Token Helper
+export function getCsrfToken() {
+  const match = document.cookie.match(/(?:^|;\s*)gt_csrf=([^;]*)/);
+  return match ? decodeURIComponent(match[1]) : '';
+}
+    document.body.style.overflow = '';
+  }
+}
+
 // Auto-initialize when loaded
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initSharedUI);

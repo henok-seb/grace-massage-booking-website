@@ -13,6 +13,7 @@ import { config } from '../config/default.js';
 import apiRoutes from './routes/apiRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import { requireAdminAuth } from './middleware/auth.js';
+import { csrfTokenMiddleware, csrfValidateMiddleware } from './middleware/csrf.js';
 import schedulerService from './services/schedulerService.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -57,10 +58,42 @@ app.use(
   })
 );
 
-app.use(cors());
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+// Restrict CORS to application origin
+const allowedOrigins = [
+  config.appUrl,
+  `http://localhost:${config.port}`,
+  `http://127.0.0.1:${config.port}`
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+      if (
+        config.env !== 'production' ||
+        allowedOrigins.length === 0 ||
+        allowedOrigins.some((allowed) => origin.startsWith(allowed))
+      ) {
+        return callback(null, true);
+      }
+      return callback(new Error('Blocked by CORS policy'));
+    },
+    credentials: true
+  })
+);
+
+// Strictly limit request body payloads (files stream via multer)
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 app.use(cookieParser(config.sessionSecret));
+
+// CSRF Defense for State-Changing Requests
+app.use(csrfTokenMiddleware);
+app.use(csrfValidateMiddleware);
+
+app.get('/api/csrf-token', (req, res) => {
+  res.json({ csrfToken: req.cookies?.gt_csrf || '' });
+});
 
 // Serve translation files from /locales
 app.use('/locales', express.static(path.join(rootDir, 'locales')));

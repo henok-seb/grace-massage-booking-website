@@ -25,13 +25,22 @@ try {
   process.exit(1);
 }
 
+// Production Environment Validation
+if (process.env.NODE_ENV === 'production') {
+  if (!process.env.SESSION_SECRET || !process.env.ADMIN_PASSWORD_HASH) {
+    console.error('❌ FATAL: Production startup requires SESSION_SECRET and ADMIN_PASSWORD_HASH environment variables.');
+    process.exit(1);
+  }
+}
+
 export const config = {
   env: process.env.NODE_ENV || 'development',
   port: parseInt(process.env.PORT || '3000', 10),
-  sessionSecret: process.env.SESSION_SECRET || 'grace-touch-default-dev-secret-key-39182',
+  appUrl: process.env.APP_URL || '',
+  sessionSecret: process.env.SESSION_SECRET || (process.env.NODE_ENV === 'test' ? 'test-secret-key' : 'dev-secret-grace-touch-change-in-prod'),
   admin: {
     username: process.env.ADMIN_USERNAME || 'admin',
-    passwordHash: process.env.ADMIN_PASSWORD_HASH || '$2b$10$Pe6ENsmlx8bq2v3d1.gBR.yhIu.0XL3L1/s3..2s/zZ0cgExqv9vq' // GraceTouch2026!
+    passwordHash: process.env.ADMIN_PASSWORD_HASH || ''
   },
   googleMaps: {
     apiKey: process.env.GOOGLE_MAPS_API_KEY || ''

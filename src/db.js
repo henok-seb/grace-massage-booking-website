@@ -42,24 +42,27 @@ export function initDatabase() {
     db.exec(`ALTER TABLE bookings ADD COLUMN reminder_sent INTEGER DEFAULT 0`);
   }
 
-  // Seed or update default administrator
-  const adminCheck = db.prepare('SELECT id FROM admins WHERE username = ?').get(config.admin.username);
-  if (!adminCheck) {
-    db.prepare(`
-      INSERT INTO admins (username, password_hash, email, role)
-      VALUES (?, ?, ?, 'admin')
-    `).run(
-      config.admin.username,
-      config.admin.passwordHash,
-      config.smtp.adminEmail || 'admin@gracetouchmassage.et'
-    );
-    console.log(`🌸 Initialized default admin user: ${config.admin.username}`);
-  } else {
-    // Ensure default password hash is current
-    db.prepare('UPDATE admins SET password_hash = ? WHERE username = ?').run(
-      config.admin.passwordHash,
-      config.admin.username
-    );
+  const adminCols = db.prepare(`PRAGMA table_info(admins)`).all();
+  if (!adminCols.some(c => c.name === 'failed_attempts')) {
+    db.exec(`ALTER TABLE admins ADD COLUMN failed_attempts INTEGER DEFAULT 0`);
+  }
+  if (!adminCols.some(c => c.name === 'locked_until')) {
+    db.exec(`ALTER TABLE admins ADD COLUMN locked_until DATETIME DEFAULT NULL`);
+  }
+
+  // Seed administrator if configured via environment variables and not present
+  if (config.admin.username && config.admin.passwordHash) {
+    const adminCheck = db.prepare('SELECT id FROM admins WHERE username = ?').get(config.admin.username);
+    if (!adminCheck) {
+      db.prepare(`
+        INSERT INTO admins (username, password_hash, email, role)
+        VALUES (?, ?, ?, 'admin')
+      `).run(
+        config.admin.username,
+        config.admin.passwordHash,
+        config.smtp.adminEmail || 'admin@gracetouchmassage.et'
+      );
+    }
   }
 }
 

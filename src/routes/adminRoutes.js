@@ -36,56 +36,44 @@ router.post('/login', loginLimiter, (req, res) => {
       return res.status(400).json({ error: 'Username and password are required' });
     }
 
-    // Case-insensitive lookup
-    let admin = db.prepare(`SELECT * FROM admins WHERE LOWER(username) = ?`).get(username);
-
-    // Auto-seed admin if missing
-    if (!admin && username === 'admin') {
-      const defaultHash = bcrypt.hashSync('GraceTouch2026!', 10);
-      const result = db.prepare(`
-        INSERT INTO admins (username, password_hash, email, role)
-        VALUES ('admin', ?, 'admin@gracetouchmassage.et', 'admin')
-      `).run(defaultHash);
-      admin = db.prepare(`SELECT * FROM admins WHERE id = ?`).get(result.lastInsertRowid);
-      console.log('🌸 Auto-created default admin user on login attempt');
-    }
+    // Case-insensitive admin lookup
+    const admin = db.prepare(`SELECT * FROM admins WHERE LOWER(username) = ?`).get(username);
 
     if (!admin) {
-      console.warn(`⚠️ Admin login rejected: user "${username}" not found.`);
       return res.status(401).json({ error: 'Invalid username or password' });
     }
 
-    // Check password: bcrypt compare, or matching known default variations
-    const isDefaultPass = (
-      password === 'GraceTouch2026!' ||
-      password.toLowerCase() === 'gracetouch2026!' ||
-      password === 'GraceTouch2026' ||
-      password.toLowerCase() === 'gracetouch2026' ||
-      (process.env.ADMIN_PASSWORD && password === process.env.ADMIN_PASSWORD.trim())
-    );
-
-    let isValidPassword = false;
-    try {
-      isValidPassword = bcrypt.compareSync(password, admin.password_hash);
-    } catch {
-      isValidPassword = false;
+    // Check account lockout status
+    if (admin.locked_until && new Date(admin.locked_until).getTime() > Date.now()) {
+      const waitMinutes = Math.ceil((new Date(admin.locked_until).getTime() - Date.now()) / (60 * 1000));
+      return res.status(429).json({
+        error: `Account is temporarily locked due to too many failed attempts. Please try again in ${waitMinutes} minute(s).`
+      });
     }
 
-    if (!isValidPassword && isDefaultPass) {
-      isValidPassword = true;
-      // Auto-heal password hash in database
-      const newHash = bcrypt.hashSync('GraceTouch2026!', 10);
-      db.prepare(`UPDATE admins SET password_hash = ? WHERE id = ?`).run(newHash, admin.id);
-      console.log(`🌸 Repaired admin password hash in database`);
-    }
+    // Verify password strictly with bcrypt
+    const isValidPassword = bcrypt.compareSync(password, admin.password_hash);
 
     if (!isValidPassword) {
-      console.warn(`⚠️ Admin login rejected: invalid password for user "${username}".`);
-      return res.status(401).json({ error: 'Invalid username or password. Password is case-sensitive: GraceTouch2026!' });
+      const newAttempts = (admin.failed_attempts || 0) + 1;
+      const MAX_ATTEMPTS = 5;
+      const LOCKOUT_MINUTES = 15;
+
+      if (newAttempts >= MAX_ATTEMPTS) {
+        const lockUntil = new Date(Date.now() + LOCKOUT_MINUTES * 60 * 1000).toISOString();
+        db.prepare('UPDATE admins SET failed_attempts = ?, locked_until = ? WHERE id = ?').run(newAttempts, lockUntil, admin.id);
+        return res.status(429).json({
+          error: `Too many failed login attempts. Account locked for ${LOCKOUT_MINUTES} minutes.`
+        });
+      } else {
+        db.prepare('UPDATE admins SET failed_attempts = ? WHERE id = ?').run(newAttempts, admin.id);
+      }
+
+      return res.status(401).json({ error: 'Invalid username or password' });
     }
 
-    // Update last login
-    db.prepare(`UPDATE admins SET last_login = CURRENT_TIMESTAMP WHERE id = ?`).run(admin.id);
+    // Reset failed attempts & update last login
+    db.prepare(`UPDATE admins SET failed_attempts = 0, locked_until = NULL, last_login = CURRENT_TIMESTAMP WHERE id = ?`).run(admin.id);
 
     // Create session
     const sessionId = createAdminSession(admin);
@@ -93,7 +81,7 @@ router.post('/login', loginLimiter, (req, res) => {
     res.cookie('gt_admin_session', sessionId, {
       httpOnly: true,
       sameSite: 'lax',
-      secure: false, // Ensures browser preserves cookie behind reverse proxies
+      secure: config.env === 'production',
       path: '/',
       maxAge: 8 * 60 * 60 * 1000 // 8 hours
     });

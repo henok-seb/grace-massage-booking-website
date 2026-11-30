@@ -11,6 +11,8 @@ CREATE TABLE IF NOT EXISTS admins (
   password_hash TEXT NOT NULL,
   email TEXT,
   role TEXT DEFAULT 'admin',
+  failed_attempts INTEGER DEFAULT 0,
+  locked_until DATETIME DEFAULT NULL,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   last_login DATETIME
 );
