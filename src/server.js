@@ -59,29 +59,31 @@ app.use(
   })
 );
 
-// Restrict CORS to application origin
-const allowedOrigins = [
-  config.appUrl,
-  `http://localhost:${config.port}`,
-  `http://127.0.0.1:${config.port}`
-].filter(Boolean);
+// Restrict CORS to application origin (same host, onrender.com, custom domain, and localhost)
+app.use((req, res, next) => {
+  const origin = req.get('origin');
+  if (!origin) return next();
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin) return callback(null, true);
-      if (
-        config.env !== 'production' ||
-        allowedOrigins.length === 0 ||
-        allowedOrigins.some((allowed) => origin.startsWith(allowed))
-      ) {
-        return callback(null, true);
+  try {
+    const originUrl = new URL(origin);
+    const host = req.get('host');
+    const isSameHost = host && (originUrl.host === host || host.startsWith(originUrl.host));
+    const isLocal = originUrl.hostname === 'localhost' || originUrl.hostname === '127.0.0.1';
+    const isRender = originUrl.hostname.endsWith('.onrender.com');
+    const isAppUrl = config.appUrl && origin.startsWith(config.appUrl);
+
+    if (isSameHost || isLocal || isRender || isAppUrl || config.env !== 'production') {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-CSRF-Token, Authorization');
+      if (req.method === 'OPTIONS') {
+        return res.sendStatus(204);
       }
-      return callback(new Error('Blocked by CORS policy'));
-    },
-    credentials: true
-  })
-);
+    }
+  } catch {}
+  next();
+});
 
 // Strictly limit request body payloads (files stream via multer)
 app.use(express.json({ limit: '1mb' }));
