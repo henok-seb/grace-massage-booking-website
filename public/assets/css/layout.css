@@ -144,67 +144,187 @@
 /* --------------------------------------------------------------------------
    Mobile Navigation Toggle & Drawer
    -------------------------------------------------------------------------- */
-.mobile-toggle {
+.mobile-nav-actions {
   display: none;
+}
+
+.mobile-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   background: transparent;
   border: none;
+  border-radius: var(--radius-md);
   cursor: pointer;
-  padding: var(--space-2);
+  padding: 0;
   flex-direction: column;
   gap: 5px;
+  touch-action: manipulation;
 }
 
 .hamburger-bar {
-  width: 24px;
+  width: 22px;
   height: 2px;
   background-color: var(--text-dark);
   border-radius: 2px;
   transition: all var(--transition-normal);
 }
 
-.mobile-drawer {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  background-color: var(--white);
-  border-bottom: 1px solid var(--border-light);
-  box-shadow: var(--shadow-lg);
-  padding: var(--space-6);
+.mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 20, 25, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1050;
   opacity: 0;
-  transform: translateY(-8px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.mobile-drawer-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 85vw);
+  height: 100vh;
+  background-color: var(--white);
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  padding: max(var(--space-6), var(--sat, 16px)) var(--space-5) max(var(--space-6), var(--sab, 16px));
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .mobile-drawer.open {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.mobile-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.mobile-drawer-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  background: var(--pink-50);
+  border: 1px solid var(--pink-200);
+  border-radius: 50%;
+  font-size: 1.25rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.mobile-drawer-close:hover {
+  background: var(--pink-100);
+  color: var(--pink-700);
+}
+
+.mobile-drawer-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
 }
 
 .mobile-link {
   font-size: var(--text-base);
   font-weight: 600;
   color: var(--text-dark);
-  padding: var(--space-2) 0;
+  padding: var(--space-3) 0;
   border-bottom: 1px solid var(--pink-50);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .mobile-link:hover {
   color: var(--pink-500);
 }
 
+.mobile-drawer-footer {
+  margin-top: auto;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
 @media (max-width: 900px) {
   .desktop-nav {
+    display: none !important;
+  }
+  .mobile-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .mobile-header-cta {
+    padding: 0.45rem 1rem;
+    font-size: var(--text-xs);
+    min-height: 38px;
+    font-weight: 700;
+  }
+  .brand-logo img {
+    height: 36px;
+    max-width: 175px;
+  }
+}
+
+@media (max-width: 640px) {
+  .top-announcement-bar {
+    font-size: 11px;
+    padding: 4px 0;
+  }
+  .header-phone {
     display: none;
   }
-  .mobile-toggle {
-    display: flex;
+  .trust-badge-line {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 220px;
   }
-  .mobile-drawer {
-    display: block;
+}
+
+@media (max-width: 360px) {
+  .trust-badge-line {
+    max-width: 165px;
+    font-size: 10px;
+  }
+  .brand-logo img {
+    height: 32px;
+    max-width: 150px;
+  }
+  .mobile-header-cta {
+    padding: 0.35rem 0.75rem;
+    font-size: 11px;
   }
 }
 

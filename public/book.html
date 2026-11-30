@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Book Your In-Home Massage | Grace Touch Massage Addis Ababa</title>
   <meta name="description" content="Reserve your certified in-home therapeutic massage with Grace Touch Massage. Exclusively for women and couples in Addis Ababa, Ethiopia.">
   
@@ -41,7 +41,7 @@
       <!-- Left Column: Multi-Step Interactive Form -->
       <section class="booking-form-card" aria-label="Booking steps form">
         
-        <!-- Progress Stepper -->
+        <!-- Desktop Progress Stepper -->
         <div class="stepper-container" aria-label="Booking Progress">
           <div class="stepper">
             <div class="step-item active" data-step-indicator="1">
@@ -67,6 +67,55 @@
             <div class="step-item pending" data-step-indicator="6">
               <div class="step-bubble">6</div>
               <div class="step-label" data-i18n="booking.steps.confirm">Review</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Compact Progress Indicator (Step X of 6) -->
+        <div class="mobile-step-indicator" id="mobile-step-indicator">
+          <div class="mobile-step-info">
+            <span class="mobile-step-count" id="mobile-step-count">Step 1 of 6</span>
+            <span class="mobile-step-title" id="mobile-step-title">Choose Experience</span>
+          </div>
+          <div class="mobile-step-progress-track">
+            <div class="mobile-step-progress-fill" id="mobile-step-progress-fill" style="width: 16.66%;"></div>
+          </div>
+        </div>
+
+        <!-- Mobile Collapsible Step Summary Banner -->
+        <div class="mobile-step-summary-banner" id="mobile-step-summary-banner">
+          <button type="button" class="mobile-step-summary-header" id="mobile-step-summary-toggle" aria-expanded="false">
+            <div class="mobile-summary-mini">
+              <span class="summary-package-name">Single Harmony</span>
+              <span style="color: var(--muted);">&bull;</span>
+              <span class="mobile-summary-mini-deposit">Deposit: <span class="summary-prepayment">450 ETB</span></span>
+            </div>
+            <span class="mobile-summary-mini-toggle" id="mobile-summary-toggle-text">Summary ▼</span>
+          </button>
+          <div class="mobile-step-summary-content" id="mobile-step-summary-content" style="display: none;">
+            <div class="summary-row">
+              <span>Duration:</span>
+              <span class="summary-package-duration">60 Minutes</span>
+            </div>
+            <div class="summary-row">
+              <span>Date &amp; Time:</span>
+              <span class="summary-datetime">Not selected</span>
+            </div>
+            <div class="summary-row">
+              <span>Location:</span>
+              <span class="summary-address">Bole, Addis Ababa</span>
+            </div>
+            <div class="summary-row">
+              <span>Total Amount:</span>
+              <strong class="summary-subtotal">1,500 ETB</strong>
+            </div>
+            <div class="summary-row">
+              <span>30% Deposit Due:</span>
+              <strong class="summary-prepayment" style="color: var(--pink-700);">450 ETB</strong>
+            </div>
+            <div class="summary-row">
+              <span>Balance After Service:</span>
+              <span class="summary-balance">1,050 ETB</span>
             </div>
           </div>
         </div>
@@ -156,7 +205,7 @@
               <label class="form-label" for="phone-input">
                 Ethiopian Phone Number <span class="required">*</span>
               </label>
-              <input type="tel" id="phone-input" class="form-input" placeholder="e.g. 0911234567 or +251911234567" required>
+              <input type="tel" id="phone-input" class="form-input" placeholder="e.g. 0911234567 or +251911234567" required autocomplete="tel" inputmode="tel">
               <span class="form-hint">Accepted formats: 09..., 07..., +2519..., +2517...</span>
             </div>
 
@@ -164,7 +213,7 @@
               <label class="form-label" for="email-input">
                 Email Address <span style="font-size: var(--text-xs); color: var(--muted);">(Optional for confirmation receipt)</span>
               </label>
-              <input type="email" id="email-input" class="form-input" placeholder="e.g. client@example.com">
+              <input type="email" id="email-input" class="form-input" placeholder="e.g. client@example.com" autocomplete="email" inputmode="email">
             </div>
           </div>
 
@@ -200,16 +249,29 @@
           </div>
 
           <div class="date-time-grid">
-            <div class="form-group">
-              <label class="form-label" for="date-picker-input">Select Date <span class="required">*</span></label>
-              <input type="date" id="date-picker-input" class="form-input" required>
-              <span class="form-hint">Dates earlier than 24 hours are disabled.</span>
+            <div class="date-scroller-wrap">
+              <div class="flex items-center justify-between" style="margin-bottom: var(--space-2);">
+                <label class="form-label" style="margin-bottom: 0;" for="date-picker-input">Select Date (EAT) <span class="required">*</span></label>
+                <div class="flex items-center gap-2">
+                  <span id="selected-date-badge" style="font-size: var(--text-xs); font-weight: 700; color: var(--pink-700); background: var(--pink-100); padding: 2px 8px; border-radius: var(--radius-full);"></span>
+                  <label for="date-picker-input" style="font-size: var(--text-xs); color: var(--pink-600); cursor: pointer; text-decoration: underline; margin-bottom: 0;">📅 Other Date</label>
+                </div>
+              </div>
+              
+              <!-- Touch-friendly horizontal date scroller -->
+              <div class="horizontal-date-scroller" id="horizontal-date-scroller" role="radiogroup" aria-label="Available appointment dates">
+                <!-- Dynamically populated with touch cards -->
+              </div>
+
+              <!-- Synced date input (also usable for custom calendar picker) -->
+              <input type="date" id="date-picker-input" class="form-input" style="margin-top: var(--space-2); display: none;" required>
+              <span class="form-hint">Operating Hours: Mon – Sat, 08:00 AM – 06:00 PM. Earliest appointment is strictly 24 hours from now.</span>
             </div>
 
             <div>
               <label class="form-label">Available Time Slots (EAT) <span class="required">*</span></label>
               <div class="slots-grid" id="time-slots-container">
-                <!-- Dynamically populated -->
+                <!-- Dynamically populated large touch buttons -->
               </div>
             </div>
           </div>
@@ -240,12 +302,12 @@
           </div>
 
           <!-- Search & Geolocation Controls -->
-          <div class="map-controls-bar">
-            <div style="flex: 1;">
-              <input type="text" id="address-search-input" class="form-input" placeholder="Search street, compound, or neighborhood in Addis Ababa...">
+          <div class="map-controls-bar flex-col sm:flex-row gap-2">
+            <div style="flex: 1; width: 100%;">
+              <input type="text" id="address-search-input" class="form-input" placeholder="Search street, compound, or neighborhood in Addis Ababa..." autocomplete="street-address">
             </div>
-            <button type="button" id="use-current-location-btn" class="btn btn-secondary btn-sm" style="white-space: nowrap;">
-              📍 Use My Location
+            <button type="button" id="use-current-location-btn" class="btn btn-secondary" style="white-space: nowrap; width: 100%; min-height: 48px;">
+              📍 Use My Current Location
             </button>
           </div>
 
@@ -253,6 +315,10 @@
           <div class="map-container-wrap">
             <div id="booking-map"></div>
           </div>
+
+          <button type="button" id="confirm-map-location-btn" class="btn btn-secondary btn-block" style="margin-bottom: var(--space-5); min-height: 46px;">
+            <span>✓</span> Confirm This Pin Location
+          </button>
 
           <!-- Manual Location Details -->
           <div class="grid grid-2">
@@ -345,15 +411,15 @@
           <!-- Optional Receipt Upload Dropzone -->
           <div class="form-group">
             <label class="form-label">Upload Transfer Receipt Screenshot <span style="font-size: var(--text-xs); color: var(--muted);">(Optional, helps faster verification)</span></label>
-            <div class="file-dropzone" id="receipt-dropzone">
-              <span style="font-size: 2rem;">📤</span>
+            <div class="file-dropzone" id="receipt-dropzone" tabindex="0" role="button" aria-label="Upload transfer receipt">
+              <span style="font-size: 2.25rem;">📸</span>
               <p style="font-size: var(--text-sm); font-weight: 600; margin: 4px 0 2px;">
-                Drag &amp; drop receipt screenshot here, or click to browse
+                Tap to upload receipt (Camera or Gallery)
               </p>
               <p style="font-size: var(--text-xs); color: var(--muted); margin: 0;">
-                Supports JPG, PNG, PDF up to 5 MB
+                Supports JPG, PNG, WebP, PDF &bull; Auto-optimized before upload
               </p>
-              <input type="file" id="receipt-file-input" accept="image/jpeg,image/png,application/pdf" style="display: none;">
+              <input type="file" id="receipt-file-input" accept="image/jpeg,image/png,image/webp,application/pdf" style="display: none;">
             </div>
             <div id="receipt-file-preview"></div>
           </div>
@@ -515,44 +581,50 @@
     </div>
   </main>
 
-  <!-- Mobile Collapsible Bottom Summary Bar -->
-  <aside class="mobile-summary-bar" aria-label="Mobile Price Summary">
-    <button type="button" class="mobile-summary-trigger" id="mobile-summary-trigger" aria-expanded="false">
-      <div>
-        <div style="font-size: 11px; color: var(--muted); text-transform: uppercase;">
-          <span class="mobile-summary-bar-pkg">Single Harmony</span> &bull; 30% Deposit
+  <!-- Mobile Sticky Bottom Action Bar with Running Total, 30% Prepayment & Navigation -->
+  <aside class="mobile-booking-action-bar" id="mobile-booking-action-bar" aria-label="Mobile booking action bar">
+    <div class="action-bar-top-info" id="mobile-action-bar-info">
+      <div class="action-bar-pricing">
+        <div class="action-bar-deposit-line">
+          <span>30% Deposit:</span>
+          <strong class="summary-prepayment">450 ETB</strong>
         </div>
-        <div style="font-size: 1.25rem; font-weight: 700; color: var(--pink-700);">
-          <span class="mobile-summary-bar-price">450 ETB</span>
+        <div class="action-bar-total-line">
+          <span>Total: <span class="summary-subtotal">1,500 ETB</span></span>
         </div>
       </div>
-      <div style="display: flex; align-items: center; gap: 8px; font-size: var(--text-xs); color: var(--pink-600); font-weight: 600;">
-        <span>View Details</span>
-        <span class="summary-arrow">▲</span>
-      </div>
-    </button>
+      <button type="button" class="action-bar-details-toggle" id="action-bar-details-toggle" aria-expanded="false">
+        <span>Breakdown</span> <span class="details-chevron">▲</span>
+      </button>
+    </div>
 
-    <div class="mobile-summary-drawer" id="mobile-summary-drawer">
+    <!-- Collapsible Mini Details Drawer -->
+    <div class="action-bar-drawer" id="action-bar-drawer" style="display: none;">
       <div class="summary-row">
         <span>Package:</span>
         <strong class="summary-package-name">Single Harmony</strong>
       </div>
       <div class="summary-row">
-        <span>Date &amp; Time:</span>
+        <span>Schedule:</span>
         <span class="summary-datetime">Not selected</span>
       </div>
       <div class="summary-row">
-        <span>Total Price:</span>
-        <span class="summary-subtotal">1,500 ETB</span>
+        <span>Location:</span>
+        <span class="summary-address">Bole, Addis Ababa</span>
       </div>
       <div class="summary-row">
-        <span>30% Deposit Due Now:</span>
-        <strong class="summary-prepayment" style="color: var(--pink-700);">450 ETB</strong>
-      </div>
-      <div class="summary-row">
-        <span>Remaining After Service:</span>
+        <span>Balance After Service:</span>
         <span class="summary-balance">1,050 ETB</span>
       </div>
+    </div>
+
+    <div class="action-bar-buttons">
+      <button type="button" class="btn btn-outline action-bar-btn-back" id="mobile-action-back" style="display: none;">
+        &larr; Back
+      </button>
+      <button type="button" class="btn btn-primary action-bar-btn-next" id="mobile-action-next">
+        Continue &rarr;
+      </button>
     </div>
   </aside>
 

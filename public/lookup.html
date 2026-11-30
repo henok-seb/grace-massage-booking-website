@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Manage My Booking | Grace Touch Massage Addis Ababa</title>
   <meta name="description" content="Look up your in-home massage appointment status, download calendar invite, or request cancellation with Grace Touch Massage.">
   
@@ -40,12 +40,12 @@
           <div class="grid grid-2">
             <div class="form-group" style="margin-bottom: 0;">
               <label class="form-label" for="lookup-ref-input">Booking Reference <span class="required">*</span></label>
-              <input type="text" id="lookup-ref-input" class="form-input" placeholder="e.g. GT-2026-00001" style="text-transform: uppercase;" required>
+              <input type="text" id="lookup-ref-input" class="form-input" placeholder="e.g. GT-2026-00001" style="text-transform: uppercase;" required autocomplete="off" autocorrect="off" autocapitalize="characters">
             </div>
 
             <div class="form-group" style="margin-bottom: 0;">
               <label class="form-label" for="lookup-phone-input">Phone Number <span class="required">*</span></label>
-              <input type="tel" id="lookup-phone-input" class="form-input" placeholder="e.g. 0911234567 or +251..." required>
+              <input type="tel" id="lookup-phone-input" class="form-input" placeholder="e.g. 0911234567 or +251..." required inputmode="tel" autocomplete="tel">
             </div>
           </div>
 

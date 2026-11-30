@@ -19,6 +19,8 @@ export async function initBookingFlow() {
   setupReviewStep();
   setupStepNavigation();
   handleUrlPreselection();
+  setupMobileBarAndIndicator();
+  setupKeyboardScrollIntoView();
 }
 
 /**
@@ -125,11 +127,11 @@ function renderClientInputFields() {
       <div class="grid grid-2">
         <div class="form-group" style="margin-bottom: 0;">
           <label class="form-label">Full Name <span class="required">*</span></label>
-          <input type="text" class="form-input client-name-input" data-person="0" placeholder="e.g. Selamawit Bekele" value="${clients[0]?.fullName || ''}">
+          <input type="text" class="form-input client-name-input" data-person="0" placeholder="e.g. Selamawit Bekele" value="${clients[0]?.fullName || ''}" autocomplete="name" inputmode="text">
         </div>
         <div class="form-group" style="margin-bottom: 0;">
           <label class="form-label">Age <span class="required">* (18+)</span></label>
-          <input type="number" min="18" max="100" class="form-input client-age-input" data-person="0" placeholder="e.g. 28" value="${clients[0]?.age || ''}">
+          <input type="number" min="18" max="100" class="form-input client-age-input" data-person="0" placeholder="e.g. 28" value="${clients[0]?.age || ''}" inputmode="numeric" pattern="[0-9]*">
         </div>
       </div>
     </div>
@@ -143,11 +145,11 @@ function renderClientInputFields() {
         <div class="grid grid-2">
           <div class="form-group" style="margin-bottom: 0;">
             <label class="form-label">Full Name <span class="required">*</span></label>
-            <input type="text" class="form-input client-name-input" data-person="1" placeholder="e.g. Dawit Tadesse" value="${clients[1]?.fullName || ''}">
+            <input type="text" class="form-input client-name-input" data-person="1" placeholder="e.g. Dawit Tadesse" value="${clients[1]?.fullName || ''}" autocomplete="name" inputmode="text">
           </div>
           <div class="form-group" style="margin-bottom: 0;">
             <label class="form-label">Age <span class="required">* (18+)</span></label>
-            <input type="number" min="18" max="100" class="form-input client-age-input" data-person="1" placeholder="e.g. 31" value="${clients[1]?.age || ''}">
+            <input type="number" min="18" max="100" class="form-input client-age-input" data-person="1" placeholder="e.g. 31" value="${clients[1]?.age || ''}" inputmode="numeric" pattern="[0-9]*">
           </div>
         </div>
       </div>
@@ -205,6 +207,8 @@ export function normalizeEthiopianPhone(phone) {
  */
 function setupDateTimeStep() {
   const datePicker = document.getElementById('date-picker-input');
+  const scroller = document.getElementById('horizontal-date-scroller');
+  const badge = document.getElementById('selected-date-badge');
   if (!datePicker) return;
 
   // Calculate earliest bookable date (Current time + 24 hours in EAT UTC+3)
@@ -221,8 +225,79 @@ function setupDateTimeStep() {
   datePicker.setAttribute('min', minDateStr);
   datePicker.value = minDateStr;
 
+  // Populate horizontal date scroller with 14 touch cards
+  if (scroller) {
+    scroller.innerHTML = '';
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    for (let i = 0; i < 14; i++) {
+      const cur = new Date(minDate.getTime() + i * 24 * 60 * 60 * 1000);
+      const cY = cur.getFullYear();
+      const cM = String(cur.getMonth() + 1).padStart(2, '0');
+      const cD = String(cur.getDate()).padStart(2, '0');
+      const curIso = `${cY}-${cM}-${cD}`;
+      const dayName = dayNames[cur.getDay()];
+      const monthName = monthNames[cur.getMonth()];
+      const dayNum = cur.getDate();
+
+      const card = document.createElement('div');
+      card.className = `date-card ${i === 0 ? 'selected' : ''}`;
+      card.setAttribute('data-date', curIso);
+      card.setAttribute('role', 'radio');
+      card.setAttribute('aria-checked', i === 0 ? 'true' : 'false');
+      card.innerHTML = `
+        <span class="date-card-weekday">${dayName}</span>
+        <span class="date-card-day">${dayNum}</span>
+        <span class="date-card-month">${monthName}</span>
+      `;
+
+      card.addEventListener('click', () => {
+        scroller.querySelectorAll('.date-card').forEach((c) => {
+          c.classList.remove('selected');
+          c.setAttribute('aria-checked', 'false');
+        });
+        card.classList.add('selected');
+        card.setAttribute('aria-checked', 'true');
+        datePicker.value = curIso;
+        if (badge) badge.textContent = `${dayName}, ${monthName} ${dayNum}`;
+        loadSlotsForDate(curIso);
+      });
+
+      scroller.appendChild(card);
+    }
+
+    if (badge) {
+      const firstDay = dayNames[minDate.getDay()];
+      const firstMonth = monthNames[minDate.getMonth()];
+      badge.textContent = `${firstDay}, ${firstMonth} ${minDate.getDate()}`;
+    }
+  }
+
   datePicker.addEventListener('change', (e) => {
-    loadSlotsForDate(e.target.value);
+    const selectedVal = e.target.value;
+    if (scroller) {
+      let matched = false;
+      scroller.querySelectorAll('.date-card').forEach((c) => {
+        const matches = c.getAttribute('data-date') === selectedVal;
+        c.classList.toggle('selected', matches);
+        c.setAttribute('aria-checked', matches ? 'true' : 'false');
+        if (matches) {
+          matched = true;
+          c.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
+      if (badge && selectedVal) {
+        try {
+          const [sY, sM, sD] = selectedVal.split('-').map(Number);
+          const dObj = new Date(sY, sM - 1, sD);
+          badge.textContent = dObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        } catch {
+          badge.textContent = selectedVal;
+        }
+      }
+    }
+    loadSlotsForDate(selectedVal);
   });
 
   // Load initial slots
@@ -359,6 +434,12 @@ function setupReceiptUpload() {
   if (!dropzone || !fileInput) return;
 
   dropzone.addEventListener('click', () => fileInput.click());
+  dropzone.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
 
   dropzone.addEventListener('dragover', (e) => {
     e.preventDefault();
@@ -383,28 +464,93 @@ function setupReceiptUpload() {
     }
   });
 
-  function handleFile(file) {
-    // Validate size (max 5 MB)
-    if (file.size > 5 * 1024 * 1024) {
-      alert('Receipt file exceeds the 5 MB limit. Please select a smaller file.');
+  async function handleFile(file) {
+    if (file.size > 10 * 1024 * 1024) {
+      alert('Receipt file is larger than 10 MB. Please choose a smaller file.');
       return;
     }
-    // Validate type
-    const validTypes = ['image/jpeg', 'image/png', 'application/pdf'];
+    const validTypes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
     if (!validTypes.includes(file.type)) {
-      alert('Only JPG, PNG, and PDF receipt files are supported.');
+      alert('Only JPG, PNG, WebP, and PDF receipt files are supported.');
       return;
     }
 
-    bookingState.setPayment({ receiptFile: file, receiptFileName: file.name });
+    let processedFile = file;
+    let previewUrl = null;
+
+    if (file.type.startsWith('image/')) {
+      try {
+        processedFile = await compressImage(file);
+        previewUrl = URL.createObjectURL(processedFile);
+      } catch (err) {
+        console.warn('Image compression fallback:', err);
+      }
+    }
+
+    bookingState.setPayment({ receiptFile: processedFile, receiptFileName: processedFile.name });
+
     if (preview) {
       preview.innerHTML = `
-        <div class="file-preview-pill">
-          <span>📄</span>
-          <span>${file.name} (${(file.size / 1024).toFixed(0)} KB)</span>
+        <div class="receipt-preview-container">
+          ${previewUrl ? `<img src="${previewUrl}" alt="Receipt Preview" class="receipt-thumbnail-preview">` : ''}
+          <div class="receipt-meta-line">
+            <span>✓ ${processedFile.name} (${(processedFile.size / 1024).toFixed(0)} KB)</span>
+            <button type="button" class="receipt-remove-btn" id="receipt-remove-btn">Remove</button>
+          </div>
         </div>
       `;
+
+      const removeBtn = document.getElementById('receipt-remove-btn');
+      if (removeBtn) {
+        removeBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          bookingState.setPayment({ receiptFile: null, receiptFileName: '' });
+          preview.innerHTML = '';
+          fileInput.value = '';
+          if (previewUrl) URL.revokeObjectURL(previewUrl);
+        });
+      }
     }
+  }
+
+  function compressImage(file) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1200;
+          let width = img.width;
+          let height = img.height;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          canvas.toBlob((blob) => {
+            if (blob && blob.size < file.size) {
+              const compName = file.name.replace(/\.[^.]+$/, '.jpg');
+              resolve(new File([blob], compName, { type: 'image/jpeg' }));
+            } else {
+              resolve(file);
+            }
+          }, 'image/jpeg', 0.82);
+        };
+        img.onerror = () => resolve(file);
+        img.src = e.target.result;
+      };
+      reader.onerror = () => resolve(file);
+      reader.readAsDataURL(file);
+    });
   }
 }
 
@@ -561,12 +707,97 @@ function setupStepNavigation() {
   });
 }
 
+function setupMobileBarAndIndicator() {
+  const nextBtn = document.getElementById('mobile-action-next');
+  const backBtn = document.getElementById('mobile-action-back');
+  const detailsToggle = document.getElementById('action-bar-details-toggle');
+  const detailsDrawer = document.getElementById('action-bar-drawer');
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (bookingState.currentStep === 6) {
+        const confirmBtn = document.getElementById('confirm-booking-btn');
+        if (confirmBtn) confirmBtn.click();
+      } else {
+        if (validateCurrentStep(bookingState.currentStep)) {
+          goToStep(bookingState.currentStep + 1);
+        }
+      }
+    });
+  }
+
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      goToStep(bookingState.currentStep - 1);
+    });
+  }
+
+  if (detailsToggle && detailsDrawer) {
+    detailsToggle.addEventListener('click', () => {
+      const isOpen = detailsDrawer.style.display !== 'none';
+      detailsDrawer.style.display = isOpen ? 'none' : 'block';
+      detailsToggle.setAttribute('aria-expanded', !isOpen);
+      const chevron = detailsToggle.querySelector('.details-chevron');
+      if (chevron) chevron.textContent = isOpen ? '▲' : '▼';
+    });
+  }
+
+  // Mobile Top Step Summary Banner Toggle
+  const summaryToggle = document.getElementById('mobile-step-summary-toggle');
+  const summaryContent = document.getElementById('mobile-step-summary-content');
+  const summaryToggleText = document.getElementById('mobile-summary-toggle-text');
+  if (summaryToggle && summaryContent) {
+    summaryToggle.addEventListener('click', () => {
+      const isOpen = summaryContent.style.display !== 'none';
+      summaryContent.style.display = isOpen ? 'none' : 'block';
+      summaryToggle.setAttribute('aria-expanded', !isOpen);
+      if (summaryToggleText) {
+        summaryToggleText.textContent = isOpen ? 'Summary ▼' : 'Close ▲';
+      }
+    });
+  }
+
+  // Location confirm button
+  const confirmLocBtn = document.getElementById('confirm-map-location-btn');
+  if (confirmLocBtn) {
+    confirmLocBtn.addEventListener('click', () => {
+      const loc = bookingState.data.location;
+      if (loc.isWithinServiceArea) {
+        confirmLocBtn.innerHTML = '<span>✓</span> Location Confirmed at Pin';
+        confirmLocBtn.classList.remove('btn-secondary');
+        confirmLocBtn.classList.add('btn-primary');
+        setTimeout(() => {
+          confirmLocBtn.innerHTML = '<span>✓</span> Confirm This Pin Location';
+          confirmLocBtn.classList.remove('btn-primary');
+          confirmLocBtn.classList.add('btn-secondary');
+        }, 2500);
+      } else {
+        alert('Selected location is outside the 15km service radius. Please choose a pin within Addis Ababa.');
+      }
+    });
+  }
+}
+
+function setupKeyboardScrollIntoView() {
+  const formCard = document.querySelector('.booking-form-card');
+  if (!formCard) return;
+
+  formCard.addEventListener('focusin', (e) => {
+    const target = e.target;
+    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName)) {
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 300);
+    }
+  });
+}
+
 export function goToStep(stepNumber) {
   if (stepNumber < 1 || stepNumber > 6) return;
 
   bookingState.currentStep = stepNumber;
 
-  // Update Stepper UI
+  // Update Stepper UI (Desktop)
   document.querySelectorAll('.step-item').forEach((item, index) => {
     const stepIdx = index + 1;
     item.classList.remove('active', 'completed', 'pending');
@@ -578,6 +809,48 @@ export function goToStep(stepNumber) {
       item.classList.add('pending');
     }
   });
+
+  // Update Mobile Compact Step Indicator
+  const stepTitles = [
+    'Choose Experience',
+    'Client Details',
+    'Date & Time',
+    'Your Location',
+    'Prepayment',
+    'Review & Confirm'
+  ];
+  const mobileCount = document.getElementById('mobile-step-count');
+  const mobileTitle = document.getElementById('mobile-step-title');
+  const mobileFill = document.getElementById('mobile-step-progress-fill');
+
+  if (mobileCount) mobileCount.textContent = `Step ${stepNumber} of 6`;
+  if (mobileTitle) mobileTitle.textContent = stepTitles[stepNumber - 1] || '';
+  if (mobileFill) mobileFill.style.width = `${(stepNumber / 6) * 100}%`;
+
+  // Update Mobile Bottom Action Bar Buttons
+  const mobileNext = document.getElementById('mobile-action-next');
+  const mobileBack = document.getElementById('mobile-action-back');
+
+  if (mobileNext) {
+    const nextLabels = [
+      'Continue to Details →',
+      'Continue to Schedule →',
+      'Continue to Location →',
+      'Continue to Prepayment →',
+      'Review Summary →',
+      'Confirm & Submit Booking →'
+    ];
+    mobileNext.textContent = nextLabels[stepNumber - 1] || 'Continue →';
+    if (stepNumber === 1) {
+      mobileNext.classList.add('full-width');
+    } else {
+      mobileNext.classList.remove('full-width');
+    }
+  }
+
+  if (mobileBack) {
+    mobileBack.style.display = stepNumber === 1 ? 'none' : 'block';
+  }
 
   // Update Form Panels
   document.querySelectorAll('.form-step-panel').forEach((panel) => {

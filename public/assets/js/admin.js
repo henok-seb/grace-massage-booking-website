@@ -128,29 +128,29 @@ function renderBookingsTable(bookings) {
     const clientSummary = b.clients.map((c) => c.full_name).join(', ') || 'N/A';
     return `
       <tr>
-        <td>
+        <td data-label="Reference">
           <span class="admin-table-ref">${b.reference}</span>
           <div style="font-size: 11px; color: var(--muted);">${b.created_at.split(' ')[0]}</div>
         </td>
-        <td>${statusBadge(b.status)}</td>
-        <td>
+        <td data-label="Status">${statusBadge(b.status)}</td>
+        <td data-label="Package">
           <strong>${b.package_title}</strong>
           <div style="font-size: 11px; color: var(--muted);">${b.duration_minutes} Mins</div>
         </td>
-        <td>
+        <td data-label="Client">
           <strong>${clientSummary}</strong>
           <div style="font-size: 12px; color: var(--pink-700); font-family: monospace;">${b.phone}</div>
         </td>
-        <td>
+        <td data-label="Schedule">
           <strong>${b.service_date}</strong>
           <div style="font-size: 12px; color: var(--muted);">${b.service_time} EAT &bull; ${b.subcity}</div>
         </td>
-        <td>
+        <td data-label="Payment">
           <div><strong>${Number(b.total_price).toLocaleString()} ETB</strong></div>
           <div style="font-size: 11px; color: var(--pink-700);">Prepaid: ${Number(b.prepayment_amount).toLocaleString()} ETB</div>
         </td>
-        <td style="text-align: right;">
-          <button type="button" class="btn btn-sm btn-outline view-booking-btn" data-id="${b.id}" style="padding: 4px 10px; font-size: 12px;">
+        <td data-label="Action" style="text-align: right;">
+          <button type="button" class="btn btn-sm btn-outline view-booking-btn" data-id="${b.id}" style="padding: 4px 10px; font-size: 12px; min-height: 36px;">
             Manage &rarr;
           </button>
         </td>

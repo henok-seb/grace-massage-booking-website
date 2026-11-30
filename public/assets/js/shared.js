@@ -67,25 +67,45 @@ function renderHeader() {
             <a href="/book" class="btn btn-primary btn-sm nav-cta" data-i18n="nav.bookNow">Book Now</a>
           </div>
 
-          <!-- Mobile Hamburger Toggle -->
-          <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-            <span class="hamburger-bar"></span>
-            <span class="hamburger-bar"></span>
-            <span class="hamburger-bar"></span>
-          </button>
+          <!-- Mobile Actions (Sticky Book Now + Hamburger) -->
+          <div class="mobile-nav-actions">
+            <a href="/book" class="btn btn-primary btn-sm mobile-header-cta" data-i18n="nav.bookNow">Book Now</a>
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+              <span class="hamburger-bar"></span>
+              <span class="hamburger-bar"></span>
+              <span class="hamburger-bar"></span>
+            </button>
+          </div>
         </div>
       </nav>
 
-      <!-- Mobile Navigation Drawer -->
-      <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-        <div class="mobile-drawer-content flex flex-col gap-4">
-          <a href="/" class="mobile-link" data-i18n="nav.home">Home</a>
-          <a href="/#experience" class="mobile-link" data-i18n="nav.services">In-Home Experience</a>
-          <a href="/#packages" class="mobile-link" data-i18n="nav.packages">Packages</a>
-          <a href="/#about" class="mobile-link" data-i18n="nav.about">About Owner</a>
-          <a href="/#faq" class="mobile-link" data-i18n="nav.faq">FAQ</a>
-          <a href="/lookup" class="mobile-link" data-i18n="nav.lookup">My Booking</a>
-          <a href="/book" class="btn btn-primary btn-block" data-i18n="nav.bookNow">Book Now</a>
+      <!-- Mobile Navigation Backdrop & Slide-in Drawer -->
+      <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" aria-hidden="true"></div>
+      <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+        <div class="mobile-drawer-header">
+          <img src="/assets/images/logo.svg" alt="Grace Touch Logo" height="34" style="max-width: 160px;">
+          <button type="button" class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="mobile-drawer-content">
+          <a href="/" class="mobile-link" data-i18n="nav.home">Home <span>&rsaquo;</span></a>
+          <a href="/#experience" class="mobile-link" data-i18n="nav.services">In-Home Experience <span>&rsaquo;</span></a>
+          <a href="/#packages" class="mobile-link" data-i18n="nav.packages">Packages <span>&rsaquo;</span></a>
+          <a href="/#about" class="mobile-link" data-i18n="nav.about">About Helen <span>&rsaquo;</span></a>
+          <a href="/#faq" class="mobile-link" data-i18n="nav.faq">FAQ <span>&rsaquo;</span></a>
+          <a href="/lookup" class="mobile-link" data-i18n="nav.lookup">My Booking <span>&rsaquo;</span></a>
+        </div>
+        <div class="mobile-drawer-footer">
+          <a href="/book" class="btn btn-primary btn-block" data-i18n="nav.bookNow">Book Now &rarr;</a>
+          <div class="flex items-center justify-between" style="padding-top: var(--space-2);">
+            <div class="lang-switch flex items-center gap-1" role="group" aria-label="Drawer Language Selector">
+              <button class="lang-btn ${i18n.currentLang === 'en' ? 'active' : ''}" data-lang="en">English</button>
+              <span class="separator">|</span>
+              <button class="lang-btn ${i18n.currentLang === 'am' ? 'active' : ''}" data-lang="am">አማርኛ</button>
+            </div>
+            <a href="tel:+251911234567" style="font-size: var(--text-xs); font-weight: 700; color: var(--pink-700);">
+              📞 0911 23 45 67
+            </a>
+          </div>
         </div>
       </div>
     </header>
@@ -172,22 +192,53 @@ function renderFooter() {
 function initMobileMenu() {
   const toggleBtn = document.getElementById('mobile-toggle');
   const drawer = document.getElementById('mobile-drawer');
+  const backdrop = document.getElementById('mobile-drawer-backdrop');
+  const closeBtn = document.getElementById('mobile-drawer-close');
   if (!toggleBtn || !drawer) return;
+
+  function openDrawer() {
+    toggleBtn.setAttribute('aria-expanded', 'true');
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    if (backdrop) {
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+    }
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    if (backdrop) {
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
+    document.body.style.overflow = '';
+  }
 
   toggleBtn.addEventListener('click', () => {
     const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-    toggleBtn.setAttribute('aria-expanded', !isExpanded);
-    drawer.classList.toggle('open', !isExpanded);
-    drawer.setAttribute('aria-hidden', isExpanded);
+    if (isExpanded) {
+      closeDrawer();
+    } else {
+      openDrawer();
+    }
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      closeDrawer();
+    }
   });
 
   // Close drawer when clicking a link
   drawer.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      toggleBtn.setAttribute('aria-expanded', 'false');
-      drawer.classList.remove('open');
-      drawer.setAttribute('aria-hidden', 'true');
-    });
+    link.addEventListener('click', closeDrawer);
   });
 }
 
@@ -246,9 +297,6 @@ export function closeModal(modalId) {
 export function getCsrfToken() {
   const match = document.cookie.match(/(?:^|;\s*)gt_csrf=([^;]*)/);
   return match ? decodeURIComponent(match[1]) : '';
-}
-    document.body.style.overflow = '';
-  }
 }
 
 // Auto-initialize when loaded

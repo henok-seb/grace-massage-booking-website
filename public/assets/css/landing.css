@@ -187,6 +187,43 @@
   }
 }
 
+@media (max-width: 480px) {
+  .hero-section {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-12);
+  }
+  .hero-pill {
+    font-size: 11px;
+    padding: 4px 12px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  .hero-floating-badge {
+    position: static;
+    margin: var(--space-2) auto;
+    width: 100%;
+    max-width: 290px;
+    animation: none;
+    padding: var(--space-3) var(--space-4);
+  }
+  .hero-floating-badge.badge-right {
+    display: none; /* Keep clean on 360px viewports */
+  }
+  .hero-image-wrapper {
+    max-width: 280px;
+  }
+  .hero-trust-bar {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+}
+
 /* --------------------------------------------------------------------------
    About Owner Section
    -------------------------------------------------------------------------- */
