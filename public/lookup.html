@@ -24,9 +24,9 @@
     <div style="max-width: 680px; margin: 0 auto;">
       <!-- Title -->
       <div class="section-header" style="margin-bottom: var(--space-8);">
-        <span class="section-tagline">Client Self-Service</span>
-        <h1 class="section-title">Find Your Appointment</h1>
-        <p class="section-subtitle">
+        <span class="section-tagline" data-i18n="lookup.tagline">Client Self-Service</span>
+        <h1 class="section-title" data-i18n="lookup.title">Find Your Appointment</h1>
+        <p class="section-subtitle" data-i18n="lookup.subtitle">
           Enter your Booking Reference and the phone number used during reservation to view your status, payment verification, or manage your schedule.
         </p>
       </div>
@@ -39,18 +39,18 @@
         <form id="lookup-form">
           <div class="grid grid-2">
             <div class="form-group" style="margin-bottom: 0;">
-              <label class="form-label" for="lookup-ref-input">Booking Reference <span class="required">*</span></label>
-              <input type="text" id="lookup-ref-input" class="form-input" placeholder="e.g. GT-2026-00001" style="text-transform: uppercase;" required autocomplete="off" autocorrect="off" autocapitalize="characters">
+              <label class="form-label" for="lookup-ref-input"><span data-i18n="lookup.refLabel">Booking Reference</span> <span class="required">*</span></label>
+              <input type="text" id="lookup-ref-input" class="form-input" data-i18n-placeholder="lookup.refPlaceholder" placeholder="e.g. GT-2026-00001" style="text-transform: uppercase;" required autocomplete="off" autocorrect="off" autocapitalize="characters">
             </div>
 
             <div class="form-group" style="margin-bottom: 0;">
-              <label class="form-label" for="lookup-phone-input">Phone Number <span class="required">*</span></label>
-              <input type="tel" id="lookup-phone-input" class="form-input" placeholder="e.g. 0911234567 or +251..." required inputmode="tel" autocomplete="tel">
+              <label class="form-label" for="lookup-phone-input"><span data-i18n="lookup.phoneLabel">Phone Number</span> <span class="required">*</span></label>
+              <input type="tel" id="lookup-phone-input" class="form-input" data-i18n-placeholder="lookup.phonePlaceholder" placeholder="e.g. 0911234567 or +251..." required inputmode="tel" autocomplete="tel">
             </div>
           </div>
 
           <div style="margin-top: var(--space-6); text-align: right;">
-            <button type="submit" id="lookup-submit-btn" class="btn btn-primary" style="padding: 0.75rem 2rem;">
+            <button type="submit" id="lookup-submit-btn" class="btn btn-primary" style="padding: 0.75rem 2rem;" data-i18n="lookup.submitBtn">
               🔍 Find Booking
             </button>
           </div>
@@ -66,25 +66,24 @@
   <div class="modal-backdrop" id="lookup-cancel-modal" role="dialog" aria-modal="true" aria-labelledby="lookup-cancel-modal-title">
     <div class="modal-container">
       <div class="modal-header">
-        <h3 class="modal-title" id="lookup-cancel-modal-title">Confirm Appointment Cancellation</h3>
+        <h3 class="modal-title" id="lookup-cancel-modal-title" data-i18n="cancellationModal.title">Confirm Appointment Cancellation</h3>
         <button type="button" class="modal-close" onclick="document.getElementById('lookup-cancel-modal').classList.remove('open')">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="font-size: var(--text-sm); line-height: 1.6; color: var(--text);">
-          Are you sure you want to cancel this in-home appointment?
+        <p style="font-size: var(--text-sm); line-height: 1.6; color: var(--text);" data-i18n="cancellationModal.withinGracePeriod">
+          You are within the 8 working business hours grace period.
         </p>
-        <div class="alert alert-success" style="font-size: var(--text-xs);">
-          <span>✓</span>
-          <span>Because you are within the 8 working business hours grace period, your 30% prepayment deposit will be returned.</span>
+        <div class="alert alert-success" style="font-size: var(--text-xs);" data-i18n="cancellationModal.refundNotice">
+          ✓ Your 30% prepayment deposit will be processed for refund by our administration team.
         </div>
         <div class="form-group" style="margin-bottom: 0;">
-          <label class="form-label" for="cancel-lookup-reason">Cancellation Reason (Optional)</label>
-          <textarea id="cancel-lookup-reason" class="form-textarea" rows="2" placeholder="e.g. Change of plans, illness, emergency..."></textarea>
+          <label class="form-label" for="cancel-lookup-reason" data-i18n="cancellationModal.reasonLabel">Cancellation Reason (Optional)</label>
+          <textarea id="cancel-lookup-reason" class="form-textarea" rows="2" data-i18n-placeholder="cancellationModal.reasonPlaceholder" placeholder="e.g. Change of plans, illness, emergency..."></textarea>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('lookup-cancel-modal').classList.remove('open')">Keep Appointment</button>
-        <button type="button" class="btn btn-primary btn-sm" id="confirm-cancel-lookup-btn" style="background-color: var(--pink-700);">Confirm Cancellation</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('lookup-cancel-modal').classList.remove('open')" data-i18n="cancellationModal.keepBtn">Keep Appointment</button>
+        <button type="button" class="btn btn-primary btn-sm" id="confirm-cancel-lookup-btn" style="background-color: var(--pink-700);" data-i18n="cancellationModal.confirmCancelBtn">Confirm Cancellation</button>
       </div>
     </div>
   </div>

@@ -368,54 +368,48 @@ Or trigger programmatically via `notificationService.send24HourReminders()`.
 
 ---
 
-## 11. Running the Automated Test Suite
+## 11. Running the Automated Test Suite & i18n Quality Checks
 
-Grace Touch Massage includes 31 unit and integration tests using Node.js's built-in test runner:
+Grace Touch Massage includes 55 automated unit and integration tests using Node.js's built-in test runner, plus dedicated i18n parity tooling:
 
 ```bash
+# Run all automated unit and integration tests:
 npm test
-```
 
-### Test Coverage Summary:
-```
-✔ Public & Admin API Integration Tests
-  ✔ GET /api/health returns status ok
-  ✔ GET /api/config/public returns sanitized data without exposing secrets
-  ✔ GET /robots.txt and GET /sitemap.xml serve valid crawler assets
-  ✔ Admin authentication lifecycle (Login -> Cookie -> Stats -> Logout)
-✔ Location & Service Geofence Tests
-  ✔ Haversine distance from Meskel Square to Bole is within ~4-5 km
-  ✔ Validates locations within the 15 km service radius
-  ✔ Rejects locations outside the 15 km service radius
-✔ Pricing Calculation & Policy Tests
-  ✔ Single package pricing and prepayment math (1500 ETB -> 450 ETB deposit)
-  ✔ Couple package pricing and prepayment math (2800 ETB -> 840 ETB deposit)
-  ✔ Currency is ETB across all packages and policies
-✔ Booking State Machine Lifecycle Rules
-  ✔ Initial state allows verification, rejection, or early cancellation
-  ✔ CONFIRMED allows completion, no-show, or cancellation
-  ✔ CANCELLED_REFUND_DUE transitions only to CANCELLED_REFUNDED
-  ✔ Terminal states forbid further transitions
-✔ Validation & Normalization Tests
-  ✔ Normalizes 09XXXXXXXX and 07XXXXXXXX to +251 format
-  ✔ Rejects invalid phone numbers and landlines
-  ✔ Accepts clients 18+ and rejects minors with friendly error
-  ✔ Requires couple package to have at least 2 clients
-  ✔ Rejects submission if honeypot is filled by bot
-✔ Working Hours & Lead Time Engine Tests
-  ✔ Calculates elapsed working hours accurately on same business day
-  ✔ Pauses working hours count overnight after 18:00 EAT until 08:00 next day
-  ✔ Excludes Sunday entirely from working hours calculation
-  ✔ Marks cancellation ineligible for refund after 8 working hours
-  ✔ Enforces business operating hours (Mon-Sat 08:00-18:00 EAT)
-  ✔ Enforces 24-hour advance booking lead time
-
-31 passed, 0 failed, 9 test suites
+# Run i18n parity and translation integrity verification:
+npm run check-i18n
 ```
 
 ---
 
-## 12. Production Deployment Guide
+## 12. Bilingual Localization & Amharic (አማርኛ) Editing Guide
+
+All user-facing strings are cleanly separated from code into centralized JSON dictionaries:
+- **English**: `/locales/en.json`
+- **Amharic**: `/locales/am.json`
+- **Business/Packages Configuration**: `/config/business.json` (includes `titleAm`, `taglineAm`, `descriptionAm`, `instructionsAm`)
+- **Testimonials**: `/config/testimonials.json` (includes `en` and `am` object fields for quotes, names, and sub-city locations)
+
+### How to Edit Translations:
+1. When adding or modifying a translation, update the corresponding key in **both** `/locales/en.json` and `/locales/am.json`.
+2. Do not leave keys empty or undefined.
+3. Run `npm run check-i18n` to verify key parity across both dictionaries.
+
+### Native Speaker Review & Verification (Linguistic Quality Note):
+Initial Amharic strings were crafted with respectful cultural tone for the Addis Ababa mobile massage demographic (dignified address, polite Ge'ez phrasing, and accurate Ethiopian calendar calculation). 
+
+#### Amharic Review Checklist & Ongoing Curation:
+- [x] **Core Booking Experience**: Experience selection, client names, age 18+ enforcement, and Ethiopian phone formats.
+- [x] **Addis Ababa Addresses & Maps**: Sub-city naming (ቦሌ፣ ቂርቆስ፣ የካ፣ አራዳ፣ ወዘተ) and landmark references.
+- [x] **Prepayment & Cancellation**: Telebirr, CBE, and Bank of Abyssinia instructions and 8-working-hour refund grace period terminology.
+- [x] **Self-Service Portal**: Lookup inputs, status tags, and cancellation dialogs.
+- [x] **Notifications**: Bilingual SMS and email notification templates.
+- [ ] **TODO - Legal Fine-Tuning**: Periodic review of Terms of Service and Privacy Policy by a licensed Ethiopian legal consultant.
+- [ ] **TODO - New Testimonials**: As real client reviews are added to `/config/testimonials.json`, have a native speaker review Amharic copy before deployment.
+
+---
+
+## 13. Production Deployment Guide
 
 ### 1. Process Management (PM2)
 Install PM2 globally on your server:

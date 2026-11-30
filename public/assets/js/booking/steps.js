@@ -5,6 +5,7 @@
 import { bookingState } from './state.js';
 import { initLocationEngine } from './map.js';
 import { initSummaryEngine } from './summary.js';
+import { i18n } from '../i18n.js';
 
 let appConfig = null;
 
@@ -21,6 +22,14 @@ export async function initBookingFlow() {
   handleUrlPreselection();
   setupMobileBarAndIndicator();
   setupKeyboardScrollIntoView();
+
+  i18n.onLanguageChange(() => {
+    renderClientInputFields();
+    if (bookingState.data.payment.method) {
+      selectPaymentMethod(bookingState.data.payment.method);
+    }
+    goToStep(bookingState.currentStep);
+  });
 }
 
 /**
@@ -115,23 +124,33 @@ function renderClientInputFields() {
   const container = document.getElementById('clients-dynamic-container');
   if (!container) return;
 
+  const isAm = i18n?.currentLang === 'am';
   const isCouple = bookingState.data.package.id === 'couple';
   const clients = bookingState.data.clients;
+
+  const p1Title = isCouple 
+    ? (isAm ? 'ሰው 1 (የመጀመሪያ ደንበኛ)' : 'Person 1 (First Client)') 
+    : (isAm ? 'የደንበኛ መረጃ' : 'Client Details');
+  const p2Title = isAm ? 'ሰው 2 (አጋር / ጓደኛ)' : 'Person 2 (Partner / Companion)';
+  const nameLabel = i18n?.t('booking.step2.fullNameLabel', 'Full Name');
+  const ageLabel = i18n?.t('booking.step2.ageLabel', 'Age');
+  const namePlh = isAm ? 'ለምሳሌ፡ ሰላማዊት በቀለ' : 'e.g. Selamawit Bekele';
+  const namePlh2 = isAm ? 'ለምሳሌ፡ ዳዊት ታደሰ' : 'e.g. Dawit Tadesse';
 
   container.innerHTML = `
     <!-- Client 1 -->
     <div class="client-box">
       <div class="client-box-title">
-        <span>👤</span> ${isCouple ? 'Person 1 (First Client)' : 'Client Details'}
+        <span>👤</span> ${p1Title}
       </div>
       <div class="grid grid-2">
         <div class="form-group" style="margin-bottom: 0;">
-          <label class="form-label">Full Name <span class="required">*</span></label>
-          <input type="text" class="form-input client-name-input" data-person="0" placeholder="e.g. Selamawit Bekele" value="${clients[0]?.fullName || ''}" autocomplete="name" inputmode="text">
+          <label class="form-label">${nameLabel} <span class="required">*</span></label>
+          <input type="text" class="form-input client-name-input" data-person="0" placeholder="${namePlh}" value="${clients[0]?.fullName || ''}" autocomplete="name" inputmode="text">
         </div>
         <div class="form-group" style="margin-bottom: 0;">
-          <label class="form-label">Age <span class="required">* (18+)</span></label>
-          <input type="number" min="18" max="100" class="form-input client-age-input" data-person="0" placeholder="e.g. 28" value="${clients[0]?.age || ''}" inputmode="numeric" pattern="[0-9]*">
+          <label class="form-label">${ageLabel} <span class="required">* (18+)</span></label>
+          <input type="number" min="18" max="100" class="form-input client-age-input" data-person="0" placeholder="28" value="${clients[0]?.age || ''}" inputmode="numeric" pattern="[0-9]*">
         </div>
       </div>
     </div>
@@ -140,16 +159,16 @@ function renderClientInputFields() {
     ${isCouple ? `
       <div class="client-box">
         <div class="client-box-title">
-          <span>👥</span> Person 2 (Partner / Companion)
+          <span>👥</span> ${p2Title}
         </div>
         <div class="grid grid-2">
           <div class="form-group" style="margin-bottom: 0;">
-            <label class="form-label">Full Name <span class="required">*</span></label>
-            <input type="text" class="form-input client-name-input" data-person="1" placeholder="e.g. Dawit Tadesse" value="${clients[1]?.fullName || ''}" autocomplete="name" inputmode="text">
+            <label class="form-label">${nameLabel} <span class="required">*</span></label>
+            <input type="text" class="form-input client-name-input" data-person="1" placeholder="${namePlh2}" value="${clients[1]?.fullName || ''}" autocomplete="name" inputmode="text">
           </div>
           <div class="form-group" style="margin-bottom: 0;">
-            <label class="form-label">Age <span class="required">* (18+)</span></label>
-            <input type="number" min="18" max="100" class="form-input client-age-input" data-person="1" placeholder="e.g. 31" value="${clients[1]?.age || ''}" inputmode="numeric" pattern="[0-9]*">
+            <label class="form-label">${ageLabel} <span class="required">* (18+)</span></label>
+            <input type="number" min="18" max="100" class="form-input client-age-input" data-person="1" placeholder="31" value="${clients[1]?.age || ''}" inputmode="numeric" pattern="[0-9]*">
           </div>
         </div>
       </div>
@@ -388,6 +407,7 @@ function selectPaymentMethod(method) {
 
   bookingState.setPayment({ method });
 
+  const isAm = i18n?.currentLang === 'am';
   const info = appConfig?.paymentMethods?.[method] || {
     name: method.toUpperCase(),
     accountHolder: 'Grace Touch Massage',
@@ -395,19 +415,25 @@ function selectPaymentMethod(method) {
     instructions: 'Transfer the 30% deposit and paste the reference number below.'
   };
 
+  const instructionsText = (isAm && info.instructionsAm) ? info.instructionsAm : info.instructions;
+  const sendToText = isAm ? 'ቅድመ ክፍያውን ወደዚህ ይላኩ፦' : 'Send Prepayment to:';
+  const accNameText = i18n.t('booking.step5.accountHolder', 'Account Name');
+  const copyBtnText = i18n.t('booking.step5.copyBtn', 'Copy');
+  const copiedBtnText = i18n.t('booking.step5.copied', 'Copied!');
+
   const accountBox = document.getElementById('payment-account-display');
   if (accountBox) {
     accountBox.innerHTML = `
-      <div style="font-size: var(--text-sm); color: var(--muted); margin-bottom: 4px;">Send Prepayment to:</div>
+      <div style="font-size: var(--text-sm); color: var(--muted); margin-bottom: 4px;">${sendToText}</div>
       <div class="copy-box">
         <span>${info.name}: <strong>${info.accountNumber}</strong></span>
-        <button type="button" class="btn btn-sm btn-secondary" id="copy-account-btn" style="padding: 4px 10px;">Copy</button>
+        <button type="button" class="btn btn-sm btn-secondary" id="copy-account-btn" style="padding: 4px 10px;">${copyBtnText}</button>
       </div>
       <div style="font-size: var(--text-xs); color: var(--text-dark); margin-bottom: 8px;">
-        <strong>Account Name:</strong> ${info.accountHolder}
+        <strong>${accNameText}:</strong> ${info.accountHolder}
       </div>
       <div style="font-size: var(--text-xs); color: var(--muted); line-height: 1.5; white-space: pre-wrap;">
-        ${info.instructions}
+        ${instructionsText}
       </div>
     `;
 
@@ -415,8 +441,8 @@ function selectPaymentMethod(method) {
     if (copyBtn) {
       copyBtn.addEventListener('click', () => {
         navigator.clipboard.writeText(info.accountNumber);
-        copyBtn.textContent = 'Copied!';
-        setTimeout(() => (copyBtn.textContent = 'Copy'), 2000);
+        copyBtn.textContent = copiedBtnText;
+        setTimeout(() => (copyBtn.textContent = copyBtnText), 2000);
       });
     }
   }
@@ -424,7 +450,9 @@ function selectPaymentMethod(method) {
   // Update input placeholder
   const refInput = document.getElementById('payment-ref-input');
   if (refInput) {
-    refInput.placeholder = info.referencePlaceholder || 'e.g. Transaction Reference Number';
+    refInput.placeholder = isAm 
+      ? 'ለምሳሌ፡ የክፍያ ማረጋገጫ ቁጥር' 
+      : (info.referencePlaceholder || 'e.g. Transaction Reference Number');
   }
 }
 
@@ -616,6 +644,7 @@ function setupReviewStep() {
         formData.append('consentedData', 'true');
         formData.append('confirmedPolicy', 'true');
         formData.append('honeypot', document.getElementById('website_url')?.value || '');
+        formData.append('language', i18n?.currentLang || 'en');
 
         if (d.payment.receiptFile) {
           formData.append('receiptFile', d.payment.receiptFile);
@@ -628,7 +657,8 @@ function setupReviewStep() {
 
         const json = await res.json();
         if (!res.ok) {
-          throw new Error(json.error || 'Failed to submit booking. Please verify all details.');
+          const transError = json.code ? i18n.t(`errors.${json.code}`, json.error) : (json.error || i18n.t('errors.ERR_VALIDATION_FAILED'));
+          throw new Error(transError);
         }
 
         // Redirect to Confirmation Page with booking reference
@@ -644,41 +674,54 @@ function setupReviewStep() {
 
 function renderReviewSummary() {
   const d = bookingState.data;
+  const isAm = i18n?.currentLang === 'am';
 
   // Package Review
   const pkgVal = document.getElementById('review-package-val');
-  if (pkgVal) pkgVal.textContent = `${d.package.title} (${d.package.durationMinutes} mins) - ${d.package.price.toLocaleString()} ETB`;
+  if (pkgVal) {
+    const pkgTitle = isAm && d.package.titleAm ? d.package.titleAm : d.package.title;
+    pkgVal.textContent = `${pkgTitle} (${d.package.durationMinutes} mins) - ${i18n.formatCurrency(d.package.price)}`;
+  }
 
   // Clients Review
   const clientVal = document.getElementById('review-clients-val');
   if (clientVal) {
+    const personPrefix = isAm ? 'ሰው' : 'Person';
+    const yrsText = isAm ? 'ዓመት' : 'yrs';
     clientVal.textContent = d.clients
-      .map((c, i) => `Person ${i + 1}: ${c.fullName} (${c.age} yrs)`)
+      .map((c, i) => `${personPrefix} ${i + 1}: ${c.fullName} (${c.age} ${yrsText})`)
       .join(' | ');
   }
 
   // Contact Review
   const contactVal = document.getElementById('review-contact-val');
   if (contactVal) {
-    contactVal.textContent = `Phone: ${d.contact.normalizedPhone || d.contact.phone}${d.contact.email ? ` | Email: ${d.contact.email}` : ''}`;
+    const phoneLabel = isAm ? 'ስልክ' : 'Phone';
+    const emailLabel = isAm ? 'ኢሜይል' : 'Email';
+    contactVal.textContent = `${phoneLabel}: ${d.contact.normalizedPhone || d.contact.phone}${d.contact.email ? ` | ${emailLabel}: ${d.contact.email}` : ''}`;
   }
 
   // Schedule Review
   const scheduleVal = document.getElementById('review-schedule-val');
   if (scheduleVal) {
-    scheduleVal.textContent = `${d.dateTime.date} at ${d.dateTime.time} EAT (Lead time verified)`;
+    const leadVerified = isAm ? '(የ24 ሰዓት ቅድመ ማሳወቂያ ተረጋግጧል)' : '(Lead time verified)';
+    scheduleVal.textContent = `${d.dateTime.date} at ${d.dateTime.time} EAT ${leadVerified}`;
   }
 
   // Location Review
   const locVal = document.getElementById('review-location-val');
   if (locVal) {
-    locVal.textContent = `${d.location.subcity}, ${d.location.formattedAddress} (${d.location.distanceKm} km from center)`;
+    const kmText = isAm ? 'ኪ.ሜ ከከተማ መሃል' : 'km from center';
+    locVal.textContent = `${d.location.subcity}, ${d.location.formattedAddress} (${d.location.distanceKm} ${kmText})`;
   }
 
   // Payment Review
   const payVal = document.getElementById('review-payment-val');
   if (payVal) {
-    payVal.textContent = `Method: ${d.payment.method.toUpperCase()} | Ref: ${d.payment.referenceNumber} | Prepayment: ${d.package.prepaymentAmount.toLocaleString()} ETB (30%)`;
+    const methodLabel = isAm ? 'የክፍያ ዘዴ' : 'Method';
+    const refLabel = isAm ? 'ማረጋገጫ' : 'Ref';
+    const prepayLabel = isAm ? 'የቅድመ ክፍያ ተቀማጭ (30%)' : 'Prepayment (30%)';
+    payVal.textContent = `${methodLabel}: ${d.payment.method.toUpperCase()} | ${refLabel}: ${d.payment.referenceNumber} | ${prepayLabel}: ${i18n.formatCurrency(d.package.prepaymentAmount)}`;
   }
 }
 
@@ -813,7 +856,15 @@ export function goToStep(stepNumber) {
   });
 
   // Update Mobile Compact Step Indicator
-  const stepTitles = [
+  const isAm = i18n?.currentLang === 'am';
+  const stepTitles = isAm ? [
+    'የአገልግሎት ምርጫ',
+    'የደንበኛ መረጃ',
+    'ቀን እና ሰዓት',
+    'አድራሻዎ',
+    'ቅድመ ክፍያ',
+    'ክለሳ እና ማረጋገጫ'
+  ] : [
     'Choose Experience',
     'Client Details',
     'Date & Time',
@@ -825,7 +876,7 @@ export function goToStep(stepNumber) {
   const mobileTitle = document.getElementById('mobile-step-title');
   const mobileFill = document.getElementById('mobile-step-progress-fill');
 
-  if (mobileCount) mobileCount.textContent = `Step ${stepNumber} of 6`;
+  if (mobileCount) mobileCount.textContent = isAm ? `ደረጃ ${stepNumber} ከ 6` : `Step ${stepNumber} of 6`;
   if (mobileTitle) mobileTitle.textContent = stepTitles[stepNumber - 1] || '';
   if (mobileFill) mobileFill.style.width = `${(stepNumber / 6) * 100}%`;
 
@@ -834,7 +885,14 @@ export function goToStep(stepNumber) {
   const mobileBack = document.getElementById('mobile-action-back');
 
   if (mobileNext) {
-    const nextLabels = [
+    const nextLabels = isAm ? [
+      'ወደ ደንበኛ መረጃ ቀጥል →',
+      'ወደ ቀጠሮ ሰዓት ቀጥል →',
+      'ወደ አድራሻ ቀጥል →',
+      'ወደ ቅድመ ክፍያ ቀጥል →',
+      'ማጠቃለያውን ይገምግሙ →',
+      'ቀጠሮውን አረጋግጥ እና አስገባ →'
+    ] : [
       'Continue to Details →',
       'Continue to Schedule →',
       'Continue to Location →',
@@ -842,7 +900,7 @@ export function goToStep(stepNumber) {
       'Review Summary →',
       'Confirm & Submit Booking →'
     ];
-    mobileNext.textContent = nextLabels[stepNumber - 1] || 'Continue →';
+    mobileNext.textContent = nextLabels[stepNumber - 1] || (isAm ? 'ቀጥል →' : 'Continue →');
     if (stepNumber === 1) {
       mobileNext.classList.add('full-width');
     } else {
@@ -851,6 +909,7 @@ export function goToStep(stepNumber) {
   }
 
   if (mobileBack) {
+    mobileBack.textContent = isAm ? '← ተመለስ' : '← Back';
     mobileBack.style.display = stepNumber === 1 ? 'none' : 'block';
   }
 
@@ -879,7 +938,7 @@ export function validateCurrentStep(step) {
 
   if (step === 1) {
     if (!bookingState.data.package.id) {
-      showError('Please select a massage package to continue.');
+      showError(i18n.t('errors.ERR_VALIDATION_FAILED', 'Please select a massage package to continue.'));
       return false;
     }
     return true;
@@ -890,11 +949,11 @@ export function validateCurrentStep(step) {
     for (let i = 0; i < clients.length; i++) {
       const c = clients[i];
       if (!c.fullName || c.fullName.length < 2) {
-        showError(`Please enter a full name for Person ${i + 1}.`);
+        showError(i18n.currentLang === 'am' ? `እባክዎ ለሰው ${i + 1} ሙሉ ስም ያስገቡ።` : `Please enter a full name for Person ${i + 1}.`);
         return false;
       }
       if (!c.age || c.age < 18) {
-        showError(`All clients receiving massage treatments must be 18 years of age or older. Person ${i + 1} does not meet this requirement.`);
+        showError(i18n.t('errors.ERR_UNDER_18', 'All clients receiving massage treatments must be 18 years of age or older.'));
         return false;
       }
     }
@@ -902,7 +961,7 @@ export function validateCurrentStep(step) {
     const rawPhone = bookingState.data.contact.phone;
     const normalized = normalizeEthiopianPhone(rawPhone);
     if (!normalized) {
-      showError('Please enter a valid Ethiopian phone number (e.g. 09XXXXXXXX, 07XXXXXXXX, or +251...).');
+      showError(i18n.t('errors.ERR_INVALID_PHONE', 'Please enter a valid Ethiopian phone number (e.g. 09XXXXXXXX, 07XXXXXXXX, or +251...).'));
       return false;
     }
     bookingState.data.contact.normalizedPhone = normalized;
@@ -911,11 +970,11 @@ export function validateCurrentStep(step) {
 
   if (step === 3) {
     if (!bookingState.data.dateTime.date) {
-      showError('Please choose an appointment date.');
+      showError(i18n.currentLang === 'am' ? 'እባክዎ የቀጠሮ ቀን ይምረጡ።' : 'Please choose an appointment date.');
       return false;
     }
     if (!bookingState.data.dateTime.time) {
-      showError('Please select an available appointment time slot.');
+      showError(i18n.currentLang === 'am' ? 'እባክዎ የሚመችዎትን የቀጠሮ ሰዓት ይምረጡ።' : 'Please select an available appointment time slot.');
       return false;
     }
     return true;
@@ -924,15 +983,15 @@ export function validateCurrentStep(step) {
   if (step === 4) {
     const loc = bookingState.data.location;
     if (!loc.formattedAddress || loc.formattedAddress.length < 3) {
-      showError('Please provide your home address or residential neighborhood.');
+      showError(i18n.currentLang === 'am' ? 'እባክዎ የመኖሪያ አድራሻዎን ወይም ሰፈርዎን ያስገቡ።' : 'Please provide your home address or residential neighborhood.');
       return false;
     }
     if (!loc.subcity) {
-      showError('Please select your sub-city in Addis Ababa.');
+      showError(i18n.currentLang === 'am' ? 'እባክዎ በአዲስ አበባ ውስጥ ክፍለ ከተማዎን ይምረጡ።' : 'Please select your sub-city in Addis Ababa.');
       return false;
     }
     if (!loc.isWithinServiceArea) {
-      showError(`Selected location is outside our 15 km service area from central Addis Ababa (${loc.distanceKm} km away). In-home service cannot be scheduled here.`);
+      showError(i18n.t('errors.ERR_OUTSIDE_SERVICE_AREA', 'Selected location is outside our 15 km service area from central Addis Ababa.'));
       return false;
     }
     return true;
@@ -941,11 +1000,11 @@ export function validateCurrentStep(step) {
   if (step === 5) {
     const pay = bookingState.data.payment;
     if (!pay.method) {
-      showError('Please choose a prepayment method (Telebirr, CBE, or BOA).');
+      showError(i18n.currentLang === 'am' ? 'እባክዎ የቅድመ ክፍያ ዘዴ ይምረጡ (ቴሌብር፣ ንግድ ባንክ ወይም አቢሲኒያ)።' : 'Please choose a prepayment method (Telebirr, CBE, or BOA).');
       return false;
     }
     if (!pay.referenceNumber || pay.referenceNumber.length < 6) {
-      showError('Please enter your transaction reference number after completing the 30% prepayment.');
+      showError(i18n.currentLang === 'am' ? 'እባክዎ 30% ቅድመ ክፍያውን ከፈጸሙ በኋላ የግብይት ማረጋገጫ ቁጥሩን ያስገቡ።' : 'Please enter your transaction reference number after completing the 30% prepayment.');
       return false;
     }
     return true;
@@ -954,7 +1013,7 @@ export function validateCurrentStep(step) {
   if (step === 6) {
     const c = bookingState.data.consent;
     if (!c.agreedTerms || !c.consentedData || !c.confirmedPolicy) {
-      showError('Please agree to all policy and safety checkboxes before confirming your booking.');
+      showError(i18n.t('errors.ERR_TERMS_REQUIRED', 'Please agree to all policy and safety checkboxes before confirming your booking.'));
       return false;
     }
     return true;

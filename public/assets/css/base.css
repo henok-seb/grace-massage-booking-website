@@ -221,3 +221,36 @@ ul, ol {
     animation: none !important;
   }
 }
+
+/* ============================================================
+   AMHARIC (አማርኛ) TYPOGRAPHY & OVERFLOW SAFETY
+   ============================================================ */
+html[lang="am"] body {
+  font-family: var(--font-amharic);
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+html[lang="am"] .section-title,
+html[lang="am"] h1,
+html[lang="am"] h2,
+html[lang="am"] h3,
+html[lang="am"] h4 {
+  font-family: var(--font-amharic);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+html[lang="am"] .btn,
+html[lang="am"] .form-label,
+html[lang="am"] .step-label,
+html[lang="am"] .slot-btn {
+  font-family: var(--font-amharic);
+  line-height: 1.45;
+  white-space: normal;
+}
+
+html[lang="am"] .testimonial-quote,
+html[lang="am"] blockquote {
+  font-style: normal;
+}

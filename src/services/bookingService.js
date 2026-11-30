@@ -145,7 +145,7 @@ export function createBooking(data, receiptFilePath = null) {
         phone, email, special_notes,
         address_formatted, latitude, longitude, subcity,
         building_details, landmark, floor_apartment,
-        payment_method, payment_reference, payment_receipt_path
+        payment_method, payment_reference, payment_receipt_path, language
       ) VALUES (
         ?, ?, ?, ?,
         ?, ?, ?, 'ETB',
@@ -153,7 +153,7 @@ export function createBooking(data, receiptFilePath = null) {
         ?, ?, ?,
         ?, ?, ?, ?,
         ?, ?, ?,
-        ?, ?, ?
+        ?, ?, ?, ?
       )
     `);
 
@@ -180,7 +180,8 @@ export function createBooking(data, receiptFilePath = null) {
       data.floorApartment || null,
       data.paymentMethod,
       data.paymentReference,
-      receiptFilePath
+      receiptFilePath,
+      data.language || 'en'
     );
 
     const bookingId = result.lastInsertRowid;

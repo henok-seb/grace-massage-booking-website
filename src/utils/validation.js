@@ -69,7 +69,8 @@ export const BookingSubmissionSchema = z.object({
   }),
   confirmedPolicy: z.coerce.boolean().refine((val) => val === true, {
     message: 'You must confirm that all clients are 18+ and that services are strictly for women and couples'
-  })
+  }),
+  language: z.enum(['en', 'am']).optional().default('en')
 }).superRefine((data, ctx) => {
   // Couple package must have at least 2 clients
   if (data.packageType === 'couple' && data.clients.length < 2) {

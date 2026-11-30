@@ -42,25 +42,24 @@
   <div class="modal-backdrop" id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title">
     <div class="modal-container">
       <div class="modal-header">
-        <h3 class="modal-title" id="cancel-modal-title">Cancel In-Home Appointment</h3>
+        <h3 class="modal-title" id="cancel-modal-title" data-i18n="cancellationModal.title">Cancel In-Home Appointment</h3>
         <button type="button" class="modal-close" onclick="document.getElementById('cancel-modal').classList.remove('open')">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="font-size: var(--text-sm); line-height: 1.6; color: var(--text);">
+        <p style="font-size: var(--text-sm); line-height: 1.6; color: var(--text);" data-i18n="cancellationModal.withinGracePeriod">
           You are within the <strong>8 working business hours</strong> grace period.
         </p>
-        <div class="alert alert-success" style="font-size: var(--text-xs);">
-          <span>✓</span>
-          <span>Your 30% prepayment deposit will be processed for refund by our administration team.</span>
+        <div class="alert alert-success" style="font-size: var(--text-xs);" data-i18n="cancellationModal.refundNotice">
+          ✓ Your 30% prepayment deposit will be processed for refund by our administration team.
         </div>
         <div class="form-group" style="margin-bottom: 0;">
-          <label class="form-label" for="cancel-reason-input">Reason for cancellation (Optional)</label>
-          <textarea id="cancel-reason-input" class="form-textarea" rows="2" placeholder="e.g. Schedule conflict, traveling out of town..."></textarea>
+          <label class="form-label" for="cancel-reason-input" data-i18n="cancellationModal.reasonLabel">Reason for cancellation (Optional)</label>
+          <textarea id="cancel-reason-input" class="form-textarea" rows="2" data-i18n-placeholder="cancellationModal.reasonPlaceholder" placeholder="e.g. Schedule conflict, traveling out of town..."></textarea>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('cancel-modal').classList.remove('open')">Keep Appointment</button>
-        <button type="button" class="btn btn-primary btn-sm" id="confirm-cancel-action-btn" style="background-color: var(--pink-700);">Confirm Cancellation</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('cancel-modal').classList.remove('open')" data-i18n="cancellationModal.keepBtn">Keep Appointment</button>
+        <button type="button" class="btn btn-primary btn-sm" id="confirm-cancel-action-btn" style="background-color: var(--pink-700);" data-i18n="cancellationModal.confirmCancelBtn">Confirm Cancellation</button>
       </div>
     </div>
   </div>

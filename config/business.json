@@ -59,11 +59,15 @@
     {
       "id": "single",
       "title": "Single Harmony",
+      "title_am": "ሲንግል ሃርመኒ (ነጠላ)",
       "tagline": "Tailored Full Body In-Home Relaxation",
+      "tagline_am": "የተሟላ የሰውነት የቤት ውስጥ ዘና ማድረጊያ",
       "target": "For Women Only",
+      "target_am": "ለሴቶች ብቻ",
       "durationMinutes": 60,
       "price": 1500,
       "description": "An indulgent 60-minute therapeutic session tailored to relieve stress, tension, and fatigue in the privacy of your own sanctuary. Includes aromatherapy and Swedish relaxation techniques.",
+      "description_am": "በቤትዎ ምቾት ድካምን፣ ውጥረትንና ህመምን ለማስታገስ የተዘጋጀ የ60 ደቂቃ ህክምና ማሳጅ። አሮማቴራፒ እና የስዊዲሽ ዘና ማድረጊያ ቴክኒኮችን ያካትታል።",
       "features": [
         "60 minutes full body treatment",
         "Therapeutic organic essential oils",
@@ -71,22 +75,40 @@
         "Mobile massage table and clean linens provided",
         "Certified female therapist"
       ],
+      "features_am": [
+        "የ60 ደቂቃ የተሟላ የሰውነት ህክምና",
+        "ተፈጥሯዊ የፈውስ መዓዛ ዘይቶች",
+        "እንደ ፍላጎትዎ የተስተካከለ ጫና (ቀላል እስከ ዲፕ ቲሹ)",
+        "ተንቀሳቃሽ የማሳጅ አልጋ እና ንጹህ ፎጣዎች",
+        "ብቃት ያላት ሴት ባለሙያ"
+      ],
       "popular": false
     },
     {
       "id": "couple",
       "title": "Couple Bliss",
+      "title_am": "ከፕል ብሊስ (ለጥንዶች)",
       "tagline": "Shared Rejuvenation for Two",
+      "tagline_am": "የጋራ መታደስ ለሁለት",
       "target": "For Couples",
+      "target_am": "ለጥንዶች",
       "durationMinutes": 60,
       "price": 2800,
       "description": "A restorative tandem relaxation experience for couples. Two synchronized or sequential 60-minute massage sessions designed to harmonize and rejuvenate mind and body together at home.",
+      "description_am": "ለጥንዶች የተዘጋጀ የጋራ ማሳጅ ተሞክሮ። አእምሮን እና አካልን በጋራ ለማደስ በቤትዎ የሚሰጥ ሁለት የ60 ደቂቃ ማሳጅ ክፍለ ጊዜ።",
       "features": [
         "Two 60-minute treatments",
         "Aromatherapy blend of choice",
         "Relaxing music ambiance equipment",
         "Premium organic massage oils & fresh linens",
         "Professional certified therapists"
+      ],
+      "features_am": [
+        "ሁለት የ60 ደቂቃ ማሳጅ ክፍለ ጊዜዎች",
+        "የተመረጡ የአሮማቴራፒ ቅይጦች",
+        "የሚያረጋጋ የሙዚቃ ድባብ እቃዎች",
+        "ፕሪሚየም የተፈጥሮ ማሳጅ ዘይቶች እና ንጹህ ጨርቆች",
+        "ፕሮፌሽናል የተመሰከረላቸው ባለሙያዎች"
       ],
       "popular": true
     }
@@ -95,27 +117,33 @@
     "telebirr": {
       "id": "telebirr",
       "name": "Telebirr",
+      "name_am": "ቴሌብር",
       "accountHolder": "Grace Touch Massage (Helen Tadesse)",
       "accountNumber": "0911234567",
       "instructions": "1. Open your Telebirr app or dial *127#\n2. Select 'Send Money' / 'Pay with Telebirr'\n3. Enter mobile number: 0911 23 45 67\n4. Enter the 30% deposit amount\n5. Complete payment and copy the Transaction Reference Number into the form below.",
+      "instructions_am": "1. የቴሌብር መተግበሪያዎን ይክፈቱ ወይም በስልክዎ *127# ይደውሉ\n2. 'Send Money' / 'በቴሌብር ይክፈሉ' የሚለውን ይምረጡ\n3. የስልክ ቁጥር ያስገቡ፦ 0911 23 45 67\n4. የ30% ቅድመ ክፍያ መጠን ያስገቡ\n5. ክፍያውን አጠናቀው የግብይት መለያ ቁጥሩን (Transaction Reference) ከታች ባለው ቅጽ ላይ ያስገቡ።",
       "referenceRegex": "^[A-Za-z0-9]{8,16}$",
       "referencePlaceholder": "e.g. TB123456789"
     },
     "cbe": {
       "id": "cbe",
       "name": "Commercial Bank of Ethiopia (CBE)",
+      "name_am": "የኢትዮጵያ ንግድ ባንክ (CBE)",
       "accountHolder": "Grace Touch Massage / Helen Tadesse",
       "accountNumber": "1000456789123",
       "instructions": "1. Open CBE Birr / Commercial Bank of Ethiopia Mobile Banking app\n2. Transfer the 30% prepayment amount to Account Number: 1000456789123 (Helen Tadesse)\n3. Enter 'Grace Touch Booking' in the reason\n4. Copy the Transaction Ref/Slip number and enter it below.",
+      "instructions_am": "1. የሲቢኢ ብር (CBE Birr) ወይም የሞባይል ባንኪንግ መተግበሪያዎን ይክፈቱ\n2. የ30% ቅድመ ክፍያውን ወደ ሂሳብ ቁጥር፦ 1000456789123 (ሄለን ታደሰ) ያስተላልፉ\n3. በምክንያት ቦታ ላይ 'Grace Touch Booking' ብለው ይጻፉ\n4. የግብይት ማረጋገጫ ቁጥሩን ከታች ያስገቡ።",
       "referenceRegex": "^[A-Za-z0-9]{10,20}$",
       "referencePlaceholder": "e.g. FT261234ABCD"
     },
     "boa": {
       "id": "boa",
       "name": "Bank of Abyssinia (BOA)",
+      "name_am": "አቢሲኒያ ባንክ",
       "accountHolder": "Grace Touch Massage",
       "accountNumber": "8765432101",
       "instructions": "1. Open BOA Mobile App or transfer via internet banking\n2. Transfer the 30% deposit to Account Number: 8765432101\n3. Retain your digital transaction receipt or reference number\n4. Enter the reference number below.",
+      "instructions_am": "1. የቦአ (BOA) የሞባይል ባንኪንግ መተግበሪያዎን ይክፈቱ\n2. የ30% ቅድመ ክፍያውን ወደ ሂሳብ ቁጥር፦ 8765432101 ያስተላልፉ\n3. የዲጂታል ደረሰኝ ወይም የግብይት ቁጥርዎን ይያዙ\n4. የግብይት መለያ ቁጥሩን ከታች ያስገቡ።",
       "referenceRegex": "^[A-Za-z0-9]{8,18}$",
       "referencePlaceholder": "e.g. BOA98765432"
     }
@@ -123,31 +151,45 @@
   "faq": [
     {
       "question": "Why is Grace Touch Massage exclusively for women and couples?",
-      "answer": "Our highest priority is ensuring the comfort, safety, and mutual peace of mind of both our clients and our traveling female therapists. To uphold an environment of uncompromising respect and professional boundaries, we strictly serve women and verified couples."
+      "question_am": "ግሬስ ታች ማሳጅ ለምን ለሴቶች እና ለጥንዶች ብቻ ሆነ?",
+      "answer": "Our highest priority is ensuring the comfort, safety, and mutual peace of mind of both our clients and our traveling female therapists. To uphold an environment of uncompromising respect and professional boundaries, we strictly serve women and verified couples.",
+      "answer_am": "ዋነኛው ቅድሚያ የምንሰጠው ነገር የደንበኞቻችንን እና የተጓዥ ሴት ባለሙያዎቻችንን ምቾት፣ ደህንነት እና የጋራ የአእምሮ ሰላም ማረጋገጥ ነው። ያልተሸራረፈ አክብሮት እና የሙያ ስነ-ምግባር ወሰኖችን ለመጠበቅ አገልግሎቱን ለሴቶች እና ለጥንዶች ብቻ እንሰጣለን።"
     },
     {
       "question": "What do I need to prepare in my home before the therapist arrives?",
-      "answer": "Very little! Our therapist arrives with a portable professional massage table, fresh sanitized luxury linens, organic oils, and soothing ambient music. You only need a quiet, comfortable space with enough room for the table (roughly 2m x 2.5m) and a pleasant room temperature."
+      "question_am": "ባለሙያዋ ከመምጣቷ በፊት እቤቴ ምን ማዘጋጀት አለብኝ?",
+      "answer": "Very little! Our therapist arrives with a portable professional massage table, fresh sanitized luxury linens, organic oils, and soothing ambient music. You only need a quiet, comfortable space with enough room for the table (roughly 2m x 2.5m) and a pleasant room temperature.",
+      "answer_am": "በጣም ጥቂት ነገር ብቻ! ባለሙያዋ ተንቀሳቃሽ ዘመናዊ አልጋ፣ ንጹህ ፎጣዎች፣ የተፈጥሮ ዘይቶች እና ረጋ ያለ ሙዚቃ ይዛ ትመጣለች። የሚያስፈልግዎት ለአልጋው የሚሆን በቂ ቦታ ያለው ጸጥ ያለ ክፍል (በግምት 2 ሜትር በ 2.5 ሜትር) እና ምቹ የሙቀት መጠን ብቻ ነው።"
     },
     {
       "question": "How does the 30% prepayment deposit work?",
-      "answer": "To protect scheduling and cover travel preparation, we require a 30% prepayment at the time of booking via Telebirr, CBE, or Bank of Abyssinia. The remaining 70% balance is paid directly to the therapist after your session via mobile transfer or cash."
+      "question_am": "የ30% ቅድመ ክፍያ እንዴት ይሰራል?",
+      "answer": "To protect scheduling and cover travel preparation, we require a 30% prepayment at the time of booking via Telebirr, CBE, or Bank of Abyssinia. The remaining 70% balance is paid directly to the therapist after your session via mobile transfer or cash.",
+      "answer_am": "የቀጠሮ ሰዓትን ለማስጠበቅ እና የጉዞ ዝግጅትን ለመሸፈን፣ ቦታ በሚያስይዙበት ወቅት በቴሌብር፣ በኢትዮጵያ ንግድ ባንክ ወይም በአቢሲኒያ ባንክ 30% ቅድመ ክፍያ እንጠይቃለን። ቀሪውን 70% ክፍያ ከአገልግሎቱ በኋላ በቀጥታ ለባለሙያዋ ይከፈላል።"
     },
     {
       "question": "Can I cancel or reschedule my appointment?",
-      "answer": "Yes. Cancellations made within 8 working business hours (Monday–Saturday 08:00–18:00 EAT) of booking are eligible for a full prepayment refund. You can manage or cancel your booking using your Booking Reference and phone number on our website."
+      "question_am": "ቀጠሮዬን መሰረዝ ወይም ማስተካከል እችላለሁ?",
+      "answer": "Yes. Cancellations made within 8 working business hours (Monday–Saturday 08:00–18:00 EAT) of booking are eligible for a full prepayment refund. You can manage or cancel your booking using your Booking Reference and phone number on our website.",
+      "answer_am": "አዎ። ቦታ ባስያዙ በ8 የስራ ሰዓታት ውስጥ (ከሰኞ እስከ ቅዳሜ ከጠዋቱ 02:00 እስከ ምሽቱ 12:00) የሚደረጉ ስረዛዎች የከፈሉትን የ30% ቅድመ ክፍያ ሙሉ ተመላሽ የማግኘት መብት አላቸው። የቀጠሮ መለያ ቁጥርዎን እና ስልክዎን በመጠቀም በድረ-ገጻችን ላይ ማስተዳደር ይችላሉ።"
     },
     {
       "question": "Which areas in Addis Ababa do you service?",
-      "answer": "We currently serve clients across all major sub-cities within Addis Ababa within a 15 km radius of the city center, including Bole, Kirkos, Yeka, Arada, Lideta, Nifas Silk-Lafto, and surrounding residential areas."
+      "question_am": "በአዲስ አበባ ውስጥ የትኞቹን አካባቢዎች ታገለግላላችሁ?",
+      "answer": "We currently serve clients across all major sub-cities within Addis Ababa within a 15 km radius of the city center, including Bole, Kirkos, Yeka, Arada, Lideta, Nifas Silk-Lafto, and surrounding residential areas.",
+      "answer_am": "በአሁኑ ጊዜ ከመሃል ከተማ በ15 ኪ.ሜ ራዲየስ ውስጥ ባሉ ዋና ዋና የአዲስ አበባ ክፍለ-ከተሞች ማለትም ቦሌ፣ ቂርቆስ፣ የካ፣ አራዳ፣ ልደታ፣ ንፋስ ስልክ ላፍቶ እና አቅራቢያ ያሉ የመኖሪያ አካባቢዎችን እናገለግላለን።"
     },
     {
       "question": "How far in advance must I make a booking?",
-      "answer": "We require a minimum of 24 hours advance notice for all in-home appointments to ensure adequate travel planning and therapist assignment."
+      "question_am": "ቀጠሮዬን ምን ያህል አስቀድሜ መያዝ አለብኝ?",
+      "answer": "We require a minimum of 24 hours advance notice for all in-home appointments to ensure adequate travel planning and therapist assignment.",
+      "answer_am": "የጉዞ እቅድን እና የባለሙያ ምደባን በሚገባ ለማከናወን ለሁሉም የቤት ውስጥ ቀጠሮዎች ቢያንስ የ24 ሰዓት የቅድሚያ ማስታወቂያ እንጠይቃለን።"
     },
     {
       "question": "Are your therapists certified and background-checked?",
-      "answer": "Absolutely. Every therapist on our team holds recognized qualifications in therapeutic bodywork, undergoes rigorous background checks, and strictly adheres to clinical hygiene and professional ethics standards."
+      "question_am": "ባለሙያዎቻችሁ የተመሰከረላቸው እና ማጣሪያ ያለፉ ናቸው?",
+      "answer": "Absolutely. Every therapist on our team holds recognized qualifications in therapeutic bodywork, undergoes rigorous background checks, and strictly adheres to clinical hygiene and professional ethics standards.",
+      "answer_am": "በፍጹም። በቡድናችን ውስጥ ያለች እያንዳንዱ ባለሙያ በህክምና ማሳጅ የታወቀ የሙያ ማረጋገጫ ያላት፣ ጥብቅ የደህንነት ማጣሪያ ያለፈች እና የንጽህና እና የሙያ ስነ-ምግባር ደንቦችን በጥብቅ የምትከተል ናት።"
     }
   ],
   "testimonials": [

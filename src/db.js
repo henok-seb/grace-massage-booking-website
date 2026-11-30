@@ -41,6 +41,9 @@ export function initDatabase() {
   if (!bookingCols.some(c => c.name === 'reminder_sent')) {
     db.exec(`ALTER TABLE bookings ADD COLUMN reminder_sent INTEGER DEFAULT 0`);
   }
+  if (!bookingCols.some(c => c.name === 'language')) {
+    db.exec(`ALTER TABLE bookings ADD COLUMN language TEXT DEFAULT 'en'`);
+  }
 
   const adminCols = db.prepare(`PRAGMA table_info(admins)`).all();
   if (!adminCols.some(c => c.name === 'failed_attempts')) {

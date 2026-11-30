@@ -128,8 +128,8 @@
              =================================================================== -->
         <div class="form-step-panel active" data-step="1">
           <div class="step-panel-header">
-            <h2 class="step-panel-title">Step 1: Choose Your Experience</h2>
-            <p class="step-panel-desc">Select between our signature single relaxation or couple tandem session.</p>
+            <h2 class="step-panel-title" data-i18n="booking.step1.title">Step 1: Choose Your Experience</h2>
+            <p class="step-panel-desc" data-i18n="booking.step1.subtitle">Select between our signature single relaxation or couple tandem session.</p>
           </div>
 
           <div class="package-selection-grid">
@@ -137,7 +137,7 @@
             <div class="package-select-card selected" data-package-id="single">
               <div class="check-circle">✓</div>
               <div>
-                <span class="badge badge-confirmed" style="margin-bottom: var(--space-2);">For Women Only</span>
+                <span class="badge badge-confirmed" style="margin-bottom: var(--space-2);" data-i18n="nav.womenOnly">For Women Only</span>
                 <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-1); color: var(--pink-700);">Single Harmony</h3>
                 <div style="font-size: var(--text-sm); color: var(--muted); margin-bottom: var(--space-4);">
                   Tailored in-home relaxation
@@ -192,8 +192,8 @@
              =================================================================== -->
         <div class="form-step-panel" data-step="2">
           <div class="step-panel-header">
-            <h2 class="step-panel-title">Step 2: Client Information</h2>
-            <p class="step-panel-desc">All persons receiving massage treatments must be 18 years of age or older.</p>
+            <h2 class="step-panel-title" data-i18n="booking.step2.title">Step 2: Client Information</h2>
+            <p class="step-panel-desc" data-i18n="booking.step2.subtitle">All persons receiving massage treatments must be 18 years of age or older.</p>
           </div>
 
           <!-- Dynamic Person 1 / Person 2 Container -->
@@ -203,25 +203,25 @@
           <div class="grid grid-2" style="margin-top: var(--space-4);">
             <div class="form-group">
               <label class="form-label" for="phone-input">
-                Ethiopian Phone Number <span class="required">*</span>
+                <span data-i18n="booking.step2.phoneLabel">Ethiopian Phone Number</span> <span class="required">*</span>
               </label>
-              <input type="tel" id="phone-input" class="form-input" placeholder="e.g. 0911234567 or +251911234567" required autocomplete="tel" inputmode="tel">
+              <input type="tel" id="phone-input" class="form-input" data-i18n-placeholder="booking.step2.phonePlaceholder" placeholder="e.g. 0911234567 or +251911234567" required autocomplete="tel" inputmode="tel">
               <span class="form-hint">Accepted formats: 09..., 07..., +2519..., +2517...</span>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="email-input">
-                Email Address <span style="font-size: var(--text-xs); color: var(--muted);">(Optional for confirmation receipt)</span>
+                <span data-i18n="booking.step2.emailLabel">Email Address</span> <span style="font-size: var(--text-xs); color: var(--muted);">(Optional)</span>
               </label>
-              <input type="email" id="email-input" class="form-input" placeholder="e.g. client@example.com" autocomplete="email" inputmode="email">
+              <input type="email" id="email-input" class="form-input" data-i18n-placeholder="booking.step2.emailPlaceholder" placeholder="e.g. client@example.com" autocomplete="email" inputmode="email">
             </div>
           </div>
 
           <div class="form-group">
             <label class="form-label" for="notes-input">
-              Special Preferences &amp; Sensitivities <span style="font-size: var(--text-xs); color: var(--muted);">(Optional)</span>
+              <span data-i18n="booking.step2.notesLabel">Special Preferences &amp; Sensitivities</span> <span style="font-size: var(--text-xs); color: var(--muted);">(Optional)</span>
             </label>
-            <textarea id="notes-input" class="form-textarea" rows="2" placeholder="e.g. Preferred pressure (light, medium, firm), lower back focus, fragrance sensitivity..."></textarea>
+            <textarea id="notes-input" class="form-textarea" rows="2" data-i18n-placeholder="booking.step2.notesPlaceholder" placeholder="e.g. Preferred pressure (light, medium, firm), lower back focus, fragrance sensitivity..."></textarea>
           </div>
 
           <div class="step-nav-actions">
@@ -237,21 +237,21 @@
              =================================================================== -->
         <div class="form-step-panel" data-step="3">
           <div class="step-panel-header">
-            <h2 class="step-panel-title">Step 3: Appointment Date &amp; Time</h2>
-            <p class="step-panel-desc">
+            <h2 class="step-panel-title" data-i18n="booking.step3.title">Step 3: Appointment Date &amp; Time</h2>
+            <p class="step-panel-desc" data-i18n="booking.step3.subtitle">
               All bookings require at least 24 hours advance notice to schedule traveling therapists in Addis Ababa (EAT, UTC+3).
             </p>
           </div>
 
           <div class="alert alert-info">
             <span style="font-size: 1.1rem;">🕒</span>
-            <span>Operating Hours: Monday – Saturday, 08:00 AM – 06:00 PM EAT. Earliest bookable time is strictly 24 hours from right now.</span>
+            <span data-i18n="booking.step3.leadTimeNotice">Operating Hours: Monday – Saturday, 08:00 AM – 06:00 PM EAT. Earliest bookable time is strictly 24 hours from right now.</span>
           </div>
 
           <div class="date-time-grid">
             <div class="date-scroller-wrap">
               <div class="flex items-center justify-between" style="margin-bottom: var(--space-2);">
-                <label class="form-label" style="margin-bottom: 0;" for="date-picker-input">Select Date (EAT) <span class="required">*</span></label>
+                <label class="form-label" style="margin-bottom: 0;" for="date-picker-input"><span data-i18n="booking.step3.selectDateLabel">Select Date (EAT)</span> <span class="required">*</span></label>
                 <div class="flex items-center gap-2">
                   <span id="selected-date-badge" style="font-size: var(--text-xs); font-weight: 700; color: var(--pink-700); background: var(--pink-100); padding: 2px 8px; border-radius: var(--radius-full);"></span>
                   <label for="date-picker-input" style="font-size: var(--text-xs); color: var(--pink-600); cursor: pointer; text-decoration: underline; margin-bottom: 0;">📅 Other Date</label>
@@ -269,7 +269,7 @@
             </div>
 
             <div>
-              <label class="form-label">Available Time Slots (EAT) <span class="required">*</span></label>
+              <label class="form-label"><span data-i18n="booking.step3.availableSlotsTitle">Available Time Slots (EAT)</span> <span class="required">*</span></label>
               <div class="slots-grid" id="time-slots-container">
                 <!-- Dynamically populated large touch buttons -->
               </div>
@@ -289,8 +289,8 @@
              =================================================================== -->
         <div class="form-step-panel" data-step="4">
           <div class="step-panel-header">
-            <h2 class="step-panel-title">Step 4: Your Home Location</h2>
-            <p class="step-panel-desc">
+            <h2 class="step-panel-title" data-i18n="booking.step4.title">Step 4: Your Home Location</h2>
+            <p class="step-panel-desc" data-i18n="booking.step4.subtitle">
               We provide mobile in-home service across Addis Ababa within our 15 km coverage radius.
             </p>
           </div>
@@ -298,15 +298,15 @@
           <!-- Live Geofence Status Badge -->
           <div id="service-area-badge" class="service-area-badge valid">
             <span class="icon">✓</span>
-            <span>Location verification initialized. Centered in Addis Ababa.</span>
+            <span data-i18n="booking.step4.geofenceNotice">Location verification initialized. Centered in Addis Ababa.</span>
           </div>
 
           <!-- Search & Geolocation Controls -->
           <div class="map-controls-bar flex-col sm:flex-row gap-2">
             <div style="flex: 1; width: 100%;">
-              <input type="text" id="address-search-input" class="form-input" placeholder="Search street, compound, or neighborhood in Addis Ababa..." autocomplete="street-address">
+              <input type="text" id="address-search-input" class="form-input" data-i18n-placeholder="booking.step4.searchPlaceholder" placeholder="Search street, compound, or neighborhood in Addis Ababa..." autocomplete="street-address">
             </div>
-            <button type="button" id="use-current-location-btn" class="btn btn-secondary" style="white-space: nowrap; width: 100%; min-height: 48px;">
+            <button type="button" id="use-current-location-btn" class="btn btn-secondary" style="white-space: nowrap; width: 100%; min-height: 48px;" data-i18n="booking.step4.useGpsBtn">
               📍 Use My Current Location
             </button>
           </div>
@@ -316,14 +316,14 @@
             <div id="booking-map"></div>
           </div>
 
-          <button type="button" id="confirm-map-location-btn" class="btn btn-secondary btn-block" style="margin-bottom: var(--space-5); min-height: 46px;">
+          <button type="button" id="confirm-map-location-btn" class="btn btn-secondary btn-block" style="margin-bottom: var(--space-5); min-height: 46px;" data-i18n="booking.step4.confirmPinBtn">
             <span>✓</span> Confirm This Pin Location
           </button>
 
           <!-- Manual Location Details -->
           <div class="grid grid-2">
             <div class="form-group">
-              <label class="form-label" for="subcity-select">Sub-City <span class="required">*</span></label>
+              <label class="form-label" for="subcity-select"><span data-i18n="booking.step4.subcityLabel">Sub-City</span> <span class="required">*</span></label>
               <select id="subcity-select" class="form-select" required>
                 <option value="Bole" selected>Bole (ቦሌ)</option>
                 <option value="Kirkos">Kirkos (ቂርቆስ)</option>
@@ -339,15 +339,15 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="landmark-input">Nearest Landmark <span class="required">*</span></label>
-              <input type="text" id="landmark-input" class="form-input" placeholder="e.g. Near Edna Mall, Behind Medhanialem Church" required>
+              <label class="form-label" for="landmark-input"><span data-i18n="booking.step4.landmarkLabel">Nearest Landmark</span> <span class="required">*</span></label>
+              <input type="text" id="landmark-input" class="form-input" data-i18n-placeholder="booking.step4.landmarkPlaceholder" placeholder="e.g. Near Edna Mall, Behind Medhanialem Church" required>
             </div>
           </div>
 
           <div class="grid grid-2">
             <div class="form-group">
-              <label class="form-label" for="building-input">Building / House Description</label>
-              <input type="text" id="building-input" class="form-input" placeholder="e.g. White residential compound, Gate #4">
+              <label class="form-label" for="building-input"><span data-i18n="booking.step4.buildingLabel">Building / House Description</span></label>
+              <input type="text" id="building-input" class="form-input" data-i18n-placeholder="booking.step4.buildingPlaceholder" placeholder="e.g. White residential compound, Gate #4">
             </div>
 
             <div class="form-group">
@@ -369,8 +369,8 @@
              =================================================================== -->
         <div class="form-step-panel" data-step="5">
           <div class="step-panel-header">
-            <h2 class="step-panel-title">Step 5: Prepayment Deposit (30%)</h2>
-            <p class="step-panel-desc">
+            <h2 class="step-panel-title" data-i18n="booking.step5.title">Step 5: Prepayment Deposit (30%)</h2>
+            <p class="step-panel-desc" data-i18n="booking.step5.subtitle">
               To secure your therapist and reserve travel, a 30% prepayment deposit is required. The 70% balance is paid after your service.
             </p>
           </div>
@@ -402,7 +402,7 @@
           <!-- Transaction Reference -->
           <div class="form-group">
             <label class="form-label" for="payment-ref-input">
-              Transaction Reference / Slip Number <span class="required">*</span>
+              <span data-i18n="booking.step5.refInputLabel">Transaction Reference / Slip Number</span> <span class="required">*</span>
             </label>
             <input type="text" id="payment-ref-input" class="form-input" placeholder="e.g. TB123456789" required>
             <span class="form-hint">Enter the unique confirmation code received on your SMS or mobile banking slip.</span>
@@ -410,13 +410,13 @@
 
           <!-- Optional Receipt Upload Dropzone -->
           <div class="form-group">
-            <label class="form-label">Upload Transfer Receipt Screenshot <span style="font-size: var(--text-xs); color: var(--muted);">(Optional, helps faster verification)</span></label>
+            <label class="form-label"><span data-i18n="booking.step5.receiptUploadLabel">Upload Transfer Receipt Screenshot</span> <span style="font-size: var(--text-xs); color: var(--muted);">(Optional)</span></label>
             <div class="file-dropzone" id="receipt-dropzone" tabindex="0" role="button" aria-label="Upload transfer receipt">
               <span style="font-size: 2.25rem;">📸</span>
               <p style="font-size: var(--text-sm); font-weight: 600; margin: 4px 0 2px;">
                 Tap to upload receipt (Camera or Gallery)
               </p>
-              <p style="font-size: var(--text-xs); color: var(--muted); margin: 0;">
+              <p style="font-size: var(--text-xs); color: var(--muted); margin: 0;" data-i18n="booking.step5.receiptHint">
                 Supports JPG, PNG, WebP, PDF &bull; Auto-optimized before upload
               </p>
               <input type="file" id="receipt-file-input" accept="image/jpeg,image/png,image/webp,application/pdf" style="display: none;">
@@ -437,8 +437,8 @@
              =================================================================== -->
         <div class="form-step-panel" data-step="6">
           <div class="step-panel-header">
-            <h2 class="step-panel-title">Step 6: Review &amp; Confirm</h2>
-            <p class="step-panel-desc">Verify your booking details and accept the terms to submit your appointment.</p>
+            <h2 class="step-panel-title" data-i18n="booking.step6.title">Step 6: Review &amp; Confirm</h2>
+            <p class="step-panel-desc" data-i18n="booking.step6.subtitle">Verify your booking details and accept the terms to submit your appointment.</p>
           </div>
 
           <!-- Summary Breakdown Box 1: Package -->
@@ -491,21 +491,21 @@
           <div style="background-color: var(--pink-50); border: 1px solid var(--pink-200); border-radius: var(--radius-md); padding: var(--space-5); margin-bottom: var(--space-6);">
             <div class="form-group" style="margin-bottom: var(--space-3); flex-direction: row; gap: var(--space-3); align-items: flex-start;">
               <input type="checkbox" id="agree-terms-cb" style="margin-top: 3px;" required>
-              <label for="agree-terms-cb" style="font-size: var(--text-sm); line-height: 1.5; cursor: pointer;">
+              <label for="agree-terms-cb" style="font-size: var(--text-sm); line-height: 1.5; cursor: pointer;" data-i18n="booking.step6.agreedTermsLabel">
                 I agree to the <a href="/terms" target="_blank">Terms of Service</a> and the <a href="/terms#cancellation" target="_blank">Cancellation Policy</a> (Prepayment deposit is fully refunded if cancelled within 8 working business hours). <span class="required">*</span>
               </label>
             </div>
 
             <div class="form-group" style="margin-bottom: var(--space-3); flex-direction: row; gap: var(--space-3); align-items: flex-start;">
               <input type="checkbox" id="agree-data-cb" style="margin-top: 3px;" required>
-              <label for="agree-data-cb" style="font-size: var(--text-sm); line-height: 1.5; cursor: pointer;">
+              <label for="agree-data-cb" style="font-size: var(--text-sm); line-height: 1.5; cursor: pointer;" data-i18n="booking.step6.consentedDataLabel">
                 I consent to the secure handling of my address and contact details for in-home service delivery in accordance with the <a href="/privacy" target="_blank">Privacy Policy</a>. <span class="required">*</span>
               </label>
             </div>
 
             <div class="form-group" style="margin-bottom: 0; flex-direction: row; gap: var(--space-3); align-items: flex-start;">
               <input type="checkbox" id="agree-policy-cb" style="margin-top: 3px;" required>
-              <label for="agree-policy-cb" style="font-size: var(--text-sm); line-height: 1.5; cursor: pointer;">
+              <label for="agree-policy-cb" style="font-size: var(--text-sm); line-height: 1.5; cursor: pointer;" data-i18n="booking.step6.confirmedPolicyLabel">
                 I confirm that all persons receiving massage therapy are 18 years of age or older, and acknowledge that services are strictly for women and couples. <span class="required">*</span>
               </label>
             </div>
@@ -519,7 +519,7 @@
 
           <div class="step-nav-actions">
             <button type="button" class="btn btn-outline btn-prev-step">&larr; Back</button>
-            <button type="button" id="confirm-booking-btn" class="btn btn-primary btn-lg" style="font-size: var(--text-base); padding: 0.85rem 2rem;">
+            <button type="button" id="confirm-booking-btn" class="btn btn-primary btn-lg" style="font-size: var(--text-base); padding: 0.85rem 2rem;" data-i18n="booking.step6.submitBookingBtn">
               Confirm &amp; Submit Booking &rarr;
             </button>
           </div>

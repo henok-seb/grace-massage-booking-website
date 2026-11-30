@@ -17,12 +17,18 @@
     "title": "Relaxation, Delivered to Your Home",
     "subtitle": "Indulge in a premium, certified therapeutic massage in the comfort and privacy of your living room in Addis Ababa.",
     "cta": "Book Your Session",
-    "secondaryCta": "Explore Packages"
+    "secondaryCta": "Explore Packages",
+    "trustStat1": "In-Home Sessions",
+    "trustStat2": "Rating",
+    "trustStat3": "Certified",
+    "trustStat4": "Sub-Cities"
   },
   "owner": {
+    "tagline": "Founder & Lead Practitioner",
     "title": "Meet Helen Tadesse",
     "subtitle": "Founder & Lead Certified Therapist",
     "story": "With over 8 years of dedicated experience in Swedish massage, neuromuscular therapy, and holistic wellness, Helen founded Grace Touch to bring a sanctuary of renewal directly to the homes of women and couples in Addis Ababa. She believes that self-care should be unhurried, private, and deeply restorative.",
+    "whyWomenOnlyTitle": "Why Exclusively Women & Couples?",
     "whyWomenOnly": "Grace Touch was built from the ground up as a safe, respectful haven. Our exclusive focus on women and couples ensures complete comfort, mutual peace of mind, and the highest standards of professional boundaries for both our clients and therapists.",
     "credentials": [
       "Certified Holistic Bodywork Therapist (CIDESCO)",
@@ -31,6 +37,7 @@
     ]
   },
   "experience": {
+    "tagline": "How It Works",
     "title": "The In-Home Sanctuary",
     "subtitle": "We bring everything needed for an exceptional spa journey directly to your door.",
     "steps": [
@@ -56,27 +63,44 @@
       }
     ]
   },
-  "booking": {
-    "heading": "We would love to spend with you a nice massage experience.",
-    "subheading": "Choose your preferred experience below and reserve your in-home therapist.",
-    "steps": {
-      "package": "Package",
-      "details": "Client Details",
-      "datetime": "Date & Time",
-      "location": "Location",
-      "payment": "Prepayment",
-      "confirm": "Review & Confirm"
+  "packages": {
+    "tagline": "Therapeutic Menu",
+    "title": "Curated Experiences",
+    "subtitle": "Transparent pricing with everything included. Professional table, organic oils, and certified care.",
+    "single": {
+      "title": "Single Harmony",
+      "tagline": "Tailored Full Body In-Home Relaxation",
+      "target": "For Women Only",
+      "duration": "60 Minutes",
+      "price": "1,500 ETB",
+      "deposit": "450 ETB Prepayment (30%)",
+      "description": "An indulgent 60-minute therapeutic session tailored to relieve stress, tension, and fatigue in the privacy of your own sanctuary. Includes aromatherapy and Swedish relaxation techniques.",
+      "features": [
+        "60 minutes full body treatment",
+        "Therapeutic organic essential oils",
+        "Customized pressure (light to deep tissue)",
+        "Mobile massage table and clean linens provided",
+        "Certified female therapist"
+      ],
+      "bookBtn": "Select Single Harmony"
     },
-    "summary": {
-      "title": "Booking Summary",
-      "package": "Selected Package",
-      "duration": "Duration",
-      "dateTime": "Date & Time",
-      "address": "Service Address",
-      "subtotal": "Total Amount",
-      "prepayment": "30% Prepayment Due Now",
-      "balance": "Balance Due After Service",
-      "currency": "ETB"
+    "couple": {
+      "title": "Couple Bliss",
+      "tagline": "Shared Rejuvenation for Two",
+      "target": "For Couples",
+      "duration": "2 × 60 Minutes",
+      "price": "2,800 ETB",
+      "deposit": "840 ETB Prepayment (30%)",
+      "popularBadge": "Most Popular",
+      "description": "A restorative tandem relaxation experience for couples. Two synchronized or sequential 60-minute massage sessions designed to harmonize and rejuvenate mind and body together at home.",
+      "features": [
+        "Two 60-minute treatments",
+        "Aromatherapy blend of choice",
+        "Relaxing music ambiance equipment",
+        "Premium organic massage oils & fresh linens",
+        "Professional certified therapists"
+      ],
+      "bookBtn": "Select Couple Bliss"
     }
   },
   "reviews": {
@@ -91,11 +115,256 @@
     "prev": "Previous",
     "next": "Next"
   },
+  "safety": {
+    "tagline": "Peace of Mind",
+    "title": "Safety, Hygiene & Discretion",
+    "subtitle": "Your comfort and trust are the foundation of everything we do.",
+    "item1Title": "Exclusively for Women & Couples",
+    "item1Desc": "A strict and respectful policy providing psychological comfort and complete peace of mind for both clients and female therapists.",
+    "item2Title": "Hospital-Grade Hygiene",
+    "item2Desc": "Fresh sanitized linens, single-use headrest covers, and medical-grade sterilization of all equipment between every session.",
+    "item3Title": "Certified & Vetted Practitioners",
+    "item3Desc": "All therapists hold certified qualifications in therapeutic bodywork, undergo strict background verification, and follow professional codes of ethics.",
+    "item4Title": "Total Privacy in Your Home",
+    "item4Desc": "No public waiting rooms, no traffic hassle. Experience complete discretion in your own living space."
+  },
+  "faq": {
+    "tagline": "Common Inquiries",
+    "title": "Frequently Asked Questions",
+    "subtitle": "Everything you need to know about our in-home massage service in Addis Ababa.",
+    "q1": "Why is Grace Touch Massage exclusively for women and couples?",
+    "a1": "Our highest priority is ensuring the comfort, safety, and mutual peace of mind of both our clients and our traveling female therapists. To uphold an environment of uncompromising respect and professional boundaries, we strictly serve women and verified couples.",
+    "q2": "What do I need to prepare in my home before the therapist arrives?",
+    "a2": "Very little! Our therapist arrives with a portable professional massage table, fresh sanitized luxury linens, organic oils, and soothing ambient music. You only need a quiet, comfortable space with enough room for the table (roughly 2m x 2.5m) and a pleasant room temperature.",
+    "q3": "How does the 30% prepayment deposit work?",
+    "a3": "To protect scheduling and cover travel preparation, we require a 30% prepayment at the time of booking via Telebirr, CBE, or Bank of Abyssinia. The remaining 70% balance is paid directly to the therapist after your session via mobile transfer or cash.",
+    "q4": "Can I cancel or reschedule my appointment?",
+    "a4": "Yes. Cancellations made within 8 working business hours (Monday–Saturday 08:00–18:00 EAT) of booking are eligible for a full prepayment refund. You can manage or cancel your booking using your Booking Reference and phone number on our website.",
+    "q5": "Are your therapists qualified and certified?",
+    "a5": "Absolutely. Every therapist on our team holds recognized qualifications in therapeutic bodywork, undergoes rigorous background checks, and strictly adheres to clinical hygiene and professional ethics standards."
+  },
+  "cta": {
+    "title": "Ready for Pure Relaxation at Home?",
+    "subtitle": "Book your private in-home session today. Certified female therapists, luxury equipment, and soothing care in your living room.",
+    "button": "Book Your Appointment Now",
+    "guarantee": "🌸 30% prepayment required · Free cancellation within 8 working business hours · Strict safety guarantee"
+  },
+  "booking": {
+    "heading": "We would love to spend with you a nice massage experience.",
+    "subheading": "Choose your preferred experience below and reserve your in-home therapist.",
+    "compactProgress": "Step {step} of {total}",
+    "runningTotal": "Total: {total} ETB (30% deposit: {deposit} ETB)",
+    "steps": {
+      "package": "Package",
+      "details": "Client Details",
+      "datetime": "Date & Time",
+      "location": "Location",
+      "payment": "Prepayment",
+      "confirm": "Review & Confirm"
+    },
+    "step1": {
+      "title": "Select Your Experience",
+      "subtitle": "Choose the in-home therapeutic package that best suits your needs."
+    },
+    "step2": {
+      "title": "Client Information",
+      "subtitle": "Please provide client details for our certified mobile therapists.",
+      "primaryClient": "Primary Client (Person 1)",
+      "partnerClient": "Partner / Second Client (Person 2)",
+      "fullNameLabel": "Full Name",
+      "fullNamePlaceholder": "e.g. Bethlehem Tadesse",
+      "ageLabel": "Age",
+      "agePlaceholder": "e.g. 28",
+      "ageNotice": "All clients must be 18 years or older.",
+      "phoneLabel": "Phone Number (Ethiopian)",
+      "phonePlaceholder": "e.g. 0911234567 or 0712345678",
+      "emailLabel": "Email Address (Optional)",
+      "emailPlaceholder": "e.g. bethlehem@example.com",
+      "notesLabel": "Health or Pressure Notes (Optional)",
+      "notesPlaceholder": "e.g. lower back tension, preferred gentle pressure..."
+    },
+    "step3": {
+      "title": "Date & Time in Addis Ababa",
+      "subtitle": "Select a date and an available slot. We enforce a 24-hour advance lead time.",
+      "selectDateLabel": "Select Appointment Date",
+      "leadTimeNotice": "ℹ️ 24-Hour Lead Time: Appointments must be booked at least 24 hours in advance to allow our therapists to prepare equipment and travel.",
+      "availableSlotsTitle": "Available Time Slots (East Africa Time - UTC+3)",
+      "loadingSlots": "Loading available appointments in EAT...",
+      "noSlots": "No appointments available for this date. Please select another day.",
+      "slotButtonSuffix": "EAT"
+    },
+    "step4": {
+      "title": "Service Location in Addis Ababa",
+      "subtitle": "Confirm your location within our 15 km service area from Meskel Square.",
+      "searchPlaceholder": "Search neighborhood, landmark, or street...",
+      "useGpsBtn": "📍 Use My Current Location",
+      "confirmPinBtn": "Confirm Location at Pin",
+      "subcityLabel": "Sub-City",
+      "landmarkLabel": "Nearest Landmark",
+      "landmarkPlaceholder": "e.g. Near Edna Mall, Behind Medhanialem Church",
+      "buildingLabel": "Building / House / Compound Details (Optional)",
+      "buildingPlaceholder": "e.g. Building 4, 3rd Floor, Apt 302",
+      "geofenceNotice": "Service is available across all Addis Ababa sub-cities within 15 km of central Addis Ababa."
+    },
+    "step5": {
+      "title": "30% Prepayment Deposit",
+      "subtitle": "Secure your appointment via Telebirr, CBE, or Bank of Abyssinia.",
+      "depositNotice": "Your 30% prepayment reserves your therapist's schedule and covers travel logistics. The remaining 70% is paid after your session.",
+      "accountHolder": "Account Holder",
+      "accountNumber": "Account / Phone Number",
+      "copyBtn": "Copy",
+      "copied": "Copied!",
+      "refInputLabel": "Transaction Reference Number",
+      "receiptUploadLabel": "Upload Payment Receipt Screenshot (Optional)",
+      "receiptHint": "Camera or Gallery photo. Compressed automatically before upload (JPG/PNG).",
+      "receiptPreview": "Receipt image selected for verification"
+    },
+    "step6": {
+      "title": "Review & Confirm Reservation",
+      "subtitle": "Please verify your details and review our service policies before confirming.",
+      "agreedTermsLabel": "I have read and agree to the Terms of Service and 8-Working-Hour Cancellation Policy.",
+      "consentedDataLabel": "I consent to Grace Touch storing my booking details for service delivery.",
+      "confirmedPolicyLabel": "I confirm all clients are 18+ and that services are strictly for women and couples.",
+      "submitBookingBtn": "Confirm & Reserve In-Home Session"
+    },
+    "summary": {
+      "title": "Booking Summary",
+      "package": "Selected Package",
+      "duration": "Duration",
+      "dateTime": "Date & Time",
+      "address": "Service Address",
+      "subtotal": "Total Amount",
+      "prepayment": "30% Prepayment Due Now",
+      "balance": "Balance Due After Service",
+      "currency": "ETB"
+    }
+  },
+  "confirmation": {
+    "title": "Thank You for Reserving with Grace Touch!",
+    "subtitle": "Your in-home massage request has been successfully registered.",
+    "refLabel": "Booking Ref",
+    "noticeTitle": "Status Notice",
+    "pendingNotice": "Our administration is verifying your prepayment transfer with the bank. This typically takes 15–60 minutes.",
+    "confirmedNotice": "Your prepayment is verified and your therapist is scheduled for your appointment.",
+    "rejectedNotice": "Your payment reference could not be verified. Please contact support.",
+    "cancelledNotice": "Your booking was cancelled within the 8-working-hour grace period. Your prepayment deposit will be refunded.",
+    "appointmentDetailsTitle": "Appointment Details",
+    "serviceLabel": "Service",
+    "dateLabel": "Date & Time",
+    "addressLabel": "Service Address",
+    "therapistNotice": "Your certified female therapist will arrive 10-15 minutes early with massage table and sanitized supplies.",
+    "paymentDetailsTitle": "Payment Overview",
+    "totalPrice": "Total Price",
+    "depositPaid": "Prepayment Deposit (30%)",
+    "balanceDue": "Remaining Balance (70%)",
+    "paymentMethod": "Payment Method",
+    "transactionRef": "Transaction Ref",
+    "downloadIcsBtn": "📅 Add to Google / Apple Calendar",
+    "cancelBookingBtn": "Cancel Appointment",
+    "needAssistance": "Need help or need to contact your therapist?",
+    "hotline": "Hotline: 0911 23 45 67 (Available 08:00 - 18:00 EAT)"
+  },
+  "lookup": {
+    "tagline": "Client Self-Service",
+    "title": "Find Your Appointment",
+    "subtitle": "Enter your Booking Reference and the phone number used during reservation to view your status, payment verification, or manage your schedule.",
+    "refLabel": "Booking Reference",
+    "refPlaceholder": "e.g. GT-2026-00001",
+    "phoneLabel": "Phone Number",
+    "phonePlaceholder": "e.g. 0911234567 or +251...",
+    "submitBtn": "🔍 Find Booking",
+    "searching": "Searching...",
+    "notFound": "No booking found with this reference and phone number. Please verify your details."
+  },
+  "cancellationModal": {
+    "title": "Cancel In-Home Appointment",
+    "withinGracePeriod": "You are within the 8 working business hours grace period.",
+    "refundNotice": "✓ Your 30% prepayment deposit will be processed for refund by our administration team.",
+    "expiredGracePeriod": "The 8-working-hour refund grace period has expired. This reservation is non-refundable.",
+    "reasonLabel": "Reason for cancellation (Optional)",
+    "reasonPlaceholder": "e.g. Schedule conflict, traveling out of town...",
+    "keepBtn": "Keep Appointment",
+    "confirmCancelBtn": "Confirm Cancellation"
+  },
+  "status": {
+    "PENDING_PAYMENT_VERIFICATION": "Pending Payment Verification",
+    "CONFIRMED": "Confirmed & Scheduled",
+    "COMPLETED": "Completed",
+    "PAYMENT_REJECTED": "Payment Rejected",
+    "CANCELLED_REFUND_DUE": "Cancelled – Refund Due",
+    "CANCELLED_REFUNDED": "Cancelled & Refunded",
+    "NO_SHOW": "No Show"
+  },
+  "terms": {
+    "title": "Terms of Service & Cancellation Policy",
+    "subtitle": "Clear, respectful, and transparent standards for our clients and therapists in Addis Ababa.",
+    "audienceTitle": "1. Exclusively for Women & Couples",
+    "audienceText": "Grace Touch Massage strictly provides therapeutic in-home bodywork exclusively to women and verified couples. We reserve the right to decline or cancel service immediately if these guidelines are breached.",
+    "leadTimeTitle": "2. 24-Hour Advance Lead Time",
+    "leadTimeText": "All appointments must be requested at least 24 hours in advance to allow our certified therapists to organize sanitized equipment, organic supplies, and travel across Addis Ababa.",
+    "prepaymentTitle": "3. 30% Prepayment Deposit",
+    "prepaymentText": "A 30% prepayment deposit is required at booking via Telebirr, CBE, or Bank of Abyssinia to lock your therapist's schedule. The remaining 70% is paid directly after your session.",
+    "cancellationTitle": "4. 8-Working-Hour Cancellation & Refund Policy",
+    "cancellationText": "Cancellations submitted within 8 working business hours (Monday through Saturday, 08:00 to 18:00 East Africa Time) of booking are eligible for a full refund of the 30% deposit. Cancellations made outside this window or failure to be present upon therapist arrival are non-refundable."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "subtitle": "How Grace Touch Massage protects your personal information and confidentiality.",
+    "collectionTitle": "1. Information We Collect",
+    "collectionText": "We collect your name, phone number, email (optional), service address in Addis Ababa, and transaction reference numbers solely to fulfill your in-home massage appointments.",
+    "storageTitle": "2. Data Protection & Confidentiality",
+    "storageText": "All client data and payment receipt uploads are stored securely and never shared with third parties, advertisers, or outside platforms.",
+    "consentTitle": "3. Client Photography Consent",
+    "consentText": "Client privacy is sacred. We never take, publish, or use client photographs or likenesses without explicit prior written consent."
+  },
+  "errors": {
+    "ERR_UNDER_18": "All clients receiving treatment must be at least 18 years of age.",
+    "ERR_LEAD_TIME_24H": "Appointments must be scheduled at least 24 hours in advance.",
+    "ERR_OUTSIDE_SERVICE_AREA": "Service address is outside our 15 km service perimeter in Addis Ababa.",
+    "ERR_SUNDAY_CLOSED": "Grace Touch Massage is closed on Sundays for therapist rest.",
+    "ERR_SLOT_UNAVAILABLE": "This time slot is fully booked. Please select another time or date.",
+    "ERR_COUPLE_REQUIRES_TWO": "Couple Bliss package requires details for both persons.",
+    "ERR_INVALID_PHONE": "Please enter a valid Ethiopian phone number (09XXXXXXXX or 07XXXXXXXX).",
+    "ERR_SPAM_BOT": "Spam submission detected.",
+    "ERR_TERMS_REQUIRED": "You must agree to the Terms of Service and Cancellation Policy.",
+    "ERR_CONSENT_REQUIRED": "You must consent to data processing for service delivery.",
+    "ERR_POLICY_REQUIRED": "You must confirm that services are strictly for women and couples.",
+    "ERR_BOOKING_NOT_FOUND": "Booking not found. Please verify your reference number and phone number.",
+    "ERR_CANCELLATION_EXPIRED": "The 8-working-hour grace period for refund has elapsed.",
+    "ERR_ALREADY_CANCELLED": "This appointment has already been cancelled.",
+    "ERR_VALIDATION_FAILED": "Please check your form inputs and try again.",
+    "ERR_SERVER_ERROR": "A server error occurred. Please try again or contact our hotline."
+  },
+  "common": {
+    "back": "Back",
+    "next": "Next",
+    "confirm": "Confirm",
+    "copied": "Copied!",
+    "loading": "Loading...",
+    "submitting": "Submitting...",
+    "callUs": "Call Us",
+    "backToHome": "Return to Home",
+    "findBooking": "Find My Booking",
+    "etb": "ETB",
+    "birr": "ETB"
+  },
   "footer": {
     "rights": "All rights reserved. Grace Touch Massage Ethiopia.",
     "privacy": "Privacy Policy",
     "terms": "Terms & Cancellation Policy",
     "contact": "Contact Us",
     "admin": "Therapist & Admin Portal"
+  },
+  "page404": {
+    "title": "Page Not Found",
+    "subtitle": "The tranquil space you are looking for does not exist or has been moved. Let us guide you back to pure relaxation.",
+    "homeBtn": "Return to Home",
+    "bookBtn": "Book a Massage"
+  },
+  "page500": {
+    "title": "Something Unexpected Occurred",
+    "subtitle": "Our team is currently looking into this temporary disruption. Please refresh the page or try again in a few moments.",
+    "homeBtn": "Return to Home",
+    "callBtn": "Call Us: 0911 23 45 67"
   }
 }

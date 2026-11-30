@@ -60,8 +60,19 @@ router.post('/bookings', receiptUpload.single('receiptFile'), async (req, res) =
     const validationResult = BookingSubmissionSchema.safeParse(payload);
     if (!validationResult.success) {
       const firstIssue = validationResult.error.issues[0];
+      let code = 'ERR_VALIDATION_FAILED';
+      if (firstIssue.message.includes('18')) code = 'ERR_UNDER_18';
+      else if (firstIssue.message.includes('24 hour')) code = 'ERR_LEAD_TIME_24H';
+      else if (firstIssue.message.includes('phone') || firstIssue.path.includes('phone')) code = 'ERR_INVALID_PHONE';
+      else if (firstIssue.message.includes('Couple Bliss package requires details for both')) code = 'ERR_COUPLE_REQUIRES_TWO';
+      else if (firstIssue.message.includes('Terms of Service')) code = 'ERR_TERMS_REQUIRED';
+      else if (firstIssue.message.includes('data processing')) code = 'ERR_CONSENT_REQUIRED';
+      else if (firstIssue.message.includes('women and couples')) code = 'ERR_POLICY_REQUIRED';
+      else if (firstIssue.message.includes('bot detected')) code = 'ERR_SPAM_BOT';
+
       return res.status(422).json({
         error: firstIssue.message,
+        code,
         path: firstIssue.path.join('.'),
         details: validationResult.error.flatten()
       });
@@ -92,7 +103,12 @@ router.post('/bookings', receiptUpload.single('receiptFile'), async (req, res) =
       }
     });
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    let code = 'ERR_VALIDATION_FAILED';
+    if (err.message.includes('15 km') || err.message.includes('perimeter')) code = 'ERR_OUTSIDE_SERVICE_AREA';
+    else if (err.message.includes('24 hours')) code = 'ERR_LEAD_TIME_24H';
+    else if (err.message.includes('Sunday')) code = 'ERR_SUNDAY_CLOSED';
+    else if (err.message.includes('filled') || err.message.includes('unavailable')) code = 'ERR_SLOT_UNAVAILABLE';
+    res.status(400).json({ error: err.message, code });
   }
 });
 
@@ -109,12 +125,15 @@ router.post('/bookings/lookup', lookupLimiter, (req, res) => {
 
     const booking = lookupBooking(reference, phone);
     if (!booking) {
-      return res.status(404).json({ error: 'No booking found matching this reference and phone number. Please check your credentials.' });
+      return res.status(404).json({
+        error: 'No booking found matching this reference and phone number. Please check your credentials.',
+        code: 'ERR_BOOKING_NOT_FOUND'
+      });
     }
 
     res.json({ success: true, booking });
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    res.status(400).json({ error: err.message, code: 'ERR_VALIDATION_FAILED' });
   }
 });
 
@@ -126,7 +145,7 @@ router.post('/bookings/cancel', lookupLimiter, (req, res) => {
   try {
     const { reference, phone, reason } = req.body;
     if (!reference || !phone) {
-      return res.status(400).json({ error: 'Booking Reference and Phone Number are required.' });
+      return res.status(400).json({ error: 'Booking Reference and Phone Number are required.', code: 'ERR_VALIDATION_FAILED' });
     }
 
     const updated = cancelBookingByClient(reference, phone, reason);
@@ -138,7 +157,11 @@ router.post('/bookings/cancel', lookupLimiter, (req, res) => {
       booking: updated
     });
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    let code = 'ERR_VALIDATION_FAILED';
+    if (err.message.includes('expired') || err.message.includes('8 working hours')) code = 'ERR_CANCELLATION_EXPIRED';
+    else if (err.message.includes('already')) code = 'ERR_ALREADY_CANCELLED';
+    else if (err.message.includes('not found')) code = 'ERR_BOOKING_NOT_FOUND';
+    res.status(400).json({ error: err.message, code });
   }
 });
 

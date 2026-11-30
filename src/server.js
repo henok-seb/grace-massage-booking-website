@@ -122,9 +122,11 @@ app.get('/api/config/public', (req, res) => {
       acc[key] = {
         id: method.id,
         name: method.name,
+        name_am: method.name_am || method.name,
         accountHolder: method.accountHolder,
         accountNumber: method.accountNumber,
         instructions: method.instructions,
+        instructions_am: method.instructions_am || method.instructions,
         referencePlaceholder: method.referencePlaceholder
       };
       return acc;
