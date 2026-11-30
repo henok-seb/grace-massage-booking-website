@@ -18,7 +18,9 @@ export function initSharedUI() {
 function registerServiceWorker() {
   if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').catch((err) => {
+      navigator.serviceWorker.register('/sw.js').then((reg) => {
+        if (reg) reg.update();
+      }).catch((err) => {
         // Best-effort PWA registration
       });
     });

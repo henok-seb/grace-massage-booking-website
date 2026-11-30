@@ -3,7 +3,7 @@
  * Optimized for mobile cellular performance & caching across Addis Ababa
  */
 
-const CACHE_NAME = 'grace-touch-v1';
+const CACHE_NAME = 'grace-touch-v2';
 const STATIC_ASSETS = [
   '/',
   '/assets/css/variables.css',
@@ -15,18 +15,16 @@ const STATIC_ASSETS = [
   '/assets/images/logo.svg',
   '/assets/images/icons/telebirr.svg',
   '/assets/images/icons/cbe.svg',
-  '/assets/images/icons/boa.svg',
-  '/locales/en.json',
-  '/locales/am.json'
+  '/assets/images/icons/boa.svg'
 ];
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(STATIC_ASSETS);
     })
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -48,10 +46,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-First for HTML navigation
-  if (event.request.mode === 'navigate') {
+  // Network-First for HTML navigation and locale dictionaries
+  if (event.request.mode === 'navigate' || url.pathname.startsWith('/locales/')) {
     event.respondWith(
-      fetch(event.request).catch(() => caches.match(event.request) || caches.match('/'))
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(event.request) || caches.match('/'))
     );
     return;
   }

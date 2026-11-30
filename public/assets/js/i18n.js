@@ -21,8 +21,8 @@ class I18nManager {
   async init() {
     try {
       const [enRes, amRes] = await Promise.all([
-        fetch('/locales/en.json'),
-        fetch('/locales/am.json')
+        fetch('/locales/en.json?v=2'),
+        fetch('/locales/am.json?v=2')
       ]);
 
       if (enRes.ok) this.translations.en = await enRes.json();
@@ -97,12 +97,12 @@ class I18nManager {
       document.body.style.fontFamily = 'var(--font-body)';
     }
 
-    // Process [data-i18n] for text / html
+    // Process [data-i18n] for text / html (never overwrite with key name if translation missing)
     const elements = document.querySelectorAll('[data-i18n]');
     elements.forEach((el) => {
       const key = el.getAttribute('data-i18n');
       const translation = this.t(key);
-      if (translation && typeof translation === 'string') {
+      if (translation && typeof translation === 'string' && translation !== key) {
         if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
           el.placeholder = translation;
         } else {
@@ -115,7 +115,7 @@ class I18nManager {
     document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
       const key = el.getAttribute('data-i18n-placeholder');
       const translation = this.t(key);
-      if (translation && typeof translation === 'string') {
+      if (translation && typeof translation === 'string' && translation !== key) {
         el.placeholder = translation;
       }
     });
@@ -124,7 +124,7 @@ class I18nManager {
     document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
       const key = el.getAttribute('data-i18n-aria');
       const translation = this.t(key);
-      if (translation && typeof translation === 'string') {
+      if (translation && typeof translation === 'string' && translation !== key) {
         el.setAttribute('aria-label', translation);
       }
     });
@@ -133,7 +133,7 @@ class I18nManager {
     document.querySelectorAll('[data-i18n-title]').forEach((el) => {
       const key = el.getAttribute('data-i18n-title');
       const translation = this.t(key);
-      if (translation && typeof translation === 'string') {
+      if (translation && typeof translation === 'string' && translation !== key) {
         el.setAttribute('title', translation);
       }
     });
