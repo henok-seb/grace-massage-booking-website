@@ -362,6 +362,7 @@ Or trigger programmatically via `notificationService.send24HourReminders()`.
 - **SQL Injection Prevention**: SQLite via `better-sqlite3` uses parameterized prepared statements exclusively. No raw string interpolation is ever used in SQL queries.
 - **Private Uploads Storage**: Client payment receipt images and PDFs are stored in `uploads/` (outside the public document root). They cannot be accessed via direct URL and are only viewable by authenticated administrators via `/api/admin/bookings/:id/receipt`.
 - **Client Privacy Protection**: Self-service lookup requires an exact combination of the booking reference and the registered phone number.
+- **Client Testimonials & Photography Consent Policy**: Placeholder portraits and illustrated avatars in `public/assets/images/testimonials/` are provided for development and preview purposes. **IMPORTANT**: Displaying or publishing real client photographs, names, or recognizable likenesses on the live website strictly requires the client's prior written consent to honor their privacy, confidentiality, and data protection rights.
 - **Security Headers (Helmet)**: Sets strict Content-Security-Policy (CSP), `X-Content-Type-Options: nosniff`, and disables frame-embedding to protect against clickjacking.
 - **Brute Force Defense**: Rate limiters applied to `/api/admin/login` (5 attempts / 15 minutes), `/api/bookings` (10 per hour), and `/api/bookings/lookup` (20 per 15 minutes).
 

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="bg7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FCE7F3"/>
+    </linearGradient>
+    <linearGradient id="skin7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C68642"/>
+      <stop offset="100%" stop-color="#995E2B"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#bg7)" stroke="#FBBF24" stroke-width="2"/>
+  <!-- Elegant braided crown -->
+  <circle cx="50" cy="20" r="9" fill="#262626"/>
+  <circle cx="40" cy="22" r="8" fill="#262626"/>
+  <circle cx="60" cy="22" r="8" fill="#262626"/>
+  <path d="M22 88 C25 73 37 68 50 68 C63 68 75 73 78 88 Z" fill="#059669"/>
+  <path d="M44 57 L44 68 L56 68 L56 57 Z" fill="url(#skin7)"/>
+  <ellipse cx="50" cy="46" rx="15" ry="18" fill="url(#skin7)"/>
+  <path d="M33 40 C35 28 42 24 50 24 C58 24 65 28 67 40 C61 32 39 32 33 40 Z" fill="#262626"/>
+  <!-- Gold teardrop earrings -->
+  <path d="M33 46 Q31 51 33 53 Q35 51 33 46 Z" fill="#F59E0B"/>
+  <path d="M67 46 Q65 51 67 53 Q69 51 67 46 Z" fill="#F59E0B"/>
+  <path d="M46 54 Q50 57 54 54" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+</svg>

@@ -1,0 +1,168 @@
+{
+  "summary": {
+    "averageRating": 4.9,
+    "totalReviews": 142,
+    "maxRating": 5,
+    "verifiedRate": "100%",
+    "en": {
+      "title": "Client Satisfaction & Verified Reviews",
+      "subtitle": "Real experiences from women and couples across Addis Ababa",
+      "badge": "Verified In-Home Sessions",
+      "statReviews": "140+ Client Reviews",
+      "statSatisfaction": "99.4% Recommend Rate"
+    },
+    "am": {
+      "title": "የደንበኞች እርካታ እና የተረጋገጡ ምስክርነቶች",
+      "subtitle": "በአዲስ አበባ ውስጥ ከሚገኙ ሴቶች እና ጥንዶች የተገኙ እውነተኛ አስተያየቶች",
+      "badge": "የተረጋገጡ የቤት ውስጥ አገልግሎቶች",
+      "statReviews": "140+ የደንበኛ አስተያየቶች",
+      "statSatisfaction": "99.4% እርካታ"
+    }
+  },
+  "testimonials": [
+    {
+      "id": "t-1",
+      "rating": 5,
+      "avatar": "/assets/images/testimonials/avatar1.svg",
+      "packageId": "single-harmony",
+      "en": {
+        "name": "Selamawit G.",
+        "area": "Bole Atlas, Addis Ababa",
+        "packageName": "Single Harmony",
+        "quote": "Having a certified therapist come directly to my home after a hectic work week in Addis was the best self-care decision I made. Polite, respectful, and remarkably skilled."
+      },
+      "am": {
+        "name": "ሰላማዊት ገ.",
+        "area": "ቦሌ አትላስ፣ አዲስ አበባ",
+        "packageName": "ሲንግል ሃርመኒ (ነጠላ)",
+        "quote": "ከአድካሚ የስራ ሳምንት በኋላ ባለሙያዋ እቤቴ ድረስ መጥታ ያደረገችልኝ ማሳጅ እጅግ በጣም ያረፈ ነው። ጨዋ፣ አክባሪና በሙያዋ የተዋጣላት ናት።"
+      }
+    },
+    {
+      "id": "t-2",
+      "rating": 5,
+      "avatar": "/assets/images/testimonials/avatar2.svg",
+      "packageId": "couple-bliss",
+      "en": {
+        "name": "Marta & Dawit",
+        "area": "Old Airport, Addis Ababa",
+        "packageName": "Couple Bliss",
+        "quote": "The Couple Bliss session exceeded all our expectations. Everything was brought right to our living room: the table, fresh warm towels, and soothing oils. An oasis of calm at home."
+      },
+      "am": {
+        "name": "ማርታ እና ዳዊት",
+        "area": "ኦልድ ኤርፖርት፣ አዲስ አበባ",
+        "packageName": "ከፕል ብሊስ (ለጥንዶች)",
+        "quote": "የጥንዶች ማሳጅ ክፍለ ጊዜያችን ከጠበቅነው በላይ ነበር። ሁሉም ነገር ሳሎናችን ድረስ ተዘጋጅቶ መጣ፤ ሞቅ ያሉ ፎጣዎች እና የሚያረጋጉ ዘይቶች። በቤታችን ውስጥ ፍጹም እረፍት አግኝተናል።"
+      }
+    },
+    {
+      "id": "t-3",
+      "rating": 5,
+      "avatar": "/assets/images/testimonials/avatar3.svg",
+      "packageId": "single-harmony",
+      "en": {
+        "name": "Bethlehem T.",
+        "area": "CMC, Addis Ababa",
+        "packageName": "Single Harmony",
+        "quote": "I really appreciate the women-only policy. It gave me total peace of mind. The therapist was punctual, professional, and completely relieved my lower back tension."
+      },
+      "am": {
+        "name": "ቤተልሔም ታ.",
+        "area": "ሲኤምሲ (CMC)፣ አዲስ አበባ",
+        "packageName": "ሲንግል ሃርመኒ (ነጠላ)",
+        "quote": "ለሴቶች ብቻ የተወሰነ መሆኑ ሙሉ የአእምሮ ሰላም ሰጥቶኛል። ባለሙያዋ ሰዓት አክባሪ፣ ፕሮፌሽናል እና የወገብ ህመሜን ሙሉ በሙሉ ያስታገሰችልኝ ነበረች።"
+      }
+    },
+    {
+      "id": "t-4",
+      "rating": 5,
+      "avatar": "/assets/images/testimonials/avatar4.svg",
+      "packageId": "single-harmony",
+      "en": {
+        "name": "Rahel K.",
+        "area": "Kazanchis, Addis Ababa",
+        "packageName": "Single Harmony",
+        "quote": "Booking was effortless and seamless. The therapist arrived exactly on time with a clean setup, relaxing music, and organic oils. Truly a five-star hotel spa experience in my apartment."
+      },
+      "am": {
+        "name": "ራሔል ከ.",
+        "area": "ካዛንቺስ፣ አዲስ አበባ",
+        "packageName": "ሲንግል ሃርመኒ (ነጠላ)",
+        "quote": "ቦታ ማስያዝ በጣም ቀላል እና ምቹ ነው። ባለሙያዋ በትክክለኛው ሰዓት በንጹህ እቃዎች፣ ረጋ በሚሉ ዜማዎች እና ተፈጥሯዊ ዘይቶች ደረሰች። በቤቴ ውስጥ ባለ 5 ኮከብ ሆቴል ስፓ ያገኘሁ ያህል ተሰምቶኛል።"
+      }
+    },
+    {
+      "id": "t-5",
+      "rating": 5,
+      "avatar": "/assets/images/testimonials/avatar5.svg",
+      "packageId": "couple-bliss",
+      "en": {
+        "name": "Hana & Yared",
+        "area": "Sarbet, Addis Ababa",
+        "packageName": "Couple Bliss",
+        "quote": "We booked for our anniversary and it was sublime. Total relaxation without having to brave Addis traffic on the way home. We will definitely be regular clients."
+      },
+      "am": {
+        "name": "ሀና እና ያሬድ",
+        "area": "ሳርቤት፣ አዲስ አበባ",
+        "packageName": "ከፕል ብሊስ (ለጥንዶች)",
+        "quote": "ለሰርጋችን መታሰቢያ ቀን አስይዘን የነበረ ሲሆን እጅግ ድንቅ ነበር። ከአገልግሎቱ በኋላ የአዲስ አበባን ትራፊክ ሳንጋፈጥ እቤታችን ውስጥ መዝናናት መቻላችን ልዩ አድርጎታል። ሁሌም ደንበኛ እንሆናለን።"
+      }
+    },
+    {
+      "id": "t-6",
+      "rating": 5,
+      "avatar": "/assets/images/testimonials/avatar6.svg",
+      "packageId": "single-harmony",
+      "en": {
+        "name": "Lydia M.",
+        "area": "Bisrate Gabriel, Addis Ababa",
+        "packageName": "Single Harmony",
+        "quote": "The pressure, the cleanliness, and the therapist's calm demeanor were unmatched. You can immediately feel years of certified clinical training in her technique."
+      },
+      "am": {
+        "name": "ሊዲያ መ.",
+        "area": "ብስራተ ገብርኤል፣ አዲስ አበባ",
+        "packageName": "ሲንግል ሃርመኒ (ነጠላ)",
+        "quote": "የአሰራሯ ጥንካሬ፣ ንጽህናዋ እና የተረጋጋ ጸባይ ወደር የለውም። የብዙ ዓመታት የተረጋገጠ የስልጠና ብቃቷን በእጆቿ ንክኪ በቀላሉ መረዳት ይቻላል።"
+      }
+    },
+    {
+      "id": "t-7",
+      "rating": 5,
+      "avatar": "/assets/images/testimonials/avatar7.svg",
+      "packageId": "single-harmony",
+      "en": {
+        "name": "Tigist A.",
+        "area": "Summit, Addis Ababa",
+        "packageName": "Single Harmony",
+        "quote": "As a busy mother, finding time for a spa day was impossible until Grace Touch. Everything was so respectful, hygienic, and restorative."
+      },
+      "am": {
+        "name": "ትዕግስት አ.",
+        "area": "ሰሚት፣ አዲስ አበባ",
+        "packageName": "ሲንግል ሃርመኒ (ነጠላ)",
+        "quote": "እንደ ስራ የሚበዛባት እናት ወደ ስፓ ለመሄድ ጊዜ ማግኘት አልቻልኩም ነበር፤ ግሬስ ታች ግን ይህንን ቀየረው። ሁሉም ነገር በአክብሮት፣ በንጽህና እና እረፍት በሚሰጥ መልኩ ተከናወነ።"
+      }
+    },
+    {
+      "id": "t-8",
+      "rating": 5,
+      "avatar": "/assets/images/testimonials/avatar8.svg",
+      "packageId": "couple-bliss",
+      "en": {
+        "name": "Almaz & Michael",
+        "area": "Bole Japan, Addis Ababa",
+        "packageName": "Couple Bliss",
+        "quote": "Outstanding professionalism from the moment of booking to the end of the session. The transparent pricing and 30% advance via Telebirr was quick and secure."
+      },
+      "am": {
+        "name": "አልማዝ እና ሚካኤል",
+        "area": "ቦሌ ጃፓን፣ አዲስ አበባ",
+        "packageName": "ከፕል ብሊስ (ለጥንዶች)",
+        "quote": "ቦታ ካስያዝንበት ቅጽበት ጀምሮ እስከ ክፍለ ጊዜው ማብቂያ ድረስ አስደናቂ ፕሮፌሽናሊዝም አሳይተዋል። ግልጽ ዋጋ እና 30% ቅድመ ክፍያ በቴሌብር መፈጸሙ ፈጣንና አስተማማኝ ነበር።"
+      }
+    }
+  ]
+}

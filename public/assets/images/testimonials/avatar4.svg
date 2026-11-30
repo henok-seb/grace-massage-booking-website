@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5F5"/>
+      <stop offset="100%" stop-color="#FED7AA"/>
+    </linearGradient>
+    <linearGradient id="skin4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0AC69"/>
+      <stop offset="100%" stop-color="#B87D43"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#bg4)" stroke="#FDBA74" stroke-width="2"/>
+  <!-- Shoulder long curls -->
+  <path d="M25 55 C22 35 34 20 50 20 C66 20 78 35 75 55 C77 75 68 80 68 80 L32 80 C32 80 23 75 25 55 Z" fill="#171717"/>
+  <!-- Dress -->
+  <path d="M25 90 C27 75 38 69 50 69 C62 69 73 75 75 90 Z" fill="#0D9488"/>
+  <path d="M43 57 L43 70 L57 70 L57 57 Z" fill="url(#skin4)"/>
+  <ellipse cx="50" cy="46" rx="15" ry="18" fill="url(#skin4)"/>
+  <path d="M34 38 C38 27 45 24 50 24 C55 24 62 27 66 38 C60 32 40 32 34 38 Z" fill="#171717"/>
+  <!-- Gold hoop earrings -->
+  <circle cx="33" cy="48" r="3" fill="none" stroke="#F59E0B" stroke-width="1.2"/>
+  <circle cx="67" cy="48" r="3" fill="none" stroke="#F59E0B" stroke-width="1.2"/>
+  <path d="M46 54 Q50 58 54 54" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+</svg>

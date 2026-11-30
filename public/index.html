@@ -401,51 +401,47 @@
         </div>
 
         <div class="section-header">
-          <span class="section-tagline">Client Stories</span>
-          <h2 class="section-title" id="reviews-heading">What Our Clients Say</h2>
-          <p class="section-subtitle">Real experiences from women and couples across Addis Ababa.</p>
+          <span class="section-tagline" data-i18n="reviews.tagline">Client Stories</span>
+          <h2 class="section-title" id="reviews-heading" data-i18n="reviews.heading">What Our Clients Say</h2>
+          <p class="section-subtitle" data-i18n="reviews.subtitle">Real experiences from women and couples across Addis Ababa.</p>
         </div>
 
-        <div class="testimonials-grid">
-          <div class="testimonial-card">
-            <div>
-              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <p class="testimonial-quote">
-                "Having a certified therapist come directly to my home after a hectic work week in Addis was the best self-care decision I made. Polite, respectful, and remarkably skilled."
-              </p>
+        <!-- Reviews Summary Bar -->
+        <div class="reviews-summary-bar" id="reviews-summary-bar">
+          <div class="reviews-score-block">
+            <span class="reviews-score-num">4.9</span>
+            <div class="reviews-stars-summary">
+              <div class="reviews-stars-row" aria-label="4.9 out of 5 stars">★★★★★</div>
+              <span class="reviews-count-text" id="reviews-count-text">140+ Verified Client Reviews</span>
             </div>
-            <div class="testimonial-author">
-              <span class="author-name">Selamawit G.</span>
-              <span class="author-location">Bole Atlas &bull; Single Harmony</span>
-            </div>
+            <span class="reviews-badge-pill">
+              <span>🌸</span>
+              <span id="reviews-verified-pill">100% In-Home Verification</span>
+            </span>
           </div>
-
-          <div class="testimonial-card">
-            <div>
-              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <p class="testimonial-quote">
-                "The Couple Bliss session exceeded all our expectations. Everything was brought right to our living room: the table, fresh warm towels, and soothing oils. An oasis of calm at home."
-              </p>
-            </div>
-            <div class="testimonial-author">
-              <span class="author-name">Marta &amp; Dawit</span>
-              <span class="author-location">Old Airport &bull; Couple Bliss</span>
-            </div>
-          </div>
-
-          <div class="testimonial-card">
-            <div>
-              <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
-              <p class="testimonial-quote">
-                "I really appreciate the women-only policy. It gave me total peace of mind. The therapist was punctual, professional, and took care of all my lower back tension."
-              </p>
-            </div>
-            <div class="testimonial-author">
-              <span class="author-name">Bethlehem T.</span>
-              <span class="author-location">CMC &bull; Single Harmony</span>
-            </div>
+          <div class="reviews-controls" role="toolbar" aria-label="Testimonials Carousel Controls">
+            <button type="button" class="slider-toggle-btn" id="slider-play-toggle" aria-label="Pause auto-advance">
+              <span id="slider-toggle-icon">⏸</span>
+              <span id="slider-toggle-label">Pause</span>
+            </button>
+            <button type="button" class="slider-nav-btn" id="slider-prev-btn" aria-label="Previous testimonial" title="Previous">
+              &#8592;
+            </button>
+            <button type="button" class="slider-nav-btn" id="slider-next-btn" aria-label="Next testimonial" title="Next">
+              &#8594;
+            </button>
           </div>
         </div>
+
+        <!-- Testimonial Slider Carousel -->
+        <div class="testimonial-carousel-container" id="testimonial-carousel" role="region" aria-roledescription="carousel" aria-label="Client Testimonials">
+          <div class="testimonial-carousel-track" id="testimonial-track">
+            <!-- Testimonial cards dynamically rendered by landing.js from config/testimonials.json -->
+          </div>
+        </div>
+
+        <!-- Carousel Pagination Dots -->
+        <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Testimonial slides"></div>
       </div>
     </section>
 

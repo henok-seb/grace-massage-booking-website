@@ -4,6 +4,7 @@
 
 import express from 'express';
 import path from 'path';
+import fs from 'fs';
 import { fileURLToPath } from 'url';
 import helmet from 'helmet';
 import cors from 'cors';
@@ -129,9 +130,19 @@ app.get('/api/config/public', (req, res) => {
       return acc;
     }, {}),
     faq: config.faq,
-    testimonials: config.testimonials,
     googleMapsApiKey: config.googleMaps.apiKey || ''
   });
+});
+
+// Dedicated Public Testimonials API
+app.get('/api/testimonials', (req, res) => {
+  try {
+    const raw = fs.readFileSync(path.join(rootDir, 'config/testimonials.json'), 'utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.json(JSON.parse(raw));
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to load testimonials' });
+  }
 });
 
 // Mount Public API Routes

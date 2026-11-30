@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4E6"/>
+      <stop offset="100%" stop-color="#FCE7F3"/>
+    </linearGradient>
+    <linearGradient id="skin1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8D5524"/>
+      <stop offset="100%" stop-color="#6F3F19"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#bg1)" stroke="#FDA4AF" stroke-width="2"/>
+  <!-- Hair back -->
+  <path d="M26 50 C24 30 35 18 50 18 C65 18 76 30 74 50 C74 65 72 74 72 74 L28 74 Z" fill="#1C1917"/>
+  <!-- Neck & Shoulders -->
+  <path d="M43 56 L43 68 L57 68 L57 56 Z" fill="url(#skin1)"/>
+  <path d="M24 88 C26 74 38 68 50 68 C62 68 74 74 76 88 Z" fill="#E75480"/>
+  <!-- Face -->
+  <ellipse cx="50" cy="46" rx="16" ry="19" fill="url(#skin1)"/>
+  <!-- Hair front -->
+  <path d="M34 38 C36 26 44 22 50 22 C56 22 64 26 66 38 C60 30 40 30 34 38 Z" fill="#1C1917"/>
+  <!-- Earrings & Smile -->
+  <circle cx="33" cy="48" r="2.5" fill="#F59E0B"/>
+  <circle cx="67" cy="48" r="2.5" fill="#F59E0B"/>
+  <path d="M45 54 Q50 58 55 54" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+</svg>

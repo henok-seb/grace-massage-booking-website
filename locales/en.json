@@ -79,6 +79,18 @@
       "currency": "ETB"
     }
   },
+  "reviews": {
+    "tagline": "Client Stories",
+    "heading": "What Our Clients Say",
+    "subtitle": "Real experiences from women and couples across Addis Ababa.",
+    "averageRating": "4.9",
+    "totalReviews": "140+ Verified Reviews",
+    "verifiedNotice": "100% In-Home Verification",
+    "pause": "Pause",
+    "play": "Play",
+    "prev": "Previous",
+    "next": "Next"
+  },
   "footer": {
     "rights": "All rights reserved. Grace Touch Massage Ethiopia.",
     "privacy": "Privacy Policy",

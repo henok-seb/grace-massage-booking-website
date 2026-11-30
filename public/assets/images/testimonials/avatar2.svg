@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF1F2"/>
+      <stop offset="100%" stop-color="#FCE7F3"/>
+    </linearGradient>
+    <linearGradient id="skin2a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A26C45"/>
+      <stop offset="100%" stop-color="#7B4C28"/>
+    </linearGradient>
+    <linearGradient id="skin2b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6F3F19"/>
+      <stop offset="100%" stop-color="#542E10"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#bg2)" stroke="#FDA4AF" stroke-width="2"/>
+  <!-- Partner 1 (Left - Man) -->
+  <path d="M12 90 C14 74 24 70 36 70 C48 70 52 76 54 90 Z" fill="#3B82F6" opacity="0.8"/>
+  <ellipse cx="36" cy="46" rx="12" ry="15" fill="url(#skin2b)"/>
+  <path d="M25 42 C24 33 29 27 36 27 C43 27 48 33 47 42 C44 33 28 33 25 42 Z" fill="#1C1917"/>
+  <path d="M32 52 Q36 55 40 52" stroke="#FFF" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Partner 2 (Right - Woman) -->
+  <path d="M46 90 C48 74 58 68 70 68 C82 68 90 74 92 90 Z" fill="#E75480"/>
+  <ellipse cx="68" cy="47" rx="12" ry="15" fill="url(#skin2a)"/>
+  <path d="M54 50 C54 32 60 26 68 26 C76 26 84 32 84 50 C84 62 82 70 82 70 L56 70 Z" fill="#1C1917"/>
+  <circle cx="55" cy="48" r="2" fill="#F59E0B"/>
+  <circle cx="81" cy="48" r="2" fill="#F59E0B"/>
+  <path d="M64 53 Q68 56 72 53" stroke="#FFF" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+</svg>
